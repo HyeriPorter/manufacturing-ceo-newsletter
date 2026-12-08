@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEO가 직접 써보는 GitHub Copilot · 2026년 8월 사내 뉴스레터</title>
+<meta name="description" content="요청하면 3일, 직접 해보면 5분. 비개발자도 오늘 바로 써볼 수 있는 GitHub Copilot 활용 사례 4건.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --ink: #1c1f23;
+    --ink-soft: #4a5058;
+    --ink-faint: #6e767f;
+    --line: #e3e6ea;
+    --line-soft: #eef0f3;
+    --paper: #ffffff;
+    --paper-tint: #f7f8fa;
+    --gh-gray: #24292f;
+    --accent: #0969da;
+    --accent-tint: #ddf0ff;
+    --shell: 720px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .shell { max-width: var(--shell); margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- 헤더 ---------- */
+
+  header {
+    background: var(--gh-gray);
+    color: #fff;
+    padding: 52px 0 44px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: #a8b1ba;
+    margin: 0 0 20px;
+  }
+  header h1 {
+    font-size: 30px;
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 22px;
+  }
+  .thesis {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #fff;
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #3d444d;
+    letter-spacing: -0.025em;
+  }
+  .thesis span { color: #79c0ff; }
+
+  .lang { margin: 22px 0 0; font-size: 14.5px; }
+  .lang a {
+    color: #a8b1ba;
+    text-decoration: none;
+    border-bottom: 1px solid #4a5058;
+    padding-bottom: 1px;
+  }
+  .lang a:hover { color: #fff; border-bottom-color: #fff; }
+
+  /* ---------- 목차 ---------- */
+
+  nav {
+    background: var(--paper-tint);
+    border-bottom: 1px solid var(--line);
+    padding: 26px 0;
+  }
+  nav h2 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--ink-faint);
+    margin: 0 0 14px;
+  }
+  nav ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  nav li { counter-increment: toc; margin-bottom: 9px; display: flex; gap: 11px; }
+  nav li:last-child { margin-bottom: 0; }
+  nav li::before {
+    content: counter(toc);
+    flex: 0 0 21px;
+    height: 21px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: var(--gh-gray);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15.5px;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---------- 본문 공통 ---------- */
+
+  main { padding: 46px 0 0; }
+
+  .intro p { margin: 0 0 20px; color: var(--ink-soft); }
+  .intro p.lead {
+    font-size: 19px;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.65;
+  }
+  .intro strong { color: var(--ink); font-weight: 700; }
+
+  .reassure {
+    margin: 30px 0 0;
+    padding: 18px 20px;
+    background: var(--accent-tint);
+    border-radius: 10px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #0a3069;
+  }
+  .reassure b { font-weight: 700; }
+
+  hr.sep {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 46px 0;
+  }
+
+  /* ---------- 사례 카드 ---------- */
+
+  article { margin: 0 0 14px; }
+
+  .case-num {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 9px;
+  }
+  article h3 {
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 800;
+    letter-spacing: -0.032em;
+    margin: 0 0 26px;
+    color: var(--ink);
+  }
+
+  .block { margin: 0 0 24px; }
+  .block:last-child { margin-bottom: 0; }
+  .block > h4 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    color: var(--ink-faint);
+    margin: 0 0 9px;
+  }
+  .block > p { margin: 0; color: var(--ink-soft); }
+  .block > p + p { margin-top: 12px; }
+
+  /* 프롬프트 박스 */
+
+  .prompt {
+    background: var(--paper-tint);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 19px 20px 15px;
+  }
+  .prompt-text {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.72;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .prompt-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+  }
+  .prompt-hint { font-size: 13px; color: var(--ink-faint); margin: 0; }
+  .copy {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .copy:hover { border-color: var(--gh-gray); background: var(--gh-gray); color: #fff; }
+  .copy.done {
+    border-color: #1a7f37;
+    background: #1a7f37;
+    color: #fff;
+  }
+
+  /* 결과 목록 */
+
+  .result { margin: 0; padding: 0; list-style: none; }
+  .result li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 9px;
+    color: var(--ink-soft);
+  }
+  .result li:last-child { margin-bottom: 0; }
+  .result li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* 시사점 */
+
+  .impact {
+    background: var(--paper-tint);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .impact > h4 { margin-bottom: 13px; }
+  .clock {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-wrap: wrap;
+    margin: 0 0 13px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .before { color: var(--ink-faint); text-decoration: line-through; }
+  .arrow { color: var(--ink-faint); font-weight: 500; }
+  .after { color: #1a7f37; }
+  .impact p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  .impact strong { color: var(--ink); font-weight: 700; }
+
+  /* 정직한 주의 문구 */
+
+  .caveat {
+    margin-top: 16px;
+    padding: 15px 17px;
+    background: #fff8e6;
+    border-left: 3px solid #d4a72c;
+    border-radius: 7px;
+    font-size: 15px;
+    line-height: 1.68;
+    color: #574408;
+  }
+  .caveat b { font-weight: 700; }
+
+  /* ---------- 오늘 5분 ---------- */
+
+  .today {
+    background: var(--gh-gray);
+    color: #fff;
+    border-radius: 14px;
+    padding: 34px 26px;
+    margin: 0 0 46px;
+  }
+  .today h2 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+  }
+  .today .sub { margin: 0 0 26px; color: #a8b1ba; font-size: 16px; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 42px;
+    margin-bottom: 20px;
+  }
+  .steps li:last-child { margin-bottom: 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--gh-gray);
+    font-size: 14px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .steps b { display: block; font-size: 17px; font-weight: 700; margin-bottom: 3px; }
+  .steps span { color: #c3cad1; font-size: 15.5px; line-height: 1.65; }
+  .steps code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    background: #3d444d;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #e6edf3;
+  }
+
+  /* ---------- 맺으며 ---------- */
+
+  .closing h2 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+  .closing p { margin: 0 0 18px; color: var(--ink-soft); }
+  .closing strong { color: var(--ink); font-weight: 700; }
+  .pull {
+    margin: 26px 0;
+    padding: 22px 24px;
+    border-left: 3px solid var(--gh-gray);
+    background: var(--paper-tint);
+    border-radius: 0 10px 10px 0;
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  footer {
+    margin-top: 46px;
+    border-top: 1px solid var(--line);
+    padding: 26px 0 56px;
+    font-size: 14.5px;
+    color: var(--ink-faint);
+  }
+  footer p { margin: 0 0 7px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ---------- 데스크톱 ---------- */
+
+  @media (min-width: 640px) {
+    body { font-size: 17.5px; }
+    header { padding: 74px 0 62px; }
+    header h1 { font-size: 42px; }
+    .thesis { font-size: 23px; }
+    article h3 { font-size: 28px; }
+    .today { padding: 42px 38px; }
+    .prompt { padding: 22px 24px 17px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <p class="eyebrow">2026년 8월 · 사내 뉴스레터</p>
+    <h1>CEO가 직접 써보는<br>GitHub Copilot</h1>
+    <p class="thesis">부서에 요청하면 3일,<br><span>직접 해보면 5분.</span></p>
+    <p class="lang"><a href="https://lively-desert-071d8c400.7.azurestaticapps.net">Read in English →</a></p>
+  </div>
+</header>
+
+<nav>
+  <div class="shell">
+    <h2>이번 호에 담은 네 가지</h2>
+    <ol>
+      <li><a href="#case1">보고받은 엑셀을 내가 직접 파본다</a></li>
+      <li><a href="#case2">매일 아침 6시, 업계 동향이 도착해 있다</a></li>
+      <li><a href="#case3">200페이지를 15분에 읽고 회의에 들어간다</a></li>
+      <li><a href="#case4">내가 보고 싶은 생김새로 대시보드를 만든다</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+  <div class="shell">
+
+    <section class="intro">
+      <p class="lead">이 뉴스레터는 조직의 개발 생산성에 관한 이야기가 아닙니다. 대표님 <strong>본인</strong>이 이번 주에 직접 써보실 수 있는 네 가지에 관한 것입니다.</p>
+
+      <p>지금까지 대표님이 무언가 궁금하실 때의 경로는 대체로 이렇습니다. 담당 부서에 요청하고, 부서가 여러 곳에서 자료를 취합하고, 정제된 보고서로 회신합니다. 빠르면 하루, 보통은 사흘입니다.</p>
+
+      <p>이 경로의 진짜 비용은 사흘이 아닙니다. <strong>후속 질문 한 번의 값이 또 사흘</strong>이라는 점입니다. 그래서 대표님은 질문을 스스로 검열하게 됩니다. "이것까지 물어보면 일이 커지겠지" 하고 넘긴 질문들이, 사실은 가장 좋은 질문이었을 수 있습니다.</p>
+
+      <p>GitHub Copilot이 바꾸는 것은 이 경로입니다. 자료를 직접 열어놓고 한국어로 물어보면, 답이 몇 분 안에 나옵니다. 스무 번 되물어도 비용이 늘지 않습니다.</p>
+
+      <div class="reassure">
+        <b>코드를 배우실 필요는 없습니다.</b> 아래 네 사례에서 대표님이 하시는 일은 자료가 든 폴더를 열고, 한국어로 한 문장 말하는 것뿐입니다. Copilot이 뒤에서 파이썬 코드를 쓰긴 하지만, 그 화면은 보지 않으셔도 됩니다. 필요한 건 결과물이고, 결과물만 나옵니다.
+      </div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- ============ 사례 1 ============ -->
+    <article id="case1">
+      <span class="case-num">사례 01</span>
+      <h3>보고받은 엑셀을 내가 직접 파본다</h3>
+
+      <div class="block">
+        <h4>😖 지금은 이렇습니다</h4>
+        <p>월간 실적 보고서를 받아 보시다가 문득 궁금해집니다. "이걸 3년 추이로 놓고 보면 어떤 그림일까?" 담당자에게 물으면 이틀 뒤에 답이 옵니다. 그 답을 보고 또 궁금한 게 생기면, 다시 이틀입니다.</p>
+      </div>
+
+      <div class="block">
+        <h4>💬 이렇게 말하면 됩니다</h4>
+        <div class="prompt">
+          <p class="prompt-text">이 폴더의 월별 실적 엑셀 36개를 합쳐서, 매출 상위 5개 사업부의 3년 추이를 꺾은선 그래프로 그려줘. 전년 동월 대비 증감률도 표로 정리해줘.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">엑셀 파일이 든 폴더를 열어둔 채로 그대로 붙여 넣으시면 됩니다</p>
+            <button class="copy" type="button">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>✅ 그러면 이런 게 나옵니다</h4>
+        <ul class="result">
+          <li>사업부별 3년 추이 꺾은선 그래프 (이미지 파일로 저장되어 그대로 발표 자료에 붙일 수 있습니다)</li>
+          <li>전년 동월 대비 증감률 표</li>
+          <li><strong>원본 엑셀 36개는 손대지 않습니다.</strong> Copilot은 읽기만 하고 결과를 새 파일로 만듭니다</li>
+        </ul>
+      </div>
+
+      <div class="block impact">
+        <h4>📌 그래서 뭐가 달라지나</h4>
+        <p class="clock"><span class="before">이틀</span><span class="arrow">→</span><span class="after">10분</span></p>
+        <p>시간이 줄어든 것은 부수적입니다. 진짜 변화는 <strong>후속 질문을 스무 번 더 하실 수 있게 된다는 것</strong>입니다. "그럼 그 사업부만 분기별로 쪼개봐", "인원당 매출로 다시 계산해봐" — 지금은 각 질문이 이틀이라 못 물어보시던 것들입니다.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <!-- ============ 사례 2 ============ -->
+    <article id="case2">
+      <span class="case-num">사례 02</span>
+      <h3>매일 아침 6시, 업계 동향이 도착해 있다</h3>
+
+      <div class="block">
+        <h4>😖 지금은 이렇습니다</h4>
+        <p>경쟁사 소식을 기사로 접합니다. 누군가 링크를 보내줘서 압니다. 대체로 뒤늦게 압니다.</p>
+      </div>
+
+      <div class="block">
+        <h4>💬 이렇게 말하면 됩니다</h4>
+        <div class="prompt">
+          <p class="prompt-text">경쟁사 A·B·C의 보도자료 페이지와 채용공고를 매일 아침 확인해서, 어제와 달라진 게 있으면 한 장으로 요약해 내 메일로 보내줘.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">A·B·C를 실제 회사명으로 바꿔 넣으시면 됩니다</p>
+            <button class="copy" type="button">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>✅ 그러면 이런 게 나옵니다</h4>
+        <ul class="result">
+          <li>매일 아침 자동으로 도착하는 한 장짜리 요약 메일</li>
+          <li>어제와 달라진 것만 추립니다. 변화가 없으면 메일이 오지 않습니다</li>
+          <li>한 번 만들어두면 계속 굴러갑니다. 매일 다시 시킬 필요가 없습니다</li>
+        </ul>
+      </div>
+
+      <div class="block impact">
+        <h4>📌 그래서 뭐가 달라지나</h4>
+        <p class="clock"><span class="before">남이 알려줄 때</span><span class="arrow">→</span><span class="after">매일 아침 6시</span></p>
+        <p><strong>경쟁사의 채용공고는 그 회사가 다음에 무엇을 할지에 대한 가장 정직한 신호입니다.</strong> 보도자료는 이미 결정된 일을 알리지만, 채용공고는 아직 시작하지 않은 일을 알립니다. 대체로 6개월 빠릅니다.</p>
+        <div class="caveat">
+          <b>솔직히 말씀드리면,</b> 이 사례는 네 가지 중 혼자 끝내기가 가장 까다롭습니다. "매일 아침 자동으로"를 만들려면 정해진 시간에 실행되도록 하는 설정이 한 번 필요합니다. 첫 설정만 IT팀에 5분 도움을 청하시면, 그다음부터는 대표님이 직접 "요약에 채용공고 말고 특허 등록도 넣어줘" 같은 수정을 하실 수 있습니다.
+        </div>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <!-- ============ 사례 3 ============ -->
+    <article id="case3">
+      <span class="case-num">사례 03</span>
+      <h3>200페이지를 15분에 읽고,<br>날카로운 질문을 챙겨 회의에 들어간다</h3>
+
+      <div class="block">
+        <h4>😖 지금은 이렇습니다</h4>
+        <p>이사회 전날 밤에 두꺼운 자료가 도착합니다. 앞부분과 요약 페이지만 읽고 회의에 들어갑니다. 회의 중에 "이 숫자는 어떻게 나온 겁니까"라고 묻고 싶지만, 근거 페이지를 못 찾아 넘어갑니다.</p>
+      </div>
+
+      <div class="block">
+        <h4>💬 이렇게 말하면 됩니다</h4>
+        <div class="prompt">
+          <p class="prompt-text">이 사업계획서를 읽고 세 가지를 정리해줘. 1) 핵심 주장 5개 2) 근거가 약한 대목 3) 내가 이 회의에서 반드시 물어봐야 할 질문 7개. 특히 숫자 가정이 낙관적인 부분을 지적해줘.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">PDF나 워드 파일을 열어둔 채로 물어보시면 됩니다</p>
+            <button class="copy" type="button">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>✅ 그러면 이런 게 나옵니다</h4>
+        <ul class="result">
+          <li>1페이지 브리핑 — 핵심 주장 5개와 각각의 근거 위치</li>
+          <li>근거가 약하거나 가정이 낙관적인 대목 목록</li>
+          <li>회의에서 물어볼 질문 7개</li>
+        </ul>
+      </div>
+
+      <div class="block impact">
+        <h4>📌 그래서 뭐가 달라지나</h4>
+        <p class="clock"><span class="before">덜 읽은 채로 회의</span><span class="arrow">→</span><span class="after">15분 준비 후 회의</span></p>
+        <p>여기서 요약은 부수적입니다. <strong>핵심은 "근거가 약한 대목"입니다.</strong> 요약은 비서도 해드릴 수 있습니다. 하지만 자료를 의심하며 읽고 반박 지점을 찾아주는 것은 다른 일입니다. 좋은 질문 하나가 잘못된 투자 결정을 막습니다.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <!-- ============ 사례 4 ============ -->
+    <article id="case4">
+      <span class="case-num">사례 04</span>
+      <h3>내가 보고 싶은 생김새로<br>대시보드를 만든다</h3>
+
+      <div class="block">
+        <h4>😖 지금은 이렇습니다</h4>
+        <p>"이 지표들을 한 화면에 모아서 보고 싶습니다"라고 설명하는 데 30분이 걸립니다. 2주 뒤에 나온 화면은 대표님이 머릿속에 그린 것과 다릅니다. 다시 설명합니다.</p>
+      </div>
+
+      <div class="block">
+        <h4>💬 이렇게 말하면 됩니다</h4>
+        <div class="prompt">
+          <p class="prompt-text">이 CSV 파일들로 웹 대시보드를 만들어줘. 맨 위엔 이번 달 매출·영업이익·인원 3개 숫자를 크게, 그 아래엔 사업부별 순위를 표로. 휴대폰에서도 잘 보이게 만들어줘.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">엑셀이나 CSV가 든 폴더를 열어둔 채로 물어보시면 됩니다</p>
+            <button class="copy" type="button">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>✅ 그러면 이런 게 나옵니다</h4>
+        <ul class="result">
+          <li>브라우저로 바로 열리는 대시보드 화면</li>
+          <li>마음에 안 들면 <strong>"숫자를 더 크게", "순위를 위로 올려줘"</strong>라고 말하면 즉시 바뀝니다</li>
+          <li>완성된 화면을 그대로 담당 부서에 보내 "이렇게 만들어 주세요"라고 하실 수 있습니다</li>
+        </ul>
+      </div>
+
+      <div class="block impact">
+        <h4>📌 그래서 뭐가 달라지나</h4>
+        <p class="clock"><span class="before">설명 30분 + 대기 2주</span><span class="arrow">→</span><span class="after">20분</span></p>
+        <p><strong>설명하는 대신 만들어서 보여주게 됩니다.</strong> 요구사항이 말로 전달되는 과정에서 늘 절반이 사라졌습니다. 완성된 화면을 손에 들고 이야기를 시작하면, 그 손실이 없어집니다.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <!-- ============ 오늘 5분 ============ -->
+    <section class="today">
+      <h2>오늘 5분, 이것만</h2>
+      <p class="sub">네 사례를 다 하실 필요는 없습니다. 사례 01 하나만 해보시면 나머지는 같은 방식입니다.</p>
+      <ol class="steps">
+        <li>
+          <b>VS Code와 Copilot을 설치합니다</b>
+          <span>IT팀에 "VS Code에 Copilot 깔아주세요"라고 하시면 5분입니다. 직접 하실 경우 <code>code.visualstudio.com</code>에서 받아 설치하고, 왼쪽 확장 메뉴에서 Copilot을 검색해 설치하시면 됩니다.</span>
+        </li>
+        <li>
+          <b>자료가 든 폴더를 엽니다</b>
+          <span>실적 엑셀들이 모여 있는 폴더를 VS Code로 끌어다 놓으시면 됩니다. 파일을 하나하나 열어볼 필요는 없습니다.</span>
+        </li>
+        <li>
+          <b>한국어로 한 문장 물어봅니다</b>
+          <span>채팅창에 위 프롬프트를 붙여 넣고 보내십시오. 코드가 지나가는 화면이 보이면 무시하시고, 마지막에 나오는 결과만 보시면 됩니다.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 맺으며 ============ -->
+    <section class="closing">
+      <h2>맺으며</h2>
+
+      <p>이 네 사례에는 공통점이 하나 있습니다. 어느 것도 <strong>새로운 정보를 만들어내지 않는다</strong>는 점입니다. 실적 엑셀은 이미 있었고, 경쟁사 채용공고는 공개되어 있었고, 사업계획서는 이미 대표님 손에 있었습니다.</p>
+
+      <p>바뀐 것은 그 정보에 닿는 데 걸리는 시간뿐입니다. 그런데 그 시간이 사흘에서 몇 분으로 줄면, 질문의 성격 자체가 달라집니다. 사흘 걸리는 질문은 확신이 있을 때만 하게 되고, 몇 분 걸리는 질문은 그냥 궁금해서 하게 됩니다. 후자에서 좋은 의사결정이 나옵니다.</p>
+
+      <p class="pull">대표님이 직접 써보시면, 조직에 "이걸 쓰라"고 말할 때의 설득력이 완전히 달라집니다.</p>
+
+      <p>그리고 한 가지 더 말씀드리면 — 대표님이 위 네 가지를 직접 해보시는 것 자체가 조직에 보내는 가장 강한 신호입니다. AI 도구 도입은 대체로 위에서 지시로 내려올 때 형식적으로 소비되고, 위에서 먼저 써봤을 때 실제로 퍼집니다.</p>
+
+      <p>라이선스 발급이나 첫 설치 지원이 필요하시면 아래로 연락 주십시오.</p>
+    </section>
+
+    <footer>
+      <p><strong>발행</strong> 2026년 8월 · 사내 뉴스레터</p>
+      <p><strong>라이선스 및 설치 문의</strong> IT팀</p>
+      <p><a href="https://lively-desert-071d8c400.7.azurestaticapps.net">English edition</a></p>
+      <p><a href="https://github.com/features/copilot">GitHub Copilot 공식 페이지</a></p>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.prompt');
+      var text = box.querySelector('.prompt-text').textContent.trim();
+
+      function done() {
+        btn.textContent = '복사됐습니다';
+        btn.classList.add('done');
+        setTimeout(function () {
+          btn.textContent = '복사';
+          btn.classList.remove('done');
+        }, 1800);
+      }
+
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { btn.textContent = '복사 실패'; setTimeout(function () { btn.textContent = '복사'; }, 1800); }
+        document.body.removeChild(ta);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

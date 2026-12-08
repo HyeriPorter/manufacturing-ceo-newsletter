@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Copilot, Hands On · Internal Newsletter, August 2026</title>
+<meta name="description" content="Ask a department: three days. Do it yourself: five minutes. Four things a non-technical CEO can try with GitHub Copilot this week.">
+<style>
+  :root {
+    --ink: #1c1f23;
+    --ink-soft: #4a5058;
+    --ink-faint: #6e767f;
+    --line: #e3e6ea;
+    --paper: #ffffff;
+    --paper-tint: #f7f8fa;
+    --gh-gray: #24292f;
+    --accent: #0969da;
+    --accent-tint: #ddf0ff;
+    --shell: 720px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+                 Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.72;
+    letter-spacing: -0.005em;
+    overflow-wrap: break-word;
+  }
+
+  .shell { max-width: var(--shell); margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- header ---------- */
+
+  header {
+    background: var(--gh-gray);
+    color: #fff;
+    padding: 52px 0 44px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #a8b1ba;
+    margin: 0 0 20px;
+  }
+  header h1 {
+    font-size: 31px;
+    line-height: 1.24;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    margin: 0 0 22px;
+  }
+  .thesis {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #3d444d;
+    letter-spacing: -0.022em;
+  }
+  .thesis span { color: #79c0ff; }
+
+  .lang {
+    margin: 22px 0 0;
+    font-size: 14.5px;
+  }
+  .lang a {
+    color: #a8b1ba;
+    text-decoration: none;
+    border-bottom: 1px solid #4a5058;
+    padding-bottom: 1px;
+  }
+  .lang a:hover { color: #fff; border-bottom-color: #fff; }
+
+  /* ---------- contents ---------- */
+
+  nav {
+    background: var(--paper-tint);
+    border-bottom: 1px solid var(--line);
+    padding: 26px 0;
+  }
+  nav h2 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 14px;
+  }
+  nav ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  nav li { counter-increment: toc; margin-bottom: 9px; display: flex; gap: 11px; }
+  nav li:last-child { margin-bottom: 0; }
+  nav li::before {
+    content: counter(toc);
+    flex: 0 0 21px;
+    height: 21px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background: var(--gh-gray);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15.5px;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---------- body ---------- */
+
+  main { padding: 46px 0 0; }
+
+  .intro p { margin: 0 0 20px; color: var(--ink-soft); }
+  .intro p.lead {
+    font-size: 19px;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    line-height: 1.62;
+  }
+  .intro strong { color: var(--ink); font-weight: 700; }
+
+  .reassure {
+    margin: 30px 0 0;
+    padding: 18px 20px;
+    background: var(--accent-tint);
+    border-radius: 10px;
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: #0a3069;
+  }
+  .reassure b { font-weight: 700; }
+
+  hr.sep {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 46px 0;
+  }
+
+  /* ---------- case cards ---------- */
+
+  article { margin: 0 0 14px; }
+
+  .case-num {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 9px;
+  }
+  article h3 {
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    margin: 0 0 26px;
+  }
+
+  .block { margin: 0 0 24px; }
+  .block:last-child { margin-bottom: 0; }
+  .block > h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-faint);
+    margin: 0 0 9px;
+  }
+  .block > p { margin: 0; color: var(--ink-soft); }
+
+  /* prompt box */
+
+  .prompt {
+    background: var(--paper-tint);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 19px 20px 15px;
+  }
+  .prompt-text {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.66;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .prompt-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+  }
+  .prompt-hint { font-size: 13px; color: var(--ink-faint); margin: 0; }
+  .copy {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .copy:hover { border-color: var(--gh-gray); background: var(--gh-gray); color: #fff; }
+  .copy.done { border-color: #1a7f37; background: #1a7f37; color: #fff; }
+
+  /* results */
+
+  .result { margin: 0; padding: 0; list-style: none; }
+  .result li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 9px;
+    color: var(--ink-soft);
+  }
+  .result li:last-child { margin-bottom: 0; }
+  .result li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .result strong { color: var(--ink); font-weight: 700; }
+
+  /* impact */
+
+  .impact {
+    background: var(--paper-tint);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .impact > h4 { margin-bottom: 13px; }
+  .clock {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-wrap: wrap;
+    margin: 0 0 13px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .before { color: var(--ink-faint); text-decoration: line-through; }
+  .arrow { color: var(--ink-faint); font-weight: 500; }
+  .after { color: #1a7f37; }
+  .impact p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  .impact strong { color: var(--ink); font-weight: 700; }
+
+  .caveat {
+    margin-top: 16px;
+    padding: 15px 17px;
+    background: #fff8e6;
+    border-left: 3px solid #d4a72c;
+    border-radius: 7px;
+    font-size: 15px;
+    line-height: 1.64;
+    color: #574408;
+  }
+  .caveat b { font-weight: 700; }
+
+  /* ---------- five minutes ---------- */
+
+  .today {
+    background: var(--gh-gray);
+    color: #fff;
+    border-radius: 14px;
+    padding: 34px 26px;
+    margin: 0 0 46px;
+  }
+  .today h2 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    margin: 0 0 8px;
+  }
+  .today .sub { margin: 0 0 26px; color: #a8b1ba; font-size: 16px; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 42px;
+    margin-bottom: 20px;
+  }
+  .steps li:last-child { margin-bottom: 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--gh-gray);
+    font-size: 14px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .steps b { display: block; font-size: 17px; font-weight: 700; margin-bottom: 3px; }
+  .steps span { color: #c3cad1; font-size: 15.5px; line-height: 1.62; }
+  .steps code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    background: #3d444d;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #e6edf3;
+  }
+
+  /* ---------- closing ---------- */
+
+  .closing h2 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    margin: 0 0 18px;
+  }
+  .closing p { margin: 0 0 18px; color: var(--ink-soft); }
+  .closing strong { color: var(--ink); font-weight: 700; }
+  .pull {
+    margin: 26px 0;
+    padding: 22px 24px;
+    border-left: 3px solid var(--gh-gray);
+    background: var(--paper-tint);
+    border-radius: 0 10px 10px 0;
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.52;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+
+  footer {
+    margin-top: 46px;
+    border-top: 1px solid var(--line);
+    padding: 26px 0 56px;
+    font-size: 14.5px;
+    color: var(--ink-faint);
+  }
+  footer p { margin: 0 0 7px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ---------- desktop ---------- */
+
+  @media (min-width: 640px) {
+    body { font-size: 17.5px; }
+    header { padding: 74px 0 62px; }
+    header h1 { font-size: 43px; }
+    .thesis { font-size: 23px; }
+    article h3 { font-size: 29px; }
+    .today { padding: 42px 38px; }
+    .prompt { padding: 22px 24px 17px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <p class="eyebrow">Internal Newsletter · August 2026</p>
+    <h1>GitHub Copilot,<br>Hands On</h1>
+    <p class="thesis">Ask a department: three days.<br><span>Do it yourself: five minutes.</span></p>
+    <p class="lang"><a href="https://wonderful-flower-06af82a00.7.azurestaticapps.net">한국어로 보기 →</a></p>
+  </div>
+</header>
+
+<nav>
+  <div class="shell">
+    <h2>Four things in this issue</h2>
+    <ol>
+      <li><a href="#case1">Digging into the spreadsheets you were handed</a></li>
+      <li><a href="#case2">Industry moves, waiting for you at 6 a.m.</a></li>
+      <li><a href="#case3">200 pages in 15 minutes, with sharp questions ready</a></li>
+      <li><a href="#case4">The dashboard, built the way you picture it</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+  <div class="shell">
+
+    <section class="intro">
+      <p class="lead">This newsletter isn't about developer productivity across the company. It's about four things <strong>you</strong> can try yourself this week.</p>
+
+      <p>Today, when something makes you curious, the path looks roughly like this: you ask a team, the team pulls data from several places, and a polished report comes back. Best case, a day. Usually three.</p>
+
+      <p>The real cost isn't the three days. It's that <strong>the follow-up question costs another three days</strong>. So you start censoring your own questions — "asking that would turn into a whole project." The questions you let go of that way are often the best ones.</p>
+
+      <p>What GitHub Copilot changes is that path. Open the files, ask in plain English, get an answer in minutes. Ask twenty follow-ups and the cost doesn't grow.</p>
+
+      <div class="reassure">
+        <b>You don't need to learn to code.</b> In all four cases below, your job is to open a folder and type one sentence in English. Copilot writes Python behind the scenes, but you never have to look at that screen. What you need is the result, and the result is what you get.
+      </div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- ============ case 1 ============ -->
+    <article id="case1">
+      <span class="case-num">Case 01</span>
+      <h3>Digging into the spreadsheets you were handed</h3>
+
+      <div class="block">
+        <h4>😖 How it goes today</h4>
+        <p>You're reading the monthly numbers and a question surfaces: "What does this look like as a three-year trend?" You ask, and the answer comes back in two days. If that answer raises another question, that's two more days.</p>
+      </div>
+
+      <div class="block">
+        <h4>💬 What you say</h4>
+        <div class="prompt">
+          <p class="prompt-text">Combine the 36 monthly spreadsheets in this folder and chart the three-year trend for the top 5 business units by revenue as a line graph. Also give me a table of year-over-year change by month.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">Paste this with the folder of spreadsheets open</p>
+            <button class="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>✅ What comes back</h4>
+        <ul class="result">
+          <li>A three-year line chart by business unit, saved as an image you can drop straight into a deck</li>
+          <li>A year-over-year change table</li>
+          <li><strong>Your 36 original files are untouched.</strong> Copilot only reads them and writes results to new files</li>
+        </ul>
+      </div>
+
+      <div class="block impact">
+        <h4>📌 What actually changes</h4>
+        <p class="clock"><span class="before">Two days</span><span class="arrow">→</span><span class="after">10 minutes</span></p>
+        <p>The time saved is the smaller half. The real shift is that <strong>you can now ask twenty follow-ups</strong>. "Now break that unit out by quarter." "Recalculate it per head." Those are the questions you skip today because each one costs two days.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <!-- ============ case 2 ============ -->
+    <article id="case2">
+      <span class="case-num">Case 02</span>
+      <h3>Industry moves, waiting for you at 6 a.m.</h3>
+
+      <div class="block">
+        <h4>😖 How it goes today</h4>
+        <p>You learn what competitors are doing from the press. Or because someone forwards you a link. Usually late.</p>
+      </div>
+
+      <div class="block">
+        <h4>💬 What you say</h4>
+        <div class="prompt">
+          <p class="prompt-text">Every morning, check the press release pages and job postings for competitors A, B, and C. If anything changed since yesterday, summarize it on one page and email it to me.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">Replace A, B, and C with real company names</p>
+            <button class="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>✅ What comes back</h4>
+        <ul class="result">
+          <li>A one-page summary in your inbox every morning, automatically</li>
+          <li>Only what changed since yesterday. Nothing changed, no email</li>
+          <li>Set it up once and it keeps running. You don't re-ask each day</li>
+        </ul>
+      </div>
+
+      <div class="block impact">
+        <h4>📌 What actually changes</h4>
+        <p class="clock"><span class="before">Whenever someone tells you</span><span class="arrow">→</span><span class="after">6 a.m., daily</span></p>
+        <p><strong>A competitor's job postings are the most honest signal you'll get about what they plan to do next.</strong> Press releases announce decisions already made; job postings reveal work that hasn't started. Typically six months earlier.</p>
+        <div class="caveat">
+          <b>To be straight with you:</b> this is the hardest of the four to finish on your own. Making it run "every morning, automatically" requires setting up a scheduled job once. Borrow five minutes of IT's time for that first setup, and from then on you can make changes yourself — "add patent filings to the summary, drop the job postings" — without asking anyone.
+        </div>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <!-- ============ case 3 ============ -->
+    <article id="case3">
+      <span class="case-num">Case 03</span>
+      <h3>200 pages in 15 minutes,<br>with sharp questions ready</h3>
+
+      <div class="block">
+        <h4>😖 How it goes today</h4>
+        <p>The board deck lands the night before. You read the front section and the summary page, then walk in. Mid-meeting you want to ask "where does this number come from?" — but you can't find the supporting page fast enough, so you let it go.</p>
+      </div>
+
+      <div class="block">
+        <h4>💬 What you say</h4>
+        <div class="prompt">
+          <p class="prompt-text">Read this business plan and give me three things: 1) the 5 core claims, 2) the places where the evidence is weak, 3) the 7 questions I should be sure to ask in this meeting. Flag anywhere the numeric assumptions look optimistic.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">Ask this with the PDF or Word file open</p>
+            <button class="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>✅ What comes back</h4>
+        <ul class="result">
+          <li>A one-page brief: 5 core claims and where each is supported</li>
+          <li>A list of thin evidence and optimistic assumptions</li>
+          <li>7 questions to ask in the room</li>
+        </ul>
+      </div>
+
+      <div class="block impact">
+        <h4>📌 What actually changes</h4>
+        <p class="clock"><span class="before">Walking in half-read</span><span class="arrow">→</span><span class="after">15 minutes of prep</span></p>
+        <p>The summary is the incidental part. <strong>The point is "where the evidence is weak."</strong> An assistant can summarize a document for you. Reading it skeptically and finding the places to push back is a different job. One good question prevents one bad investment.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <!-- ============ case 4 ============ -->
+    <article id="case4">
+      <span class="case-num">Case 04</span>
+      <h3>The dashboard, built the way<br>you picture it</h3>
+
+      <div class="block">
+        <h4>😖 How it goes today</h4>
+        <p>You spend 30 minutes explaining that you want these metrics on one screen. Two weeks later the screen arrives, and it isn't what you had in your head. So you explain again.</p>
+      </div>
+
+      <div class="block">
+        <h4>💬 What you say</h4>
+        <div class="prompt">
+          <p class="prompt-text">Build a web dashboard from these CSV files. Put this month's revenue, operating profit, and headcount at the top as three big numbers, with a ranked table of business units underneath. Make it work on a phone.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">Ask this with the folder of spreadsheets or CSVs open</p>
+            <button class="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>✅ What comes back</h4>
+        <ul class="result">
+          <li>A dashboard that opens in your browser</li>
+          <li>Don't like it? Say <strong>"make the numbers bigger"</strong> or <strong>"move the ranking to the top"</strong> and it changes on the spot</li>
+          <li>You can send the finished screen to the team and say "build this"</li>
+        </ul>
+      </div>
+
+      <div class="block impact">
+        <h4>📌 What actually changes</h4>
+        <p class="clock"><span class="before">30 min explaining + 2 weeks waiting</span><span class="arrow">→</span><span class="after">20 minutes</span></p>
+        <p><strong>You stop describing and start showing.</strong> Half of any requirement has always been lost in the retelling. Start the conversation holding the finished screen and that loss disappears.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <!-- ============ five minutes ============ -->
+    <section class="today">
+      <h2>Five minutes, today</h2>
+      <p class="sub">You don't need to do all four. Try Case 01 once — the rest work the same way.</p>
+      <ol class="steps">
+        <li>
+          <b>Install VS Code and Copilot</b>
+          <span>Ask IT to "set up Copilot in VS Code" and it's a five-minute job. To do it yourself: download from <code>code.visualstudio.com</code>, install it, then search for Copilot in the Extensions panel on the left.</span>
+        </li>
+        <li>
+          <b>Open the folder with your files in it</b>
+          <span>Drag the folder holding your spreadsheets onto VS Code. You don't need to open the files one by one.</span>
+        </li>
+        <li>
+          <b>Ask one question in plain English</b>
+          <span>Paste one of the prompts above into the chat panel and send it. If you see code scrolling past, ignore it — look at the result at the end.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ closing ============ -->
+    <section class="closing">
+      <h2>One last thing</h2>
+
+      <p>All four cases have something in common: none of them <strong>create new information</strong>. The spreadsheets already existed. The competitor job postings were public. The business plan was already in your hands.</p>
+
+      <p>The only thing that changed is how long it takes to reach that information. But when that drops from three days to a few minutes, the character of the questions changes too. A three-day question only gets asked when you're already fairly sure. A five-minute question gets asked out of plain curiosity. The second kind is where good decisions come from.</p>
+
+      <p class="pull">Once you've used it yourself, telling the company to use it lands completely differently.</p>
+
+      <p>And one more thing worth saying: you trying these four yourself is the strongest signal you can send. AI tooling that arrives as a directive from above tends to get consumed as a formality. Tooling the top of the house used first tends to actually spread.</p>
+
+      <p>For licenses or help with the first install, reach out below.</p>
+    </section>
+
+    <footer>
+      <p><strong>Published</strong> August 2026 · Internal Newsletter</p>
+      <p><strong>Licenses and setup</strong> IT team</p>
+      <p><a href="https://wonderful-flower-06af82a00.7.azurestaticapps.net">한국어판 (Korean edition)</a></p>
+      <p><a href="https://github.com/features/copilot">GitHub Copilot official page</a></p>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.prompt');
+      var text = box.querySelector('.prompt-text').textContent.trim();
+
+      function done() {
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function () {
+          btn.textContent = 'Copy';
+          btn.classList.remove('done');
+        }, 1800);
+      }
+
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { btn.textContent = 'Copy failed'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); }
+        document.body.removeChild(ta);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
