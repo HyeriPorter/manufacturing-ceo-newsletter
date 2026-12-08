@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>From an AI-operated company to one that can trust AI · December 2026 CEO Newsletter</title>
+<meta name="description" content="How manufacturers can build and protect their company IQ. The December 2026 CEO newsletter.">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --cp-bg: #f7f4ef;
+    --cp-bg-elevated: #fcfbf8;
+    --cp-surface: #ffffff;
+    --cp-surface-soft: #f5f5f5;
+    --cp-border: #dedede;
+    --cp-border-strong: #919191;
+    --cp-text: #242424;
+    --cp-text-muted: #5c5c5c;
+    --cp-text-soft: #6f6f6f;
+    --cp-accent: #b11f4b;
+    --cp-accent-hover: #9a1a41;
+    --cp-accent-soft: rgba(177, 31, 75, 0.08);
+    --cp-accent-fg: #ffffff;
+    --cp-success: #16a34a;
+    --cp-danger: #dc2626;
+    --cp-warning: #f59e0b;
+    --cp-link: #0078d4;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+    --cp-overlay: rgba(255, 255, 255, 0.8);
+    --cp-panel: rgba(255, 255, 255, 0.86);
+    --cp-panel-strong: rgba(255, 255, 255, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.55);
+    --cp-highlight: rgba(177, 31, 75, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --cp-bg: #3d3b3a;
+    --cp-bg-elevated: #343231;
+    --cp-surface: #292929;
+    --cp-surface-soft: #2e2e2e;
+    --cp-border: #474747;
+    --cp-border-strong: #5f5f5f;
+    --cp-text: #dedede;
+    --cp-text-muted: #919191;
+    --cp-text-soft: #b0b0b0;
+    --cp-accent: #fd8ea1;
+    --cp-accent-hover: #fb7b91;
+    --cp-accent-soft: rgba(253, 142, 161, 0.14);
+    --cp-accent-fg: #1a1a1a;
+    --cp-success: #4ade80;
+    --cp-danger: #f87171;
+    --cp-warning: #fbbf24;
+    --cp-link: #4da6ff;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --cp-overlay: rgba(41, 41, 41, 0.88);
+    --cp-panel: rgba(41, 41, 41, 0.72);
+    --cp-panel-strong: rgba(41, 41, 41, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.04);
+    --cp-highlight: rgba(253, 142, 161, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cp-bg);
+    color: var(--cp-text);
+    font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    letter-spacing: -0.012em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .shell { width: min(100% - 44px, 780px); margin: 0 auto; }
+  header {
+    padding: 72px 0 62px;
+    background: var(--cp-text);
+    color: var(--cp-surface);
+  }
+  .eyebrow {
+    margin: 0 0 20px;
+    color: var(--cp-border-strong);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .09em;
+  }
+  h1 {
+    margin: 0 0 24px;
+    color: var(--cp-surface);
+    font-size: clamp(34px, 7vw, 48px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -.04em;
+  }
+  .thesis {
+    margin: 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--cp-border-strong);
+    color: var(--cp-surface);
+    font-size: clamp(20px, 4vw, 24px);
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: -.025em;
+  }
+  .thesis span { color: var(--cp-accent); }
+  .lang { margin: 22px 0 0; font-size: 14.5px; }
+  .lang a {
+    color: var(--cp-border-strong);
+    text-decoration: none;
+    border-bottom: 1px solid var(--cp-border-strong);
+  }
+  .lang a:hover { color: var(--cp-surface); border-bottom-color: var(--cp-surface); }
+  main { padding: 48px 0 0; }
+  .summary {
+    padding: 28px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+    box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border);
+  }
+  .summary p {
+    margin: 0;
+    color: var(--cp-text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: -.022em;
+  }
+  .summary p + p {
+    margin-top: 14px;
+    color: var(--cp-text-muted);
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .summary-card {
+    padding: 20px 18px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+    box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border);
+  }
+  .summary-card b {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--cp-accent);
+    font-size: 14px;
+  }
+  .summary-card span {
+    color: var(--cp-text-muted);
+    font-size: 14px;
+    line-height: 1.58;
+  }
+  nav {
+    margin-top: 32px;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--cp-surface-soft);
+  }
+  nav h2 {
+    margin: 0 0 12px;
+    color: var(--cp-text-soft);
+    font-size: 12px;
+    letter-spacing: .09em;
+  }
+  nav ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  nav li {
+    display: flex;
+    gap: 11px;
+    margin-bottom: 8px;
+    counter-increment: toc;
+  }
+  nav li:last-child { margin-bottom: 0; }
+  nav li::before {
+    content: counter(toc);
+    display: grid;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+    margin-top: 3px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cp-text);
+    color: var(--cp-surface);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  nav a {
+    color: var(--cp-text);
+    text-decoration: none;
+    font-size: 15.5px;
+    font-weight: 650;
+  }
+  nav a:hover { color: var(--cp-accent); }
+  hr {
+    margin: 52px 0;
+    border: 0;
+    border-top: 1px solid var(--cp-border);
+  }
+  article { scroll-margin-top: 20px; }
+  .topic {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--cp-accent);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .08em;
+  }
+  article h2 {
+    margin: 0 0 24px;
+    font-size: clamp(27px, 5vw, 34px);
+    line-height: 1.35;
+    letter-spacing: -.035em;
+  }
+  article p {
+    margin: 0 0 18px;
+    color: var(--cp-text-muted);
+  }
+  .flow {
+    margin: 28px 0;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--cp-text);
+    color: var(--cp-surface);
+  }
+  .flow ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: flow;
+  }
+  .flow li {
+    position: relative;
+    margin-bottom: 18px;
+    padding-left: 44px;
+    color: var(--cp-border-strong);
+    counter-increment: flow;
+  }
+  .flow li:last-child { margin-bottom: 0; }
+  .flow li::before {
+    content: counter(flow);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .flow b { color: var(--cp-surface); }
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0;
+    padding: 22px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+  }
+  .before-after div {
+    font-size: 17px;
+    font-weight: 750;
+    text-align: center;
+  }
+  .before { color: var(--cp-text-soft); text-decoration: line-through; }
+  .arrow { color: var(--cp-accent); font-size: 22px; }
+  .after { color: var(--cp-success); }
+  .ceo-message {
+    margin-top: 28px;
+    padding: 22px 24px;
+    border-left: 3px solid var(--cp-accent);
+    border-radius: 0 .625rem .625rem 0;
+    background: var(--cp-accent-soft);
+  }
+  .ceo-message b {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--cp-accent);
+    font-size: 13px;
+    letter-spacing: .06em;
+  }
+  .ceo-message p {
+    margin: 0;
+    color: var(--cp-text);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.62;
+  }
+  .case-card {
+    margin: 28px 0;
+    padding: 26px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+    box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border);
+  }
+  .case-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--cp-accent);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .08em;
+  }
+  .case-card h3 {
+    margin: 0 0 18px;
+    font-size: 21px;
+    line-height: 1.4;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .metric {
+    padding: 18px 12px;
+    border-radius: .625rem;
+    background: var(--cp-surface-soft);
+    text-align: center;
+  }
+  .metric strong {
+    display: block;
+    color: var(--cp-accent);
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .metric span {
+    display: block;
+    margin-top: 5px;
+    color: var(--cp-text-soft);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .source {
+    margin: 0 !important;
+    color: var(--cp-text-soft) !important;
+    font-size: 12.5px;
+  }
+  .source a { color: var(--cp-link); text-decoration: none; }
+  .source a:hover { text-decoration: underline; }
+  .decisions {
+    display: grid;
+    gap: 12px;
+    margin: 26px 0;
+  }
+  .decision {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+  }
+  .decision-no {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cp-accent);
+    color: var(--cp-accent-fg);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .decision h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+  }
+  .decision p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.62;
+  }
+  .prompt {
+    margin: 28px 0;
+    padding: 22px;
+    border: 1px solid var(--cp-border);
+    border-left: 3px solid var(--cp-accent);
+    border-radius: 8px;
+    background: var(--cp-surface-soft);
+  }
+  .prompt h3 {
+    margin: 0 0 14px;
+    font-size: 17px;
+  }
+  .prompt-text {
+    margin: 0 !important;
+    color: var(--cp-text) !important;
+    white-space: pre-line;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.72;
+  }
+  .prompt-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--cp-border);
+  }
+  .prompt-foot span {
+    color: var(--cp-text-soft);
+    font-size: 13px;
+  }
+  button {
+    appearance: none;
+    padding: 8px 15px;
+    border: 1px solid var(--cp-border);
+    border-radius: 7px;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    cursor: pointer;
+    font: 650 13.5px/1.4 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  button:hover {
+    border-color: var(--cp-accent);
+    background: var(--cp-accent);
+    color: var(--cp-accent-fg);
+  }
+  .today {
+    margin-top: 48px;
+    padding: 32px 28px;
+    border-radius: 16px;
+    background: var(--cp-text);
+    color: var(--cp-surface);
+  }
+  .today h2 {
+    margin: 0 0 8px;
+    color: var(--cp-surface);
+    font-size: 23px;
+  }
+  .today > p {
+    margin: 0 0 22px;
+    color: var(--cp-border-strong);
+  }
+  .today ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: week;
+  }
+  .today li {
+    position: relative;
+    margin-bottom: 17px;
+    padding-left: 48px;
+    color: var(--cp-border-strong);
+    counter-increment: week;
+  }
+  .today li:last-child { margin-bottom: 0; }
+  .today li::before {
+    content: counter(week) "주";
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 34px;
+    height: 28px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .today b { color: var(--cp-surface); }
+  .closing {
+    margin: 52px 0 0;
+    padding: 36px 28px;
+    border-top: 1px solid var(--cp-border);
+    border-bottom: 1px solid var(--cp-border);
+    text-align: center;
+  }
+  .closing p {
+    margin: 0;
+    color: var(--cp-text-muted);
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.65;
+  }
+  .closing strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--cp-text);
+    font-size: 24px;
+    line-height: 1.5;
+  }
+  footer {
+    padding: 28px 0 56px;
+    color: var(--cp-text-soft);
+    font-size: 13.5px;
+  }
+  footer p { margin: 0 0 6px; }
+  footer a { color: var(--cp-link); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 26px 0;
+  }
+  .timeline-card {
+    display: block;
+    padding: 16px 12px;
+    border: 1px solid var(--cp-border);
+    border-radius: .625rem;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    text-decoration: none;
+  }
+  .timeline-card:hover { border-color: var(--cp-accent); background: var(--cp-accent-soft); }
+  .timeline-card b {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--cp-accent);
+    font-size: 12px;
+    letter-spacing: .06em;
+  }
+  .timeline-card strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+  .timeline-card span {
+    color: var(--cp-text-soft);
+    font-size: 12px;
+    line-height: 1.48;
+  }
+  .iq-map {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 24px 0;
+  }
+  .iq-item {
+    padding: 17px;
+    border: 1px solid var(--cp-border);
+    border-radius: .625rem;
+    background: var(--cp-surface-soft);
+  }
+  .iq-item b { display: block; margin-bottom: 5px; font-size: 15px; }
+  .iq-item span { color: var(--cp-text-muted); font-size: 13.5px; line-height: 1.55; }
+  .connector {
+    margin: 16px 0 0;
+    padding: 14px 18px;
+    border-radius: .625rem;
+    background: var(--cp-accent-soft);
+    color: var(--cp-text);
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .scenes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 26px 0;
+  }
+  .scene {
+    padding: 20px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+  }
+  .scene-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .scene-no { color: var(--cp-accent); font-size: 12px; font-weight: 750; letter-spacing: .06em; }
+  .badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .badge {
+    display: inline-block;
+    padding: 3px 7px;
+    border: 1px solid var(--cp-border);
+    border-radius: 12px;
+    background: var(--cp-surface-soft);
+    color: var(--cp-text-soft);
+    font-size: 10px;
+    font-weight: 750;
+  }
+  .badge.ga { color: var(--cp-success); }
+  .badge.preview { color: var(--cp-warning); }
+  .badge.frontier { color: var(--cp-accent); }
+  .scene h3 { margin: 0 0 9px; font-size: 17px; line-height: 1.45; }
+  .scene p { margin: 0 0 9px; font-size: 14px; line-height: 1.58; }
+  .scene .problem { color: var(--cp-text-soft); font-size: 13px; }
+  .scene .measure {
+    margin: 12px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--cp-border);
+    color: var(--cp-text);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .case-pending {
+    margin: 24px 0;
+    padding: 22px;
+    border: 1px dashed var(--cp-border-strong);
+    border-radius: 16px;
+    background: var(--cp-surface);
+  }
+  .case-pending b { display: block; margin-bottom: 7px; color: var(--cp-accent); }
+  .case-pending p { margin: 0; font-size: 14px; }
+  .trust-cards { display: grid; gap: 12px; margin: 26px 0; }
+  .trust-card {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    padding: 21px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+  }
+  .trust-card h3 { margin: 0 0 5px; font-size: 18px; }
+  .trust-card > div > p { margin: 0 0 10px; font-size: 14.5px; }
+  .trust-card ul { margin: 0; padding-left: 18px; }
+  .trust-card li { margin-bottom: 6px; color: var(--cp-text-muted); font-size: 13.5px; line-height: 1.5; }
+  .trust-card li:last-child { margin-bottom: 0; }
+  .usecase {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: .625rem;
+    background: var(--cp-surface-soft);
+    color: var(--cp-text) !important;
+    font-size: 13px !important;
+  }
+  .principle {
+    margin: 28px 0;
+    padding: 24px;
+    border-left: 3px solid var(--cp-accent);
+    border-radius: 0 .625rem .625rem 0;
+    background: var(--cp-accent-soft);
+  }
+  .principle b { display: block; margin-bottom: 8px; color: var(--cp-accent); font-size: 13px; letter-spacing: .06em; }
+  .principle p { margin: 0; color: var(--cp-text); font-size: 18px; font-weight: 750; line-height: 1.55; }
+  .principle span { display: block; margin-top: 10px; color: var(--cp-text-muted); font-size: 13.5px; }
+  .thanks { margin-top: 22px !important; color: var(--cp-text-muted) !important; font-size: 15px !important; font-weight: 500 !important; }
+  .event {
+    margin: 24px 0 0;
+    padding: 20px 22px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+  }
+  .event b { display: block; margin-bottom: 6px; color: var(--cp-accent); }
+  .event p { margin: 0; color: var(--cp-text-muted); font-size: 14px; }
+  .sources { margin-top: 12px; }
+  .sources summary { color: var(--cp-link); cursor: pointer; font-weight: 650; }
+  .sources ul { margin: 10px 0 0; padding-left: 18px; }
+  .sources li { margin-bottom: 5px; color: var(--cp-text-soft); font-size: 12.5px; }
+  .sources a { color: var(--cp-link); }
+  @media (max-width: 660px) {
+    .summary-cards, .metrics, .timeline, .iq-map, .scenes { grid-template-columns: 1fr; }
+    .summary-card { padding: 18px; }
+    .metric { display: grid; grid-template-columns: 90px 1fr; align-items: center; text-align: left; }
+    .metric span { margin-top: 0; }
+    .before-after { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); }
+    .prompt-foot { align-items: flex-start; flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <p class="eyebrow">December 2026 · Manufacturing CEO Newsletter</p>
+    <h1>From an AI-operated company<br>to one that can trust AI</h1>
+    <p class="thesis">Everyone can use the same models.<br><span>Advantage comes from building—and protecting—your company IQ.</span></p>
+    <p class="lang"><a href="2026-12-ceo-trusted-intelligence-newsletter.html">한국어로 읽기 →</a></p>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <section class="summary" aria-label="Issue summary">
+      <p>Every company can access the same frontier models. What differs is the data, experience and judgment the company has accumulated—its own IQ.</p>
+      <p>As AI learns more and takes more action, the scope that companies must protect also expands. In 2027, advantage will depend on the ability to design intelligence and trust together.</p>
+    </section>
+
+    <section class="summary-cards" aria-label="Three priorities">
+      <div class="summary-card"><b>Company IQ</b><span>Turn scattered knowledge into an asset every AI can use</span></div>
+      <div class="summary-card"><b>Trusted action</b><span>Give every AI an identity, authority limit and approval point</span></div>
+      <div class="summary-card"><b>Defense at speed</b><span>Use AI to stop attacks that have accelerated with AI</span></div>
+    </section>
+
+    <nav aria-label="In this issue">
+      <h2>Three questions in this issue</h2>
+      <ol>
+        <li><a href="#shift">Where does our company IQ live, and how should AI use it?</a></li>
+        <li><a href="#intelligence">What should the CEO verify first in the age of AI-enabled attacks?</a></li>
+        <li><a href="#trust">In 2027, what should AI own—and what must people protect?</a></li>
+      </ol>
+    </nav>
+
+    <hr>
+
+    <article id="shift">
+      <span class="topic">TOPIC 01 · THE SHIFT</span>
+      <h2>In 2026, AI moved from a tool<br>to a colleague and an operating system</h2>
+      <p>During 2026, the role of AI and the way companies used it changed faster than many expected. We began by understanding AI, then worked with it, used it to interpret operations, and designed a company that learns from execution. The common thread was detect→interpret→decide→act→learn.</p>
+      <div class="timeline" aria-label="2026 series">
+        <a class="timeline-card" href="https://aka.ms/kr.copilot" rel="noopener noreferrer"><b>AUG</b><strong>Understand</strong><span>Know AI and choose the first job</span></a>
+        <a class="timeline-card" href="2026-09-ceo-copilot-cowork-newsletter-en.html"><b>SEP</b><strong>Collaborate</strong><span>A CEO working with Cowork</span></a>
+        <a class="timeline-card" href="2026-10-ceo-manufacturing-iq-newsletter-en.html"><b>OCT</b><strong>Execute</strong><span>Manufacturing IQ sees, decides and acts</span></a>
+        <a class="timeline-card" href="2026-11-ceo-ai-operating-system-newsletter-en.html"><b>NOV</b><strong>Operate</strong><span>One system that learns company-wide</span></a>
+        <a class="timeline-card" href="2026-12-ceo-trusted-intelligence-newsletter-en.html"><b>DEC</b><strong>Trust</strong><span>Delegate and protect company IQ</span></a>
+      </div>
+      <p>Announced at Ignite 2026, Microsoft IQ gives every AI a shared understanding of the company. Manufacturing IQ now expands beyond the factory into the intelligence of the whole enterprise.</p>
+      <div class="iq-map">
+        <div class="iq-item"><b>Work IQ</b><span>Email, meetings, documents and past decisions—how work gets done</span></div>
+        <div class="iq-item"><b>Fabric IQ</b><span>Governed business data, relationships and rules—the state of the business</span></div>
+        <div class="iq-item"><b>Foundry IQ</b><span>Policies and authoritative documents—the standard for company knowledge</span></div>
+        <div class="iq-item"><b>Web IQ</b><span>Current news and web context—what is changing outside the company</span></div>
+      </div>
+      <div class="connector">Add more than 350 external connectors, while every AI still follows the same company context.</div>
+      <div class="before-after"><div class="before">The same frontier models</div><div class="arrow">→</div><div class="after">Our unique data, experience and decision rules</div></div>
+      <div class="ceo-message">
+        <b>CEO MESSAGE</b>
+        <p>Competitors can buy the same machines and models. They cannot buy the way your company has learned to decide. The next step is to make that judgment reusable by every AI under the same rules.</p>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="intelligence">
+      <span class="topic">TOPIC 02 · OWNED INTELLIGENCE</span>
+      <h2>How Microsoft IQ changes<br>the CEO's day</h2>
+      <p>Before adding more AI assistants, make sure they use the same company IQ. When numbers and context, internal experience and external change come together, executive work changes.</p>
+      <div class="scenes">
+        <div class="scene">
+          <div class="scene-top"><span class="scene-no">SCENE 01</span><div class="badges"><span class="badge ga">CRM·MEETINGS READY FOR WORK</span><span class="badge preview">ERP AVAILABLE TO TRY</span></div></div>
+          <h3>Decide during the management meeting</h3>
+          <p class="problem">Today: customer status is deferred to the next meeting.</p>
+          <p>During the meeting, AI connects orders, claims, delivery and relevant email. Work IQ real-time meeting context and CRM can be applied in daily operations; ERP grounding is available to try.</p>
+          <p class="measure">Measure: deferred questions · decision lead time</p>
+        </div>
+        <div class="scene">
+          <div class="scene-top"><span class="scene-no">SCENE 02</span><div class="badges"><span class="badge frontier">SELECTED CUSTOMERS</span></div></div>
+          <h3>Turn expert judgment into a company standard</h3>
+          <p class="problem">Today: quality and maintenance rules vary by person and team.</p>
+          <p>Package root-cause and predictive-maintenance standards as a business plugin so quality, operations and sales AI reuse the same judgment.</p>
+          <p class="measure">Measure: time to competency · repeat defects</p>
+        </div>
+        <div class="scene">
+          <div class="scene-top"><span class="scene-no">SCENE 03</span><div class="badges"><span class="badge ga">READY FOR WORK</span><span class="badge frontier">SELECTED CUSTOMERS</span></div></div>
+          <h3>Delegate a long-running assignment</h3>
+          <p class="problem">Today: supplier risk review starts manually every week.</p>
+          <p>Assign, “Please review delivery, financial and news risk across our key suppliers and report exceptions.” Long-running work and agent collaboration can be applied in daily operations; Autopilot is rolling out to Frontier customers.</p>
+          <p class="measure">Measure: risk detection timing · manual hours</p>
+        </div>
+        <div class="scene">
+          <div class="scene-top"><span class="scene-no">SCENE 04</span><div class="badges"><span class="badge ga">READY FOR WORK</span><span class="badge preview">SOME FEATURES AVAILABLE TO TRY</span></div></div>
+          <h3>Put numbers and context in one report</h3>
+          <p class="problem">Today: the figures are in reports; the reasons are in meetings and email.</p>
+          <p>Connect operating data with the discussions and messages behind it in one executive page. Some capabilities can be applied in daily operations, while others are available to try.</p>
+          <p class="measure">Measure: report preparation · follow-up questions</p>
+        </div>
+      </div>
+      <div class="ceo-message">
+        <b>CEO MESSAGE</b>
+        <p>Before multiplying AI assistants, make every AI use the same company IQ.</p>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="trust">
+      <span class="topic">TOPIC 03 · TRUSTED AI</span>
+      <h2>Corporate response must not fall behind<br>threats accelerated by AI</h2>
+      <p>The techniques are not entirely new. The speed is. Automated tools probe known weaknesses continuously, leaving companies less time to verify and respond when security investment and operating readiness lag. Begin calmly with internet-facing factory servers, legacy management tools and internal AI automation.</p>
+      <div class="metrics">
+        <div class="metric"><strong>90</strong><span>Commands in one Linux intrusion over two hours</span></div>
+        <div class="metric"><strong>27 sec</strong><span>Median interval between commands<br>Arctic Wolf, Dec. 2, 2026</span></div>
+        <div class="metric"><strong>1,474</strong><span>Microsoft CVEs in October 2026<br>MSRC revision, Dec. 6</span></div>
+      </div>
+      <p class="source">Sources: <a href="https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/" rel="noopener noreferrer">Arctic Wolf</a> · <a href="https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Oct" rel="noopener noreferrer">Microsoft Security Response Center</a> · <a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold" rel="noopener noreferrer">Google GTIG</a></p>
+
+      <div class="trust-cards">
+        <div class="trust-card">
+          <span class="decision-no">1</span>
+          <div>
+            <h3>Governance · How many AI agents do we have, and who owns them?</h3>
+            <p>Microsoft Agent 365 brings Microsoft and third-party agents into one inventory. Agent identity and shadow-AI controls include capabilities available to try.</p>
+            <ul><li>See ownership, permissions and cost in one place</li><li>Find and remove unmanaged or ownerless agents</li></ul>
+            <p class="usecase"><b>Manufacturing scene:</b> Review agents created by sales, procurement and operations, then retire those with no accountable owner. <span class="badge ga">AGENT 365 READY FOR WORK</span> <span class="badge preview">SOME FEATURES AVAILABLE TO TRY</span></p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="decision-no">2</span>
+          <div>
+            <h3>Compliance · AI does not read what it should not read</h3>
+            <p>Set an enterprise ceiling across read→recommend→draft→internal change→external action. Each AI can operate only within a narrower boundary and pause for human approval.</p>
+            <ul><li>Separate access to drawings, costs, contracts and personal data</li><li>DLP for unlabeled sensitive files is planned to be available to try in January 2027</li></ul>
+            <p class="usecase"><b>Manufacturing scene:</b> A procurement AI cannot read design drawings or price sheets, and purchase-order changes require buyer approval. <span class="badge preview">APPROVAL POLICY AVAILABLE TO TRY</span></p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="decision-no">3</span>
+          <div>
+            <h3>Security · Use AI to stop attacks accelerated by AI</h3>
+            <p>Defender vulnerability shielding applies temporary protection before a patch. Integrated security operations bring alerts and response into one view.</p>
+            <ul><li>Vulnerability shielding is available to try and does not replace patching</li><li>ISOC core can be applied in operations; the full SIEM breadth is available to try</li><li>Dynamic agent risk is available to try—block the risky agent while preserving the employee's access</li></ul>
+            <p class="usecase"><b>Manufacturing scene:</b> Automated attacks against an internet-facing server are blocked and isolated overnight, before employees arrive. <span class="badge preview">SHIELDING AVAILABLE TO TRY</span> <span class="badge ga">ISOC CORE READY FOR WORK</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <b>ONE PRINCIPLE</b>
+        <p>Do not give an AI that reads external content both the keys to core systems and authority to transmit externally.</p>
+        <span>Separate external input · secrets and critical-system access · external transmission and change.</span>
+      </div>
+
+      <div class="prompt">
+        <h3>Copy-ready CEO prompt</h3>
+        <p class="prompt-text">List the AI services and agents our company is using or considering.
+
+For each item, provide:
+1) the accountable department and owner,
+2) the data it can access, including drawings, costs, customer data and personal information,
+3) the actions it can take: read, draft, internal change or external transmission,
+4) the points where a person approves, and
+5) whether it connects to an internet-facing system.
+
+Present the results in a table and recommend the three highest-priority improvements.
+Only recommend system changes or external communications. Do not execute them.</p>
+        <div class="prompt-foot"><span>Paste this directly into Copilot to get started</span><button class="copy" type="button">Copy prompt</button></div>
+      </div>
+
+      <div class="ceo-message">
+        <b>CEO MESSAGE</b>
+        <p>Security is not a brake that slows AI adoption. It is the seat belt that helps the company travel farther safely and delegate more work with confidence.</p>
+      </div>
+    </article>
+
+    <section class="today">
+      <h2>Start within the next 30 days</h2>
+      <p>To respond to always-on automated threats, companies should prepare an AI-enabled response capability that also operates around the clock.</p>
+      <ol>
+        <li><b>Confirm the inventory and owner of every AI service and agent</b></li>
+        <li><b>Name three categories AI must not read—such as drawings, costs and customer contracts</b></li>
+        <li><b>Review an AI-enabled approach for monitoring and blocking threats against exposed servers and admin tools around the clock</b></li>
+        <li><b>Choose one management judgment to turn into company IQ and one AI security automation priority for next year</b></li>
+      </ol>
+    </section>
+
+    <section class="closing">
+      <p>The questions in 2026 were, “Have we adopted AI?” and “Are we operating with AI?”<br>In 2027, companies should use AI more actively while preparing to respond before always-on automated threats do.</p>
+      <strong>“Are we ready to connect our knowledge and judgment to AI<br>and operate securely around the clock?”</strong>
+      <p class="thanks">Thank you for reading and challenging us throughout the year. In the new year, we will continue to focus on what turns change on the factory floor into measurable business results.</p>
+    </section>
+
+    <div class="event">
+      <b>Event · [12/16, In-Person Event, Conrad Seoul] Microsoft Ignite: The start of what's next</b>
+      <p>For attendance or further information, please contact your Microsoft Korea representative or reply to the newsletter sender.</p>
+    </div>
+
+    <footer>
+      <p><strong>Published</strong> December 2026 · Manufacturing CEO Newsletter</p>
+      <p><strong>Theme</strong> Building a company that can trust AI</p>
+      <p><strong>Information current as of</strong> December 7, 2026</p>
+      <p><a href="2026-12-ceo-trusted-intelligence-newsletter.html">Korean edition</a> · <a href="https://aka.ms/kr.copilot" rel="noopener noreferrer">Previous issues, August–November</a></p>
+      <details class="sources">
+        <summary>Sources</summary>
+        <ul>
+          <li><a href="https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/" rel="noopener noreferrer">Microsoft Azure Blog · Introducing the new Microsoft IQ, Nov. 17, 2026</a></li>
+          <li><a href="https://techcommunity.microsoft.com/blog/microsoft_365blog/whats-new-in-work-iq-at-ignite-2026-agents-that-get-work-done/4572219" rel="noopener noreferrer">Microsoft 365 Blog · What's new in Work IQ at Ignite 2026</a></li>
+          <li><a href="https://www.microsoft.com/en-us/security/blog/2026/05/01/microsoft-agent-365-now-generally-available-expands-capabilities-and-integrations/" rel="noopener noreferrer">Microsoft Security · Agent 365 production availability</a></li>
+          <li><a href="https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/ignite-2026-whats-new-in-microsoft-defender--sentinel/4569975" rel="noopener noreferrer">Microsoft Defender & Sentinel · Ignite 2026</a></li>
+          <li><a href="https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/" rel="noopener noreferrer">Arctic Wolf · Agentic Intrusions in the Wild, Dec. 2, 2026</a></li>
+          <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold" rel="noopener noreferrer">Google GTIG · Agentic Threat Activity, Nov. 17, 2026</a></li>
+          <li><a href="https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Oct" rel="noopener noreferrer">Microsoft Security Response Center · October 2026 CVEs, revised Dec. 6</a></li>
+        </ul>
+      </details>
+    </footer>
+  </div>
+</main>
+
+<script>
+  const copyButton = document.querySelector(".copy");
+  copyButton.addEventListener("click", async () => {
+    const text = document.querySelector(".prompt-text").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      copyButton.textContent = "Copied";
+      window.setTimeout(() => { copyButton.textContent = "Copy prompt"; }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector(".prompt-text"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyButton.textContent = "Selected";
+    }
+  });
+</script>
+</body>
+</html>

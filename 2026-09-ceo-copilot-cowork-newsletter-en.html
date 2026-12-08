@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A CEO's Hands-on Guide to Microsoft Copilot Cowork · September 2026 Newsletter</title>
+<meta name="description" content="From using AI alone to working alongside AI. Five Microsoft Copilot Cowork scenarios for CEOs.">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --cp-bg: #f7f4ef;
+    --cp-bg-elevated: #fcfbf8;
+    --cp-surface: #ffffff;
+    --cp-surface-soft: #f5f5f5;
+    --cp-border: #dedede;
+    --cp-border-strong: #919191;
+    --cp-text: #242424;
+    --cp-text-muted: #5c5c5c;
+    --cp-text-soft: #6f6f6f;
+    --cp-accent: #b11f4b;
+    --cp-accent-hover: #9a1a41;
+    --cp-accent-soft: rgba(177, 31, 75, 0.08);
+    --cp-accent-fg: #ffffff;
+    --cp-success: #16a34a;
+    --cp-danger: #dc2626;
+    --cp-warning: #f59e0b;
+    --cp-link: #0078d4;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+    --cp-overlay: rgba(255, 255, 255, 0.8);
+    --cp-panel: rgba(255, 255, 255, 0.86);
+    --cp-panel-strong: rgba(255, 255, 255, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.55);
+    --cp-highlight: rgba(177, 31, 75, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --cp-bg: #3d3b3a;
+    --cp-bg-elevated: #343231;
+    --cp-surface: #292929;
+    --cp-surface-soft: #2e2e2e;
+    --cp-border: #474747;
+    --cp-border-strong: #5f5f5f;
+    --cp-text: #dedede;
+    --cp-text-muted: #919191;
+    --cp-text-soft: #b0b0b0;
+    --cp-accent: #fd8ea1;
+    --cp-accent-hover: #fb7b91;
+    --cp-accent-soft: rgba(253, 142, 161, 0.14);
+    --cp-accent-fg: #1a1a1a;
+    --cp-success: #4ade80;
+    --cp-danger: #f87171;
+    --cp-warning: #fbbf24;
+    --cp-link: #4da6ff;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --cp-overlay: rgba(41, 41, 41, 0.88);
+    --cp-panel: rgba(41, 41, 41, 0.72);
+    --cp-panel-strong: rgba(41, 41, 41, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.04);
+    --cp-highlight: rgba(253, 142, 161, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+  .shell { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 52px 0 44px; background: var(--cp-text); color: var(--cp-surface); }
+  .eyebrow {
+    margin: 0 0 20px;
+    color: var(--cp-border-strong);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  header h1 {
+    margin: 0 0 22px;
+    color: var(--cp-surface);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.035em;
+  }
+  .thesis {
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--cp-border-strong);
+    color: var(--cp-surface);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: -0.025em;
+  }
+  .thesis span { color: var(--cp-accent); }
+  .lang { margin: 22px 0 0; font-size: 14.5px; }
+  .lang a {
+    padding-bottom: 1px;
+    border-bottom: 1px solid var(--cp-border-strong);
+    color: var(--cp-border-strong);
+    text-decoration: none;
+  }
+  .lang a:hover { color: var(--cp-surface); border-bottom-color: var(--cp-surface); }
+  nav { padding: 26px 0; background: var(--cp-surface-soft); border-bottom: 1px solid var(--cp-border); }
+  nav h2 {
+    margin: 0 0 14px;
+    color: var(--cp-text-soft);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  nav ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  nav li { display: flex; gap: 11px; margin-bottom: 9px; counter-increment: toc; }
+  nav li:last-child { margin-bottom: 0; }
+  nav li::before {
+    content: counter(toc);
+    display: grid;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+    margin-top: 3px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cp-text);
+    color: var(--cp-surface);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  nav a {
+    border-bottom: 1px solid transparent;
+    color: var(--cp-text);
+    font-size: 15.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a:hover { color: var(--cp-accent); border-bottom-color: var(--cp-accent); }
+  main { padding-top: 46px; }
+  .intro p { margin: 0 0 20px; color: var(--cp-text-muted); }
+  .intro .lead {
+    color: var(--cp-text);
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.65;
+    letter-spacing: -0.022em;
+  }
+  strong { color: var(--cp-text); font-weight: 700; }
+  .reassure {
+    margin-top: 30px;
+    padding: 18px 20px;
+    border-radius: 0.625rem;
+    background: var(--cp-accent-soft);
+    color: var(--cp-text);
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+  hr.sep { margin: 46px 0; border: 0; border-top: 1px solid var(--cp-border); }
+  article { margin-bottom: 14px; scroll-margin-top: 18px; }
+  .case-num {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: var(--cp-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  article h3 {
+    margin: 0 0 26px;
+    color: var(--cp-text);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.032em;
+  }
+  .block { margin-bottom: 24px; }
+  .block:last-child { margin-bottom: 0; }
+  .block > h4 {
+    margin: 0 0 9px;
+    color: var(--cp-text-soft);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .block > p { margin: 0; color: var(--cp-text-muted); }
+  .prompt {
+    padding: 19px 20px 15px;
+    border: 1px solid var(--cp-border);
+    border-left: 3px solid var(--cp-accent);
+    border-radius: 8px;
+    background: var(--cp-surface-soft);
+  }
+  .prompt-text {
+    margin: 0;
+    color: var(--cp-text);
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.72;
+  }
+  .prompt-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid var(--cp-border);
+  }
+  .prompt-hint { margin: 0; color: var(--cp-text-soft); font-size: 13px; }
+  .copy {
+    flex: 0 0 auto;
+    appearance: none;
+    padding: 7px 15px;
+    border: 1px solid var(--cp-border);
+    border-radius: 7px;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    cursor: pointer;
+    font: 600 13.5px/1.4 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background 120ms, border-color 120ms, color 120ms;
+  }
+  .copy:hover { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+  .copy.done { border-color: var(--cp-success); background: var(--cp-success); color: var(--cp-accent-fg); }
+  .result { margin: 0; padding: 0; list-style: none; }
+  .result li { position: relative; margin-bottom: 9px; padding-left: 20px; color: var(--cp-text-muted); }
+  .result li:last-child { margin-bottom: 0; }
+  .result li::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cp-accent);
+  }
+  .impact { padding: 20px; border-radius: 0.625rem; background: var(--cp-surface-soft); }
+  .impact > h4 { margin-bottom: 13px; }
+  .clock {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-wrap: wrap;
+    margin: 0 0 13px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .before { color: var(--cp-text-soft); text-decoration: line-through; }
+  .arrow { color: var(--cp-text-soft); font-weight: 500; }
+  .after { color: var(--cp-success); }
+  .impact p { margin: 0; color: var(--cp-text-muted); font-size: 16px; }
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 18px; }
+  .era {
+    min-height: 126px;
+    padding: 16px 14px;
+    border: 1px solid var(--cp-border);
+    border-radius: 0.625rem;
+    background: var(--cp-surface);
+  }
+  .era b {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cp-accent);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .era strong { display: block; margin-bottom: 4px; font-size: 16px; }
+  .era span { color: var(--cp-text-soft); font-size: 13.5px; line-height: 1.55; }
+  .today {
+    margin-bottom: 46px;
+    padding: 34px 26px;
+    border-radius: 16px;
+    background: var(--cp-text);
+    color: var(--cp-surface);
+  }
+  .today h2 {
+    margin: 0 0 8px;
+    color: var(--cp-surface);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .today .sub { margin: 0 0 26px; color: var(--cp-border-strong); font-size: 16px; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { position: relative; margin-bottom: 20px; padding-left: 42px; counter-increment: step; }
+  .steps li:last-child { margin-bottom: 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 1px;
+    left: 0;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .steps b { display: block; margin-bottom: 3px; color: var(--cp-surface); font-size: 17px; font-weight: 700; }
+  .steps span { color: var(--cp-border-strong); font-size: 15.5px; line-height: 1.65; }
+  .closing h2 { margin: 0 0 18px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .closing p { margin: 0 0 18px; color: var(--cp-text-muted); }
+  .pull {
+    margin: 26px 0;
+    padding: 22px 24px;
+    border-left: 3px solid var(--cp-accent);
+    border-radius: 0 0.625rem 0.625rem 0;
+    background: var(--cp-accent-soft);
+    color: var(--cp-text);
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: -0.025em;
+  }
+  footer {
+    margin-top: 46px;
+    padding: 26px 0 56px;
+    border-top: 1px solid var(--cp-border);
+    color: var(--cp-text-soft);
+    font-size: 14.5px;
+  }
+  footer p { margin: 0 0 7px; }
+  footer a { color: var(--cp-link); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (min-width: 640px) {
+    body { font-size: 17.5px; }
+    header { padding: 74px 0 62px; }
+    header h1 { font-size: 42px; }
+    .thesis { font-size: 23px; }
+    article h3 { font-size: 28px; }
+    .today { padding: 42px 38px; }
+    .prompt { padding: 22px 24px 17px; }
+  }
+  @media (max-width: 520px) {
+    .timeline { grid-template-columns: 1fr; }
+    .era { min-height: auto; }
+    .prompt-foot { align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <p class="eyebrow">September 2026 · CEO Newsletter</p>
+    <h1>A CEO's Hands-on Guide to<br>Microsoft Copilot Cowork</h1>
+    <p class="thesis">From using AI alone<br><span>to working alongside AI.</span></p>
+    <p class="lang"><a href="2026-09-ceo-copilot-cowork-newsletter.html">한국어로 읽기 →</a></p>
+  </div>
+</header>
+
+<nav aria-label="In this issue">
+  <div class="shell">
+    <h2>Five ideas in this issue</h2>
+    <ol>
+      <li><a href="#topic1">Will the CEO hire an AI colleague before the first employee?</a></li>
+      <li><a href="#topic2">Ten minutes before a business trip, I asked Copilot Cowork</a></li>
+      <li><a href="#topic3">How can AI cut through a CEO's 100 daily emails?</a></li>
+      <li><a href="#topic4">You no longer have to remember every post-meeting task</a></li>
+      <li><a href="#topic5">Can AI become the CEO's second brain?</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+  <div class="shell">
+    <section class="intro">
+      <p class="lead">This issue is not about how well you use AI. It is about <strong>how a CEO's way of working changes when AI becomes a colleague.</strong></p>
+      <p>Until now, AI has been a tool that responds when prompted. You open it when needed and close it when the task is done. Copilot Cowork goes a step further: it connects email, meetings, documents, and calendars to understand context and prepare what comes next.</p>
+      <p>AI takes the first pass at drafting reports, gathering information, and summarizing meetings. The CEO focuses on deciding what matters, which questions to ask, and where to direct resources.</p>
+      <div class="reassure">
+        <strong>AI is not replacing employees.</strong> It is the CEO's first digital colleague—taking on repetitive preparation and helping the CEO make better decisions.
+      </div>
+    </section>
+
+    <hr class="sep">
+
+    <article id="topic1">
+      <span class="case-num">TOPIC 01</span>
+      <h3>Will the CEO hire an AI colleague<br>before the first employee?</h3>
+      <div class="block">
+        <h4>😖 How work used to happen</h4>
+        <p>People wrote reports, searched for information, and organized meeting notes. The CEO waited for the material, reviewed it, and sent follow-up questions.</p>
+      </div>
+      <div class="block">
+        <h4>💬 Start working together like this</h4>
+        <div class="prompt">
+          <p class="prompt-text">Review today's calendar, unread emails, and recent meetings. Identify the three items that require my direct judgment, rank them by priority, and include the context and recommended next action for each.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">Ask this when you begin your day</p>
+            <button class="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h4>✅ The roles become clear</h4>
+        <ul class="result">
+          <li><strong>AI:</strong> first drafts, information gathering, and meeting summaries</li>
+          <li><strong>CEO:</strong> priorities, questions, judgment, and accountability</li>
+          <li>The CEO reviews the prepared work and redirects it immediately</li>
+        </ul>
+      </div>
+      <div class="block impact">
+        <h4>📌 Message for CEOs</h4>
+        <p class="clock"><span class="before">Waiting for work</span><span class="arrow">→</span><span class="after">Focusing on judgment</span></p>
+        <p><strong>AI is not replacing employees; it is the first digital colleague supporting the CEO's work.</strong> Its role is not to reduce the value of people, but to help people make better-informed decisions.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <article id="topic2">
+      <span class="case-num">TOPIC 02</span>
+      <h3>Ten minutes before a business trip,<br>I asked Copilot Cowork</h3>
+      <div class="block">
+        <h4>😖 The situation today</h4>
+        <p>You are meeting an important customer tomorrow. Recent news is on the web, prior conversations are in meeting notes, and follow-up actions are buried in email. Even after several teams gather the material, the CEO still has to reconstruct the context.</p>
+      </div>
+      <div class="block">
+        <h4>💬 Just say this</h4>
+        <div class="prompt">
+          <p class="prompt-text">I am meeting a Hyundai Motor executive tomorrow. Create a one-page briefing covering recent news, strategic direction, our previous meeting, relevant emails, and unfinished follow-up actions. Also suggest five questions I should ask in the meeting.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">Replace the company and executive with your own</p>
+            <button class="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h4>✅ Ten minutes later, you have</h4>
+        <ul class="result">
+          <li>Recent news and the customer's strategic direction</li>
+          <li>Decisions from the previous meeting and related email context</li>
+          <li>Open actions, likely questions, and five questions for the CEO to ask</li>
+        </ul>
+      </div>
+      <div class="block impact">
+        <h4>📌 Message for CEOs</h4>
+        <p class="clock"><span class="before">Searching for information</span><span class="arrow">→</span><span class="after">A 10-minute briefing</span></p>
+        <p><strong>The CEO no longer searches for information; the CEO is briefed.</strong> What matters is not the volume of search results, but whether the context needed for this meeting is connected on one page.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <article id="topic3">
+      <span class="case-num">TOPIC 03</span>
+      <h3>How can AI cut through<br>a CEO's 100 daily emails?</h3>
+      <div class="block">
+        <h4>😖 The situation today</h4>
+        <p>Critical decisions and routine FYI messages land in the same inbox. Scanning subject lines takes time, and delayed replies slow decisions across the organization.</p>
+      </div>
+      <div class="block">
+        <h4>💬 Just say this</h4>
+        <div class="prompt">
+          <p class="prompt-text">Sort today's email into three groups: 1) messages requiring my decision today, 2) messages I can review this week, and 3) FYI only. For the first group, summarize the decision and options in one line and draft a reply in my style. Do not send anything yet.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">Ask for drafts only, then review before sending</p>
+            <button class="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h4>✅ Your inbox becomes</h4>
+        <ul class="result">
+          <li>Prioritized by importance and urgency</li>
+          <li>Filtered to show messages requiring CEO judgment</li>
+          <li>Prepared with contextual reply drafts</li>
+        </ul>
+      </div>
+      <div class="block impact">
+        <h4>📌 Message for CEOs</h4>
+        <p class="clock"><span class="before">Reading all 100 emails</span><span class="arrow">→</span><span class="after">Reviewing only decisions</span></p>
+        <p><strong>Less time processing email means more time with customers and the market.</strong> The goal is not to read email faster. It is to identify the messages the CEO does not need to read.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <article id="topic4">
+      <span class="case-num">TOPIC 04</span>
+      <h3>You no longer have to remember<br>every post-meeting task</h3>
+      <div class="block">
+        <h4>😖 The situation today</h4>
+        <p>Notes scatter across back-to-back meetings, and ownership and deadlines depend on memory. Good discussions fail to become action not because the meetings were inadequate, but because the follow-through was unclear.</p>
+      </div>
+      <div class="block">
+        <h4>💬 Just say this</h4>
+        <div class="prompt">
+          <p class="prompt-text">Summarize the meeting that just ended. Separate decisions, unresolved issues, and action items with owners and deadlines. Draft a follow-up email for attendees, and place anything requiring my review at the top.</p>
+          <div class="prompt-foot">
+            <p class="prompt-hint">One request after the meeting creates a durable action list</p>
+            <button class="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h4>✅ The meeting becomes an execution plan</h4>
+        <ul class="result">
+          <li>A summary organized around decisions, not discussion</li>
+          <li>Action items with clear owners and deadlines</li>
+          <li>A follow-up draft ready for review</li>
+        </ul>
+      </div>
+      <div class="block impact">
+        <h4>📌 Message for CEOs</h4>
+        <p class="clock"><span class="before">Remembering the meeting</span><span class="arrow">→</span><span class="after">Executing the decisions</span></p>
+        <p><strong>The point is not to remember the meeting; it is to execute.</strong> Copilot Cowork is not a tool for producing longer minutes. It is a colleague that turns decisions into next actions.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <article id="topic5">
+      <span class="case-num">TOPIC 05 · THOUGHT LEADERSHIP</span>
+      <h3>Can AI become<br>the CEO's second brain?</h3>
+      <div class="block">
+        <h4>The shift is already unfolding in three stages</h4>
+        <div class="timeline">
+          <div class="era">
+            <b>Past</b>
+            <strong>The Internet</strong>
+            <span>Connected people with information</span>
+          </div>
+          <div class="era">
+            <b>Present</b>
+            <strong>Copilot</strong>
+            <span>Connects people, work, and context</span>
+          </div>
+          <div class="era">
+            <b>Future</b>
+            <strong>Agents</strong>
+            <span>Understand goals and execute work</span>
+          </div>
+        </div>
+        <p>A CEO's second brain is not a system that makes every decision. It is a work environment that keeps track of internal and external context, then prepares the information and questions needed before an important decision.</p>
+      </div>
+      <div class="block impact">
+        <h4>📌 Closing thought</h4>
+        <p class="clock"><span class="before">A chatbot that answers</span><span class="arrow">→</span><span class="after">A work environment that collaborates</span></p>
+        <p><strong>Copilot is more than a chatbot.</strong> It is a new work environment that changes how CEOs operate. AI prepares first; people focus on better questions and faster judgment. That is where the era of working alongside AI begins.</p>
+      </div>
+    </article>
+
+    <hr class="sep">
+
+    <section class="today">
+      <h2>Just ten minutes today</h2>
+      <p class="sub">You do not need to try all five ideas. Start with one important event tomorrow.</p>
+      <ol class="steps">
+        <li>
+          <b>Choose tomorrow's most important event</b>
+          <span>Select a customer meeting, executive review, or site visit that requires rich context.</span>
+        </li>
+        <li>
+          <b>Ask Copilot Cowork for a briefing</b>
+          <span>Request recent news, prior meetings, email context, open actions, and questions you must ask.</span>
+        </li>
+        <li>
+          <b>Review the result and ask once more</b>
+          <span>Use follow-ups such as “What is the biggest risk?” or “Challenge this from their perspective” to sharpen your judgment.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="closing">
+      <h2>In closing</h2>
+      <p>“Adopting AI” can sound like a major undertaking. For a CEO, however, the change begins in small moments: receiving a briefing on the three emails that need decisions instead of reading all 100, or reviewing one connected page before a trip instead of searching across systems.</p>
+      <p>The time saved is more than efficiency. It is time to meet one more customer, hear one more voice from the field, and ask one more question the organization may have missed.</p>
+      <div class="pull">AI will not replace the CEO.<br>But a CEO working alongside AI can see more context and move faster than a CEO working alone.</div>
+      <p><strong>This month, try calling Copilot Cowork a colleague rather than a tool.</strong> The strongest signal that an organization is ready to work with AI is that its CEO has already begun.</p>
+    </section>
+
+    <footer>
+      <p><strong>Published</strong> September 2026 · CEO Newsletter</p>
+      <p><strong>Copilot access and adoption support</strong> IT Team</p>
+      <p><a href="2026-09-ceo-copilot-cowork-newsletter.html">Korean edition</a></p>
+      <p><a href="https://www.microsoft.com/microsoft-365/copilot" rel="noopener noreferrer">Official Microsoft 365 Copilot page</a></p>
+    </footer>
+  </div>
+</main>
+
+<script>
+  document.querySelectorAll(".copy").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const text = button.closest(".prompt").querySelector(".prompt-text").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+        button.classList.add("done");
+        window.setTimeout(() => {
+          button.textContent = "Copy";
+          button.classList.remove("done");
+        }, 1800);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(button.closest(".prompt").querySelector(".prompt-text"));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = "Selected";
+      }
+    });
+  });
+</script>
+</body>
+</html>

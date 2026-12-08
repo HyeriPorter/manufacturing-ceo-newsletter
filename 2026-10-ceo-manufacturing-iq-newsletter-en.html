@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>From Manufacturing IQ to Executive Productivity · October 2026 CEO Newsletter</title>
+<meta name="description" content="Manufacturing intelligence is moving beyond answers to action. A CEO guide to research, execution and persistent Microsoft AI assistants.">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --cp-bg: #f7f4ef;
+    --cp-bg-elevated: #fcfbf8;
+    --cp-surface: #ffffff;
+    --cp-surface-soft: #f5f5f5;
+    --cp-border: #dedede;
+    --cp-border-strong: #919191;
+    --cp-text: #242424;
+    --cp-text-muted: #5c5c5c;
+    --cp-text-soft: #6f6f6f;
+    --cp-accent: #b11f4b;
+    --cp-accent-hover: #9a1a41;
+    --cp-accent-soft: rgba(177, 31, 75, 0.08);
+    --cp-accent-fg: #ffffff;
+    --cp-success: #16a34a;
+    --cp-danger: #dc2626;
+    --cp-warning: #f59e0b;
+    --cp-link: #0078d4;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+    --cp-overlay: rgba(255, 255, 255, 0.8);
+    --cp-panel: rgba(255, 255, 255, 0.86);
+    --cp-panel-strong: rgba(255, 255, 255, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.55);
+    --cp-highlight: rgba(177, 31, 75, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --cp-bg: #3d3b3a;
+    --cp-bg-elevated: #343231;
+    --cp-surface: #292929;
+    --cp-surface-soft: #2e2e2e;
+    --cp-border: #474747;
+    --cp-border-strong: #5f5f5f;
+    --cp-text: #dedede;
+    --cp-text-muted: #919191;
+    --cp-text-soft: #b0b0b0;
+    --cp-accent: #fd8ea1;
+    --cp-accent-hover: #fb7b91;
+    --cp-accent-soft: rgba(253, 142, 161, 0.14);
+    --cp-accent-fg: #1a1a1a;
+    --cp-success: #4ade80;
+    --cp-danger: #f87171;
+    --cp-warning: #fbbf24;
+    --cp-link: #4da6ff;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --cp-overlay: rgba(41, 41, 41, 0.88);
+    --cp-panel: rgba(41, 41, 41, 0.72);
+    --cp-panel-strong: rgba(41, 41, 41, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.04);
+    --cp-highlight: rgba(253, 142, 161, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--cp-surface); color: var(--cp-text);
+    font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px; line-height: 1.72; letter-spacing: -.01em; overflow-wrap: break-word;
+  }
+  .shell { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 62px 0 52px; background: var(--cp-text); color: var(--cp-surface); }
+  .eyebrow { margin: 0 0 20px; color: var(--cp-border-strong); font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+  header h1 { margin: 0 0 22px; color: var(--cp-surface); font-size: 35px; font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
+  .thesis { margin: 0; padding-top: 18px; border-top: 1px solid var(--cp-border-strong); color: var(--cp-surface); font-size: 21px; font-weight: 700; line-height: 1.48; }
+  .thesis span { color: var(--cp-accent); }
+  .lang { margin: 22px 0 0; font-size: 14.5px; }
+  .lang a { color: var(--cp-border-strong); text-decoration: none; border-bottom: 1px solid var(--cp-border-strong); }
+  .lang a:hover { color: var(--cp-surface); border-bottom-color: var(--cp-surface); }
+  nav { padding: 26px 0; background: var(--cp-surface-soft); border-bottom: 1px solid var(--cp-border); }
+  nav h2 { margin: 0 0 14px; color: var(--cp-text-soft); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+  nav ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  nav li { display: flex; gap: 11px; margin-bottom: 8px; counter-increment: toc; }
+  nav li::before {
+    content: counter(toc); display: grid; flex: 0 0 21px; width: 21px; height: 21px; margin-top: 3px;
+    place-items: center; border-radius: 50%; background: var(--cp-text); color: var(--cp-surface); font-size: 11px; font-weight: 700;
+  }
+  nav a { color: var(--cp-text); text-decoration: none; font-size: 15.5px; font-weight: 600; }
+  nav a:hover { color: var(--cp-accent); }
+  main { padding-top: 46px; }
+  .intro p, article p { margin: 0 0 18px; color: var(--cp-text-muted); }
+  .lead { color: var(--cp-text) !important; font-size: 20px; font-weight: 700; line-height: 1.58; letter-spacing: -.022em; }
+  strong { color: var(--cp-text); }
+  .alert { margin-top: 28px; padding: 20px 22px; border-left: 3px solid var(--cp-accent); border-radius: 0 .625rem .625rem 0; background: var(--cp-accent-soft); }
+  .alert b { display: block; margin-bottom: 5px; }
+  .alert p { margin: 0; font-size: 15.5px; }
+  hr { margin: 48px 0; border: 0; border-top: 1px solid var(--cp-border); }
+  article { scroll-margin-top: 18px; }
+  .case-num { display: inline-block; margin-bottom: 9px; color: var(--cp-accent); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  article h2 { margin: 0 0 24px; font-size: 28px; line-height: 1.3; letter-spacing: -.032em; }
+  article h3 { margin: 28px 0 10px; font-size: 18px; line-height: 1.45; }
+  .shift { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0; }
+  .shift-card { min-height: 154px; padding: 17px 15px; border: 1px solid var(--cp-border); border-radius: .625rem; background: var(--cp-surface); }
+  .shift-card b { display: block; margin-bottom: 7px; color: var(--cp-accent); font-size: 12px; letter-spacing: .06em; }
+  .shift-card strong { display: block; margin-bottom: 5px; font-size: 16px; }
+  .shift-card span { color: var(--cp-text-soft); font-size: 13.5px; line-height: 1.5; }
+  .quote { margin: 28px 0; padding: 24px; border-left: 3px solid var(--cp-accent); background: var(--cp-accent-soft); font-size: 19px; font-weight: 750; line-height: 1.55; }
+  .mercenaries { display: grid; gap: 12px; margin: 24px 0; }
+  .mercenary { display: grid; grid-template-columns: 100px 1fr; border: 1px solid var(--cp-border); border-radius: 16px; overflow: hidden; background: var(--cp-surface); }
+  .mercenary-name { display: grid; place-items: center; padding: 20px 12px; background: var(--cp-surface-soft); color: var(--cp-accent); font-size: 17px; font-weight: 800; }
+  .mercenary-name small { display: block; color: var(--cp-text-soft); font-size: 11px; font-weight: 650; letter-spacing: 0; }
+  .mercenary-body { padding: 17px 19px; }
+  .mercenary-body b { display: block; margin-bottom: 4px; }
+  .mercenary-body p { margin: 0; font-size: 15px; line-height: 1.6; }
+  .scenes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+  .scene { padding: 19px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+  .scene span { color: var(--cp-accent); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+  .scene h3 { margin: 7px 0 8px; font-size: 17px; }
+  .scene p { margin: 0; font-size: 14.5px; line-height: 1.58; }
+  .prompt { margin: 22px 0; padding: 20px; border: 1px solid var(--cp-border); border-left: 3px solid var(--cp-accent); border-radius: 8px; background: var(--cp-surface-soft); }
+  .prompt p { margin: 0; color: var(--cp-text); font-size: 16px; font-weight: 500; }
+  .prompt-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--cp-border); }
+  .prompt-foot span { color: var(--cp-text-soft); font-size: 13px; }
+  button, .demo-link {
+    appearance: none; padding: 8px 14px; border: 1px solid var(--cp-border); border-radius: 7px;
+    background: var(--cp-surface); color: var(--cp-text); cursor: pointer; text-decoration: none;
+    font: 650 13.5px/1.4 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  button:hover, .demo-link:hover { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+  .demo { margin: 26px 0; padding: 22px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface-soft); }
+  .demo-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .demo-top h3 { margin: 0; }
+  .demo-log { display: grid; gap: 9px; }
+  .demo-step {
+    display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; padding: 12px;
+    border: 1px solid var(--cp-border); border-radius: 8px; background: var(--cp-surface); opacity: .5;
+  }
+  .demo-step.active { border-color: var(--cp-accent); opacity: 1; }
+  .demo-step.done { opacity: 1; }
+  .step-no { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--cp-text); color: var(--cp-surface); font-size: 11px; font-weight: 700; }
+  .demo-step.done .step-no { background: var(--cp-success); color: var(--cp-accent-fg); }
+  .demo-step b { display: block; margin-bottom: 2px; font-size: 14px; }
+  .demo-step p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+  .approval { margin-top: 14px !important; color: var(--cp-text-soft) !important; font-size: 13.5px; }
+  .demo-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .guide { margin-top: 22px; padding: 20px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-bg-elevated); }
+  .guide h3 { margin: 0 0 12px; font-size: 17px; }
+  .guide ol { margin: 0; padding-left: 21px; }
+  .guide li { margin-bottom: 8px; color: var(--cp-text-muted); font-size: 14.5px; line-height: 1.6; }
+  .guide li:last-child { margin-bottom: 0; }
+  .guide code { padding: 2px 5px; border: 1px solid var(--cp-border); border-radius: 4px; background: var(--cp-surface-soft); color: var(--cp-text); font-family: Consolas, "Courier New", Courier, monospace; font-size: 12.5px; }
+  .operating-model { margin: 25px 0; padding: 22px; border-radius: 16px; background: var(--cp-text); color: var(--cp-surface); }
+  .operating-model h3 { margin: 0 0 14px; color: var(--cp-surface); }
+  .operating-model ol { margin: 0; padding-left: 22px; }
+  .operating-model li { margin-bottom: 10px; color: var(--cp-border-strong); font-size: 15px; }
+  .operating-model li:last-child { margin-bottom: 0; }
+  .operating-model b { color: var(--cp-surface); }
+  .today { margin: 48px 0 0; padding: 32px 26px; border-radius: 16px; background: var(--cp-text); color: var(--cp-surface); }
+  .today h2 { margin: 0 0 8px; color: var(--cp-surface); font-size: 22px; }
+  .today > p { margin: 0 0 22px; color: var(--cp-border-strong); }
+  .today ol { margin: 0; padding-left: 23px; }
+  .today li { margin-bottom: 13px; color: var(--cp-border-strong); }
+  .today b { color: var(--cp-surface); }
+  footer { margin-top: 46px; padding: 26px 0 56px; border-top: 1px solid var(--cp-border); color: var(--cp-text-soft); font-size: 13.5px; }
+  footer p { margin: 0 0 7px; }
+  footer a { color: var(--cp-link); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (min-width: 640px) {
+    header { padding: 76px 0 64px; }
+    header h1 { font-size: 44px; }
+    .thesis { font-size: 23px; }
+  }
+  @media (max-width: 600px) {
+    .shift, .scenes { grid-template-columns: 1fr; }
+    .shift-card { min-height: auto; }
+    .mercenary { grid-template-columns: 1fr; }
+    .mercenary-name { place-items: start; padding: 14px 18px; }
+    .demo-top, .prompt-foot { align-items: flex-start; flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <p class="eyebrow">October 2026 · CEO Newsletter</p>
+    <h1>From Manufacturing IQ<br>to Executive Productivity</h1>
+    <p class="thesis">Beyond AI that answers—<br><span>to AI that gets business done.</span></p>
+    <p class="lang"><a href="2026-10-ceo-manufacturing-iq-newsletter.html">한국어로 읽기 →</a></p>
+  </div>
+</header>
+
+<nav aria-label="In this issue">
+  <div class="shell">
+    <h2>Five ideas in this issue</h2>
+    <ol>
+      <li><a href="#shift">Why Manufacturing IQ is an executive productivity agenda</a></li>
+      <li><a href="#team">Mapping Hermes, Muse and Dot to Microsoft</a></li>
+      <li><a href="#scenes">Three usage scenes for Microsoft AI assistants</a></li>
+      <li><a href="#demo">Demo: detect a delivery risk and complete the response</a></li>
+      <li><a href="#agenda">Three decisions CEOs need to make now</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+  <div class="shell">
+    <section class="intro">
+      <p class="lead">Connecting factory data is not enough. Manufacturing IQ becomes executive productivity only when that data <strong>drives the next business action.</strong></p>
+      <p>The previous generation of AI answered, “Why did productivity fall?” The next generation investigates the cause, gathers supporting evidence, opens business systems, prepares follow-up actions and executes within approved boundaries.</p>
+      <p>Microsoft Copilot now covers three clear roles: an assistant that investigates deeply, one that opens a browser and gets work done, and one that keeps following through without repeated instructions. Cowork, in particular, can perform the checking, comparison and document work people once did manually in a browser.</p>
+      <div class="alert">
+        <b>The defining shift</b>
+        <p>AI competition is moving from “Who gives the best answer?” to “Who can complete real work most safely?”</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <article id="shift">
+      <span class="case-num">TOPIC 01 · THE SHIFT</span>
+      <h2>Why Manufacturing IQ is<br>an executive productivity agenda</h2>
+      <p>If manufacturing AI is treated only as an equipment-efficiency project, its impact remains inside the factory. When production, quality, delivery and cost data connect with company email, meetings and documents, a shop-floor signal can flow directly into an executive decision and an accountable action.</p>
+      <div class="shift">
+        <div class="shift-card">
+          <b>STAGE 1 · SEE</b>
+          <strong>See the operation</strong>
+          <span>Connect equipment, quality, production, cost and safety signals through one business meaning layer.</span>
+        </div>
+        <div class="shift-card">
+          <b>STAGE 2 · DECIDE</b>
+          <strong>Decide in context</strong>
+          <span>Read management measures together with meetings, email and documents to frame priorities and choices.</span>
+        </div>
+        <div class="shift-card">
+          <b>STAGE 3 · ACT</b>
+          <strong>Execute the work</strong>
+          <span>Use browsers and business tools to verify, enter, document and follow through.</span>
+        </div>
+      </div>
+      <div class="quote">From a dashboard that shows factory data<br>to a management system that moves the business.</div>
+    </article>
+
+    <hr>
+
+    <article id="team">
+      <span class="case-num">TOPIC 02 · AGENT PORTFOLIO</span>
+      <h2>Mapping Hermes, Muse and Dot<br>to Microsoft</h2>
+      <p>In the market, Hermes is becoming known for deep research, Muse for browser-based execution and Dot for work that continues over time. Microsoft offers services for the same three roles. The simplest way to understand them is not by product name, but by <strong>the work you want to assign.</strong></p>
+      <div class="mercenaries">
+        <div class="mercenary">
+          <div class="mercenary-name">Researcher<small>Hermes-type</small></div>
+          <div class="mercenary-body">
+            <b>The strategy researcher</b>
+            <p>Reads market, competitor and technical material together with company reports and produces an executive brief. Best for strategy, investment and acquisition reviews that require strong evidence.</p>
+          </div>
+        </div>
+        <div class="mercenary">
+          <div class="mercenary-name">Cowork<small>Muse-type</small></div>
+          <div class="mercenary-body">
+            <b>The browser-based operator</b>
+            <p>Opens business sites, verifies information, compares data and prepares reports and follow-up work. It moves beyond telling people where to look and completes the task.</p>
+          </div>
+        </div>
+        <div class="mercenary">
+          <div class="mercenary-name">Autopilot<small>Dot-type</small></div>
+          <div class="mercenary-body">
+            <b>The always-on digital teammate</b>
+            <p>Once given a role and objective, it monitors progress, chases delays and prepares recurring reports. It continues long-running assignments without being prompted from the beginning each time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="alert">
+        <b>The CEO's one-line guide</b>
+        <p>For Hermes-like depth, use Researcher. For Muse-like browser execution, use Cowork. For Dot-like continuity, use Autopilot. All three can operate within the existing Microsoft 365 data and permission environment.</p>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="scenes">
+      <span class="case-num">TOPIC 03 · USAGE SCENES</span>
+      <h2>Where to deploy<br>Microsoft AI assistants first</h2>
+      <div class="scenes">
+        <div class="scene">
+          <span>SCENE 01</span>
+          <h3>CEO Morning Operations Brief</h3>
+          <p>Review yesterday's production, quality, delivery and cost exceptions, connect the relevant meetings and email, then identify the three decisions and executive owners for today.</p>
+        </div>
+        <div class="scene">
+          <span>SCENE 02</span>
+          <h3>Supplier Risk Desk</h3>
+          <p>Browse supplier portals and public sources, combine findings with contracts and quality history, refresh the risk rating, and prepare a corrective-action request and review meeting.</p>
+        </div>
+        <div class="scene">
+          <span>SCENE 03</span>
+          <h3>Quality Incident Commander</h3>
+          <p>When a defect signal appears, investigate similar cases, work standards, production lots and customer impact, then prepare containment lists, reports and follow-up tasks.</p>
+        </div>
+        <div class="scene">
+          <span>SCENE 04</span>
+          <h3>Executive Follow-through</h3>
+          <p>Track management-meeting decisions, check owners' progress, chase delayed items and surface only the exceptions before the next meeting.</p>
+        </div>
+      </div>
+      <h3>Try this prompt</h3>
+      <div class="prompt">
+        <p>Review yesterday's production, quality, delivery and cost measures across all sites. Identify exceptions, connect the relevant email, meeting and document context, and rank the three decisions executives need to make today by business impact. Prepare follow-up actions with an owner and deadline. Do not send externally or change a system until I approve.</p>
+        <div class="prompt-foot">
+          <span>Replace the measure names with your company's management metrics</span>
+          <button class="copy" type="button">Copy prompt</button>
+        </div>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="demo">
+      <span class="case-num">TOPIC 04 · 90-SECOND DEMO</span>
+      <h2>Detect a delivery risk<br>and complete the response</h2>
+      <p>This demo shows the difference between an answer and completed work. The AI assistant understands an operational warning, moves across a browser and Microsoft 365, and prepares an executive decision package with follow-through.</p>
+      <div class="demo">
+        <div class="demo-top">
+          <h3>Urgent delivery-risk simulation</h3>
+          <button id="runDemo" type="button">Run demo</button>
+        </div>
+        <div class="demo-log">
+          <div class="demo-step">
+            <span class="step-no">1</span>
+            <div><b>Detect the Manufacturing IQ signal</b><p>Find an anomaly in a critical asset at Plant 3 and a 14-hour delay risk for a strategic customer order.</p></div>
+          </div>
+          <div class="demo-step">
+            <span class="step-no">2</span>
+            <div><b>Connect company context</b><p>Review production, quality and delivery data together with recent meetings, customer email and contract terms.</p></div>
+          </div>
+          <div class="demo-step">
+            <span class="step-no">3</span>
+            <div><b>Use the browser to find alternatives</b><p>Open the internal production portal, check neighboring-site capacity and logistics slots, and compare options.</p></div>
+          </div>
+          <div class="demo-step">
+            <span class="step-no">4</span>
+            <div><b>Build the execution package</b><p>Create the production-transfer plan, customer communication draft, owner actions and CEO approval points.</p></div>
+          </div>
+          <div class="demo-step">
+            <span class="step-no">5</span>
+            <div><b>Execute after human approval</b><p>Apply the selected plan, issue meeting and work requests, send the approved response and retain the audit trail.</p></div>
+          </div>
+        </div>
+        <p class="approval" id="demoStatus">Ready · Run the demo to see the AI assistant's workflow.</p>
+      </div>
+      <p><strong>The built-in browser is the decisive difference.</strong> Traditional AI told a person to “check the business site.” Cowork can verify it directly within approved boundaries and carry the work into the next step. People focus on approval and exceptions, not repetitive clicking.</p>
+      <div class="demo-actions">
+        <a class="demo-link" href="2026-10-manufacturing-iq-demo.html?v=20261016">Open the full Manufacturing IQ demo</a>
+      </div>
+      <div class="guide">
+        <h3>Demo setup guide</h3>
+        <ol>
+          <li><strong>90-second demo on this page:</strong> Select ‘Run demo’ above. The simulation requires no additional installation.</li>
+          <li><strong>Full demo:</strong> Keep this newsletter and <code>2026-10-manufacturing-iq-demo.html</code> in the same folder before opening the link.</li>
+          <li><strong>OneDrive/SharePoint web preview:</strong> Its security sandbox may block JavaScript or navigation between HTML files. Download both files and open them in Edge, or use the local web-server option below.</li>
+          <li><strong>Local web server:</strong> In the file folder, run <code>python -m http.server 8080</code>, then open <code>http://localhost:8080/2026-10-ceo-manufacturing-iq-newsletter-en.html</code> in Edge.</li>
+          <li><strong>Live business execution:</strong> This HTML is a screen simulation. Using live company data and business sites requires an administrator to approve Cowork access, connected business systems and the permitted scope of action.</li>
+        </ol>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="agenda">
+      <span class="case-num">TOPIC 05 · CEO AGENDA</span>
+      <h2>Act with urgency—but design<br>the operating model first</h2>
+      <p>The conditions now exist to build multiple specialized assistants that understand company email, meetings, documents, data and business systems. Competitors are beginning to delegate execution, not just research. The productivity gap will emerge in <strong>time to completed work</strong>, not answer quality.</p>
+      <div class="operating-model">
+        <h3>Three decisions for the CEO</h3>
+        <ol>
+          <li><b>Which role goes first?</b> Choose a role in logistics, quality, maintenance, safety or finance with high repetition and measurable outcomes.</li>
+          <li><b>How far may it act?</b> Separate read, draft, internal change and external communication permissions, with human approval at material steps.</li>
+          <li><b>How will value be measured?</b> Track lead time, exception-handling time, on-time delivery, decision speed and cost—not prompt volume.</li>
+        </ol>
+      </div>
+      <p>More AI assistants do not automatically create advantage. Every assistant must understand the same business language and management metrics, operate only within its assigned authority and leave a record of what it did. Microsoft's advantage is that these rules can build on the company's existing email, meetings, documents and access controls.</p>
+      <div class="quote">The CEO's question is no longer,<br>“What does AI know?”<br>It is, “What work can it finish for our company?”</div>
+    </article>
+
+    <section class="today">
+      <h2>Start within the next 30 days</h2>
+      <p>Before enterprise-wide deployment, build one AI assistant that completes one recurring workflow end to end.</p>
+      <ol>
+        <li><b>Week 1:</b> Select one recurring management task that moves between a browser and Excel.</li>
+        <li><b>Week 2:</b> Map the required data, systems, permissions and approval points.</li>
+        <li><b>Week 3:</b> Pilot the AI assistant with read and draft permissions.</li>
+        <li><b>Week 4:</b> Measure saved time and decision lead time, then decide the next execution permission.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p><strong>Published</strong> October 2026 · CEO Newsletter</p>
+      <p><strong>Theme</strong> Manufacturing IQ → Executive Productivity</p>
+      <p><strong>Information current as of</strong> October 15, 2026</p>
+      <p><a href="2026-10-ceo-manufacturing-iq-newsletter.html">Korean edition</a></p>
+      <p><a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/" rel="noopener noreferrer">Microsoft: The new Copilot with Home, Code and Autopilot</a></p>
+      <p><a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/" rel="noopener noreferrer">Microsoft: Copilot Cowork GA and browser use via Edge</a></p>
+      <p><a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-at-build-2026-announce/" rel="noopener noreferrer">Microsoft Agent Framework at Build 2026</a></p>
+    </footer>
+  </div>
+</main>
+
+<script>
+  document.querySelector(".copy").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    const text = button.closest(".prompt").querySelector("p").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+      window.setTimeout(() => { button.textContent = "Copy prompt"; }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(button.closest(".prompt").querySelector("p"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Selected";
+    }
+  });
+
+  const runButton = document.getElementById("runDemo");
+  const steps = Array.from(document.querySelectorAll(".demo-step"));
+  const status = document.getElementById("demoStatus");
+  let timers = [];
+
+  runButton.addEventListener("click", () => {
+    timers.forEach(window.clearTimeout);
+    timers = [];
+    steps.forEach((step) => step.classList.remove("active", "done"));
+    runButton.disabled = true;
+    runButton.textContent = "Running";
+    status.textContent = "The AI assistant is connecting operational data with business tools.";
+
+    steps.forEach((step, index) => {
+      timers.push(window.setTimeout(() => {
+        steps.forEach((item, itemIndex) => {
+          item.classList.toggle("done", itemIndex < index);
+          item.classList.toggle("active", itemIndex === index);
+        });
+        if (index === steps.length - 1) {
+          timers.push(window.setTimeout(() => {
+            step.classList.remove("active");
+            step.classList.add("done");
+            status.textContent = "Complete · The execution package and CEO approval points are ready.";
+            runButton.disabled = false;
+            runButton.textContent = "Run again";
+          }, 900));
+        }
+      }, index * 900));
+    });
+  });
+</script>
+</body>
+</html>

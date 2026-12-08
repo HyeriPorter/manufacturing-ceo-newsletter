@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>제조사A IQ · Executive Manufacturing Demo</title>
+
+<style>
+:root{
+  --bg:#0a0e17; --bg2:#0d1320; --panel:#111827; --panel2:#0f1726;
+  --ink:#eef2f9; --ink2:#9fb0c8; --ink3:#64748b;
+  --brand:#0a72c4; --brand2:#3fa9f5;
+  --blue:#2b9bff; --blue2:#0a84ff; --cyan:#27e0d8;
+  --green:#34e29b; --amber:#ffc24b; --violet:#9b7bff;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.05);
+  --ok:#34e29b; --warn:#ffc24b; --bad:#ff5f57;
+  --font:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',sans-serif;
+  --mono:'SF Mono',ui-monospace,'JetBrains Mono',Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow:hidden;font-size:14px}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:6px}
+.mono{font-family:var(--mono)} .muted{color:var(--ink3)} .sub{color:var(--ink2)}
+#app{display:grid;grid-template-columns:256px 1fr;height:100vh}
+#sidebar{background:linear-gradient(180deg,#0c1220,#0a0e17);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;overflow:auto}
+#main{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#topbar{height:62px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 24px;background:rgba(13,19,32,.7);backdrop-filter:blur(10px)}
+#view{flex:1;overflow:auto;padding:22px 24px}
+.view-anim{animation:fade .4s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ttl{font-size:16px;font-weight:800}.crumb{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.brand{display:flex;align-items:center;gap:11px;padding:8px 10px 16px}
+.brand .sq{width:36px;height:36px;border-radius:9px;background:linear-gradient(150deg,var(--brand),var(--brand2));display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px;box-shadow:0 4px 18px rgba(10,114,196,.5);letter-spacing:-.03em}
+.brand .bn{font-weight:800;font-size:15px}.brand .bs{font-size:10.5px;color:var(--ink3);margin-top:1px}
+.navsec{font-size:10px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.09em;padding:14px 12px 7px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:var(--ink2);font-weight:600;font-size:13.5px;cursor:pointer;transition:.15s;position:relative}
+.nav a .ic{width:20px;text-align:center;font-size:15px} .nav a .nm{flex:1} .nav a .sb{font-size:9.5px;color:var(--ink3)}
+.nav a:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+.nav a.on{background:linear-gradient(100deg,rgba(43,155,255,.16),rgba(43,155,255,.04));color:#fff}
+.nav a.on::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--brand2)}
+.loop{margin:14px 6px 6px;padding:13px;border-radius:13px;background:linear-gradient(150deg,rgba(10,114,196,.16),rgba(39,224,216,.06));border:1px solid var(--line)}
+.loop .lt{font-size:10.5px;color:var(--ink2);font-weight:700;display:flex;align-items:center;gap:6px}
+.loop .lv{font-size:23px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.loop .ls{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.side-foot{margin-top:auto;padding:12px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.side-foot .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(150deg,#0a72c4,#3fa9f5);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.side-foot .un{font-weight:700;font-size:12.5px}.side-foot .ur{font-size:10.5px;color:var(--ink3)}
+.tb-spacer{flex:1}
+.tb-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2);font-weight:600;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,226,155,.5)}70%{box-shadow:0 0 0 7px rgba(52,226,155,0)}100%{box-shadow:0 0 0 0 rgba(52,226,155,0)}}
+.bell{position:relative;width:38px;height:38px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;font-size:16px}
+.bell .bdg{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--brand);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid var(--bg2)}
+.demo-badge{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--amber);border:1px solid rgba(255,194,75,.4);background:rgba(255,194,75,.1);padding:5px 9px;border-radius:7px}
+.grid{display:grid;gap:16px} .g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr}
+.panel{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.panel-head h3{font-size:15px;font-weight:700} .panel-head .hint{font-size:11.5px;color:var(--ink3)}
+.kpi .kl{font-size:12px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:7px}
+.kpi{position:relative;overflow:hidden}
+.kpi .spk{position:absolute;right:14px;bottom:12px;width:88px;height:38px;opacity:.85}
+.kpi .kv{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1}
+.kpi .kv small{font-size:14px;color:var(--ink2);font-weight:700}
+.kpi .kd{font-size:12px;font-weight:700;margin-top:8px}
+.kico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:rgba(43,155,255,.12);border:1px solid var(--line)}
+.up{color:var(--green)} .down{color:var(--bad)}
+.hero{padding:20px 22px;border-radius:16px;background:linear-gradient(120deg,rgba(10,114,196,.16),rgba(39,224,216,.07));border:1px solid var(--line);margin-bottom:16px;display:flex;align-items:center;gap:18px}
+.hero .hicon{width:52px;height:52px;border-radius:14px;background:linear-gradient(150deg,var(--brand),var(--brand2));display:grid;place-items:center;font-size:25px;flex:none;box-shadow:0 6px 22px rgba(10,114,196,.45)}
+.hero .ht{font-size:18px;font-weight:800} .hero .hs{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.55}
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:7px;font-size:11.5px;font-weight:700;border:1px solid transparent}
+.bdg.ok{color:#bff5dd;background:rgba(52,226,155,.13);border-color:rgba(52,226,155,.3)}
+.bdg.warn{color:#ffe6b0;background:rgba(255,194,75,.13);border-color:rgba(255,194,75,.3)}
+.bdg.bad{color:#ffc4bf;background:rgba(255,95,87,.13);border-color:rgba(255,95,87,.35)}
+.bdg.info{color:#bfe0ff;background:rgba(43,155,255,.13);border-color:rgba(43,155,255,.3)}
+.bdg.vio{color:#ddd3ff;background:rgba(155,123,255,.13);border-color:rgba(155,123,255,.3)}
+.btn{cursor:pointer;border:none;border-radius:10px;padding:10px 16px;font-family:var(--font);font-weight:700;font-size:13px;background:linear-gradient(120deg,var(--blue2),var(--blue));color:#fff;transition:.18s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.brand{background:linear-gradient(120deg,var(--brand),var(--brand2))} .btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink2)} .btn.sm{padding:7px 12px;font-size:12px;border-radius:8px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.tbl th{text-align:left;color:var(--ink3);font-weight:700;font-size:11px;padding:8px 10px;border-bottom:1px solid var(--line);text-transform:uppercase}
+table.tbl td{padding:11px 10px;border-bottom:1px solid var(--line2)}
+table.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.chip{padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--cyan);color:#fff;background:rgba(39,224,216,.08)}
+.feed{display:flex;flex-direction:column;gap:2px;max-height:340px;overflow:auto}
+.feed-item{display:flex;gap:11px;padding:10px 8px;border-radius:9px;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.feed-item .fi{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:14px;flex:none;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.feed-item .ft{font-size:12.5px;font-weight:600;line-height:1.4} .feed-item .fm{font-size:11px;color:var(--ink3);margin-top:2px}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.1);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--cyan);cursor:pointer;box-shadow:0 0 10px rgba(39,224,216,.6);border:3px solid #08111f}
+.slabel{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px}
+.agent-row{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);cursor:pointer;transition:.15s;margin-bottom:8px}
+.agent-row:hover{border-color:rgba(43,155,255,.4);background:rgba(43,155,255,.05)}
+.agent-row.on{border-color:var(--cyan);background:rgba(39,224,216,.06)}
+.agent-row .ai{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none;background:linear-gradient(150deg,rgba(43,155,255,.18),rgba(43,155,255,.04));border:1px solid var(--line)}
+.agent-row .an{font-weight:700;font-size:13.5px} .agent-row .ad{font-size:11px;color:var(--ink3)}
+.chat{display:flex;flex-direction:column;height:100%}
+.chat-log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:6px 4px;min-height:340px;max-height:460px}
+.msg{display:flex;gap:11px;max-width:86%;animation:fadeIn .4s ease}
+.msg .mav{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:14px}
+.msg.bot .mav{background:linear-gradient(150deg,var(--blue2),var(--violet))}
+.msg.me{margin-left:auto;flex-direction:row-reverse} .msg.me .mav{background:linear-gradient(150deg,#2b9bff,#27e0d8)}
+.msg .mb{padding:12px 15px;border-radius:13px;font-size:13.5px;line-height:1.6}
+.msg.bot .mb{background:var(--panel);border:1px solid var(--line);border-top-left-radius:4px}
+.msg.me .mb{background:linear-gradient(120deg,rgba(43,155,255,.2),rgba(39,224,216,.12));border:1px solid rgba(43,155,255,.3);border-top-right-radius:4px}
+.msg .mb .stat{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap} .msg .mb .stat .s{font-size:11px;color:var(--ink3)} .msg .mb .stat .sv{font-size:18px;font-weight:800}
+.typing .mb{display:flex;gap:4px;padding:14px 16px} .typing span{width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s} .typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+.composer{display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.composer input{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px;color:var(--ink);font-family:var(--font);font-size:13.5px;outline:none}
+.composer input:focus{border-color:var(--blue)}
+.toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:100}
+.toast{display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:12px;background:rgba(17,24,39,.96);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.5);min-width:290px;animation:slideUp .4s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.toast.out{animation:fadeOut .4s ease forwards}@keyframes fadeOut{to{opacity:0;transform:translateX(20px)}}
+.toast .ti{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:15px}
+.toast .tt{font-size:13px;font-weight:700}.toast .ts{font-size:11.5px;color:var(--ink3);margin-top:1px}
+.steps{display:flex;flex-direction:column;gap:9px}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;opacity:0;transform:translateY(6px);transition:.4s}
+.step.show{opacity:1;transform:none} .step .si{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;flex:none;background:rgba(52,226,155,.14);color:var(--green)}
+.bars{display:flex;flex-direction:column;gap:11px} .bar{display:flex;align-items:center;gap:12px}
+.bar .bn{width:150px;font-size:12px;font-weight:600;color:var(--ink2);flex:none}
+.bar .bt{flex:1;height:13px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar .bf{height:100%;width:0;border-radius:7px;transition:width 1.1s cubic-bezier(.2,.8,.3,1)} .bar .bv{width:52px;text-align:right;font-weight:800;font-size:12.5px}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px} .kcol .kh{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:10px;display:flex;justify-content:space-between}
+.kcard{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:11px;margin-bottom:8px;font-size:12.5px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.statgrid .st{padding:14px;border-radius:11px;background:var(--panel2);border:1px solid var(--line)} .statgrid .st .sl{font-size:11.5px;color:var(--ink3)} .statgrid .st .sv{font-size:24px;font-weight:800;margin-top:5px}
+.flow{position:relative;height:260px}
+.fnode{position:absolute;transform:translate(-50%,-50%);text-align:center;width:96px}
+.fnode .fb{width:54px;height:54px;border-radius:14px;margin:0 auto 6px;display:grid;place-items:center;font-size:22px;background:linear-gradient(150deg,var(--panel),var(--panel2));border:1px solid var(--line);transition:.3s}
+.fnode .fl{font-size:11px;font-weight:700;color:var(--ink2)} .fnode.core .fb{background:linear-gradient(150deg,var(--blue2),#0a3a78);border-color:var(--blue)}
+.fnode.hot .fb{border-color:var(--cyan);box-shadow:0 0 22px rgba(39,224,216,.5);transform:scale(1.08)}
+.map-wrap{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(900px 500px at 60% 30%,rgba(43,155,255,.06),transparent),#0a1120;border:1px solid var(--line)}
+.code{font-family:var(--mono);font-size:12px;line-height:1.7;white-space:pre-wrap;overflow:auto;max-height:420px}
+.code .add{color:var(--green)} .code .del{color:#ff7b72;opacity:.75} .code .cm{color:var(--ink3)} .code .kw{color:var(--violet)}
+.section-t{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin:4px 0 12px}
+.pill-card{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--panel2));cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+.pill-card:hover{transform:translateY(-2px);border-color:rgba(63,169,245,.5)}
+.pill-card .pc-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:20px;margin-bottom:11px}
+.pill-card .pc-t{font-size:14.5px;font-weight:800} .pill-card .pc-d{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.pill-card .pc-go{font-size:11px;color:var(--cyan);font-weight:700;margin-top:10px;display:flex;align-items:center;gap:5px}
+.role-card{padding:14px 16px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.02);cursor:pointer;transition:.16s}
+.role-card:hover{border-color:rgba(63,169,245,.5);background:rgba(43,155,255,.05)}
+.role-card .rc-r{font-size:11px;font-weight:800;color:var(--brand2);letter-spacing:.04em} .role-card .rc-t{font-size:13px;font-weight:700;margin-top:5px} .role-card .rc-d{font-size:11px;color:var(--ink3);margin-top:4px}
+.cctv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cam{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0a1018;aspect-ratio:16/10}
+.cam .cam-h{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-size:10.5px;font-weight:700;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.cam .rec{display:flex;align-items:center;gap:5px;color:#ff6b6b}
+.cam .rec i{width:7px;height:7px;border-radius:50%;background:#ff5f57;display:inline-block;animation:pulse 1.5s infinite}
+.cam .cam-b{position:absolute;bottom:0;left:0;right:0;padding:7px 10px;font-size:10.5px;z-index:3;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);color:var(--ink2)}
+.cam.alert{border-color:var(--bad);box-shadow:0 0 0 2px rgba(255,95,87,.35),0 0 26px rgba(255,95,87,.3)}
+.bbox{position:absolute;border:2px solid var(--bad);border-radius:4px;z-index:2;box-shadow:0 0 14px rgba(255,95,87,.5)}
+.bbox .lbl{position:absolute;top:-19px;left:-2px;background:var(--bad);color:#fff;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.bbox.ok{border-color:var(--green);box-shadow:0 0 12px rgba(52,226,155,.4)} .bbox.ok .lbl{background:var(--green);color:#052a1c}
+.donut-wrap{display:flex;align-items:center;gap:22px}
+.legend{display:flex;flex-direction:column;gap:9px}.legend .lg{display:flex;align-items:center;gap:9px;font-size:12.5px}
+.legend .lg i{width:11px;height:11px;border-radius:3px;flex:none}.legend .lg .lgv{margin-left:auto;font-weight:800;color:var(--ink)}
+.gauge-num{font-size:38px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-top:-30px}
+.gauge-sub{text-align:center;font-size:12px;color:var(--ink3);margin-top:4px}
+.hist{display:flex;align-items:flex-end;gap:5px;height:120px;padding-top:8px}
+.hist .hb{flex:1;background:linear-gradient(180deg,var(--blue),rgba(43,155,255,.2));border-radius:4px 4px 0 0;transition:height .6s ease;min-height:6px}
+.eqrow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);margin-bottom:8px}
+.eqrow .eqn{font-weight:700;font-size:13px}.eqrow .eqm{font-size:11px;color:var(--ink3)}
+.rl{height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;flex:1}.rl i{display:block;height:100%;border-radius:5px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.025em;line-height:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand"><div class="sq">제조사A</div>
+      <div><div class="bn">제조사A IQ</div><div class="bs">경영 AI 플랫폼</div></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="loop">
+      <div class="lt">♾️ 학습과 개선 · 제조사A 소유 AI 자산</div>
+      <div class="lv" id="loopVal">1,284</div>
+      <div class="ls">누적 학습 trace · 쓸수록 복리로 축적</div>
+    </div>
+    <div class="side-foot"><div class="av">SP</div>
+      <div><div class="un">제조사A 제조 경영진</div><div class="ur">Executive briefing mode</div></div></div>
+  </aside>
+  <div id="main">
+    <header id="topbar">
+      <div><div class="ttl" id="tbTitle">대시보드</div><div class="crumb" id="tbCrumb"></div></div>
+      <div class="tb-spacer"></div>
+      <span class="demo-badge">● DEMO DATA</span>
+      <div class="tb-item"><span class="dot-live"></span> Microsoft Cloud · 정상 운영</div>
+      <div class="tb-item mono" id="clock">--:--:--</div>
+      <div class="bell" id="bell">🔔<span class="bdg" id="bellBdg">3</span></div>
+    </header>
+    <div id="view"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script>
+/* ===== helpers ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const ri=(a,b)=>Math.floor(rnd(a,b+1));
+const fmt=n=>n.toLocaleString('ko-KR');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let viewTimers=[], viewCleanups=[];
+function addTimer(t){viewTimers.push(t);return t}
+function addCleanup(fn){viewCleanups.push(fn)}
+function clearViewTimers(){viewTimers.forEach(clearInterval);viewTimers.forEach(clearTimeout);viewTimers=[];viewCleanups.forEach(fn=>{try{fn()}catch(e){}});viewCleanups=[]}
+function pushFeedLine(target,m){const f=$(target);if(!f)return;const el=document.createElement('div');el.className='feed-item';el.innerHTML=`<div class="fi">${m[0]}</div><div><div class="ft">${m[1]} · ${m[2]}</div><div class="fm">${new Date().toLocaleTimeString('ko-KR',{hour12:false})} · Azure Korea Central</div></div>`;f.prepend(el);if(f.children.length>7)f.lastChild.remove();}
+function renderSteps(target,items,delay=300,step=450){const sc=$(target);if(!sc)return;sc.innerHTML=items.map(s=>`<div class="step"><div class="si">✓</div><div>${s}</div></div>`).join('');$$('.step',sc).forEach((e,i)=>addTimer(setTimeout(()=>e.classList.add('show'),delay+i*step)));}
+
+/* ===== routes ===== */
+const ROUTES=[
+  {id:'dashboard', ic:'📊', nm:'대시보드', sb:'Overview', sec:'Executive Overview', crumb:'Executive Overview'},
+  {id:'work', ic:'🧠', nm:'경영 업무', sb:'회의·메일·채팅', sec:'제조사A 경영 AI', crumb:'경영 업무 · AI in the Flow of Work'},
+  {id:'data', ic:'🧱', nm:'경영 데이터', sb:'통합 데이터·공통 지표', sec:'제조사A 경영 AI', crumb:'경영 데이터 · AI-ready data foundation'},
+  {id:'logistics', ic:'🚚', nm:'공급망·물류', sb:'물류·납기 기준', sec:'실행 AI · 운영·지식 Agent', crumb:'Supply & Logistics IQ'},
+  {id:'quality',   ic:'🧪', nm:'공정·품질', sb:'강도·예지보전', sec:'실행 AI · 운영·지식 Agent', crumb:'Process & Quality IQ'},
+  {id:'safety',    ic:'🦺', nm:'현장 안전', sb:'영상 AI·규정질의', sec:'실행 AI · 운영·지식 Agent', crumb:'Site Safety IQ'},
+  {id:'esg',       ic:'🌱', nm:'친환경·ESG', sb:'탄소·친환경 제품', sec:'실행 AI · 운영·지식 Agent', crumb:'Sustainability IQ'},
+  {id:'finance',   ic:'💰', nm:'재무 인사이트', sb:'재무 AI 비서', sec:'실행 AI · 운영·지식 Agent', crumb:'Finance IQ · LUCA형'},
+  {id:'devops',    ic:'🐙', nm:'개발 가속', sb:'GitHub Copilot', sec:'실행 AI · 운영·지식 Agent', crumb:'GitHub Copilot · 내재화'},
+  {id:'agents',    ic:'🧭', nm:'AI AI 비서', sb:'AI 비서 운영실', sec:'실행 AI · 운영·지식 Agent', crumb:'AI 비서 운영실'},
+  {id:'migration', ic:'🛠️', nm:'전환 로드맵', sb:'핵심 시스템 전환', sec:'신뢰·전환', crumb:'Infra and DB migration roadmap'},
+  {id:'governance',ic:'🛡️', nm:'거버넌스', sb:'주권·보안', sec:'신뢰·전환', crumb:'보안과 통제'},
+  {id:'frontier',  ic:'🚀', nm:'2027 목표', sb:'closing roadmap', sec:'신뢰·전환', crumb:'2027 AI 선도기업 로드맵'},
+];
+(function(){let html='',last='';ROUTES.forEach(r=>{if(r.sec!==last){html+=`<div class="navsec">${r.sec}</div>`;last=r.sec;}html+=`<a data-id="${r.id}"><span class="ic">${r.ic}</span><span class="nm">${r.nm}</span><span class="sb">${r.sb}</span></a>`;});
+const nav=$('#nav');nav.innerHTML=html;$$('#nav a').forEach(a=>a.onclick=()=>location.hash=a.dataset.id);})();
+
+/* ===== chart utils (pure SVG) ===== */
+function sparkline(values,color='#34e29b'){const w=88,h=38;const mn=Math.min(...values),mx=Math.max(...values),rng=(mx-mn)||1;
+  const pts=values.map((v,i)=>[i/(values.length-1)*w, h-3-((v-mn)/rng)*(h-6)]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const id='sg'+Math.random().toString(36).slice(2,7);
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:100%"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w},${h} L0,${h} Z" fill="url(#${id})" opacity=".25"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;}
+function countUp(el){const to=parseFloat(el.dataset.count),pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=el.dataset.dec?+el.dataset.dec:(to%1?1:0),t0=performance.now();
+  (function f(t){let p=Math.min(1,(t-t0)/1100);p=1-Math.pow(1-p,3);el.textContent=pre+fmt(+(to*p).toFixed(dec))+suf;if(p<1)requestAnimationFrame(f)})(t0);}
+function runCount(root){$$('[data-count]',root).forEach(countUp);}
+function gauge(val,min,max,warn,ok){const frac=clamp((val-min)/(max-min),0,1);const R=88,cx=110,cy=118;const L=Math.PI*R;
+  const col=val>=ok?'var(--green)':val>=warn?'var(--amber)':'var(--bad)';
+  return `<svg viewBox="0 0 220 150" style="width:100%;max-width:260px;display:block;margin:0 auto"><path d="M22,118 A88,88 0 0,1 198,118" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16" stroke-linecap="round"/><path d="M22,118 A88,88 0 0,1 198,118" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-frac)}" style="transition:stroke-dashoffset .5s ease"/></svg>`;}
+function donut(segs){const r=54,C=2*Math.PI*r;let off=0;const arcs=segs.map(s=>{const seg=C*s.val;const el=`<circle cx="70" cy="70" r="${r}" fill="none" stroke="${s.color}" stroke-width="20" stroke-dasharray="${seg} ${C-seg}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=seg;return el;}).join('');
+  return `<svg viewBox="0 0 140 140" style="width:150px;height:150px">${arcs}<circle cx="70" cy="70" r="34" fill="var(--panel2)"/></svg>`;}
+
+/* ===== router ===== */
+const VIEWS={};
+function navigate(){
+  const id=(location.hash.slice(1))||'dashboard';
+  const r=ROUTES.find(x=>x.id===id)||ROUTES[0];
+  clearViewTimers();
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===r.id));
+  $('#tbTitle').textContent=r.nm; $('#tbCrumb').textContent='제조사A IQ · '+r.crumb;
+  const v=$('#view');
+  const def=(VIEWS[r.id]||VIEWS.dashboard)();
+  v.innerHTML=`<div class="view-anim">${def.html}</div>`;
+  if(def.init)def.init();
+  v.scrollTop=0;
+}
+addEventListener('hashchange',navigate);
+
+/* ===== global tick ===== */
+setInterval(()=>{$('#clock').textContent=new Date().toLocaleTimeString('ko-KR',{hour12:false})},1000);
+let loopV=1284;setInterval(()=>{loopV+=ri(1,4);const el=$('#loopVal');if(el)el.textContent=fmt(loopV);},4200);
+const toastData=[
+ {i:'🚚',c:'#2b9bff',t:'물류 최적화',s:'수도권공장 → 현장 A, 납기 기준 12분 여유 확보'},
+ {i:'🧪',c:'#27e0d8',t:'품질 예측',s:'공정 조건 24-21-150 · 제품 품질 27.4점 합격 예측'},
+ {i:'⚙️',c:'#ffc24b',t:'예지보전 알림',s:'2호 배칭플랜트 생산설비 베어링 이상징후 · 잔여 9일'},
+ {i:'🦺',c:'#ff5f57',t:'안전 감지',s:'현장 C 위험구역 근접 감지 · 관리자 알림 발송'},
+ {i:'🌱',c:'#34e29b',t:'탄소 모니터링',s:'친환경 제품 출하 비중 34% · CO₂ 원단위 YoY 6%↓'},
+ {i:'💰',c:'#9b7bff',t:'재무 이상탐지',s:'호남권 운송비 전월비 +7% · 원인 분석 리포트'},
+ {i:'🧠',c:'#3fa9f5',t:'경영 업무 브리프',s:'회의 액션 7건이 메일·채팅·To Do로 전파됨'},
+ {i:'🧱',c:'#27e0d8',t:'경영 데이터 흐름',s:'MES 적재 지연 4분 · 자동 재시도 완료'},
+ {i:'🛠️',c:'#ffc24b',t:'Migration 보드',s:'설계 단계 2개 워크로드가 검증 칼럼으로 이동'},
+ {i:'🚀',c:'#9b7bff',t:'2027 Roadmap',s:'품질 Agent PoC가 운영 KPI 트랙으로 승격됨'},
+];
+function toast(d){const el=document.createElement('div');el.className='toast';el.innerHTML=`<div class="ti" style="background:${d.c}22;color:${d.c}">${d.i}</div><div><div class="tt">${d.t}</div><div class="ts">${d.s}</div></div>`;$('#toasts').appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400)},4400);}
+setInterval(()=>toast(toastData[ri(0,toastData.length-1)]),9000);
+setTimeout(()=>toast(toastData[0]),2500);
+$('#bell').onclick=()=>{$('#bellBdg').style.display='none';toast({i:'🔔',c:'#2b9bff',t:'알림 5건',s:'예지보전·안전·재무 이상탐지 확인 요망'});};
+
+/* ===== streaming line ===== */
+function drawStream(id,data,color){const el=document.getElementById(id);if(!el)return;const w=100,h=100;const mn=Math.min(...data),mx=Math.max(...data),rng=(mx-mn)||1;const pts=data.map((v,i)=>[i/(data.length-1)*w,h-6-((v-mn)/rng)*(h-16)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');const last=pts[pts.length-1];const gid='ls'+id;el.innerHTML=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".38"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w},${h} L0,${h} Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="${color}"><animate attributeName="r" values="2.6;5;2.6" dur="1.5s" repeatCount="indefinite"/></circle>`;}
+
+/* ===== VIEW: dashboard ===== */
+VIEWS.dashboard=()=>({
+ html:`
+ <div class="hero"><div class="hicon">♾️</div><div>
+   <div class="ht">제조사A는 AI를 '쓰는' 회사가 아니라, 축적된 현장 노하우를 복리로 키우는 <span style="color:var(--cyan)">학습과 개선 체계를 '소유'</span>하는 회사가 됩니다.</div>
+   <div class="hs">생산·품질·설비·물류의 현장 지식 → AI 실행·기록 → 성과로 학습 → 경쟁력으로 축적. 데이터·AI·업무 시스템을 회사 보안 환경에서 직접 운영·소유합니다.</div>
+ </div></div>
+
+ <div class="section-t">제조사A를 위한 경영 AI — 운영·공정 (클릭하면 각 화면으로 이동)</div>
+ <div class="grid g4" style="margin-bottom:8px">
+   <div class="pill-card" onclick="location.hash='logistics'"><div class="pc-ic" style="background:rgba(43,155,255,.14);color:#7cc0ff">🚚</div><div class="pc-t">공급망·물류 최적화</div><div class="pc-d">제품 물류·운송 90분 납기 기준 관리, 원자재·핵심 원료 수요예측·재고 최적화</div><div class="pc-go">콘솔 열기 →</div></div>
+   <div class="pill-card" onclick="location.hash='quality'"><div class="pc-ic" style="background:rgba(39,224,216,.14);color:#5fe6df">🧪</div><div class="pc-t">공정·품질 최적화</div><div class="pc-d">핵심 원료 품질 편차 감소·공정 조건 최적화, 설비 예지보전으로 비계획 정지 축소</div><div class="pc-go">콘솔 열기 →</div></div>
+   <div class="pill-card" onclick="location.hash='safety'"><div class="pc-ic" style="background:rgba(255,194,75,.14);color:#ffd27a">🦺</div><div class="pc-t">현장 안전</div><div class="pc-d">영상 AI 위험행동·위험구역 감지, 안전규정 질의 AI 비서로 현장 즉시 응답</div><div class="pc-go">콘솔 열기 →</div></div>
+   <div class="pill-card" onclick="location.hash='esg'"><div class="pc-ic" style="background:rgba(52,226,155,.14);color:#6ff0bb">🌱</div><div class="pc-t">친환경·ESG</div><div class="pc-d">공장별 탄소배출 모니터링, 친환경 제품(친환경 제품) 데이터 관리</div><div class="pc-go">콘솔 열기 →</div></div>
+ </div>
+
+ <div class="section-t">전사 실시간 KPI</div>
+ <div class="grid g4">
+   <div class="panel kpi"><div class="kl"><span class="kico">📦</span> 오늘 출하량</div><div class="kv" data-count="28430" data-suf=" 단위"></div><div class="kd up">▲ 3.2% · 계획 대비 101%</div><div class="spk" id="spk1"></div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">⏱️</span> 물류 정시율</div><div class="kv" data-count="94.2" data-suf="%"></div><div class="kd up">▲ 1.1%p · 납기 기준 96.4%</div><div class="spk" id="spk2"></div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🧪</span> 제품 품질 합격률</div><div class="kv" data-count="98.6" data-suf="%"></div><div class="kd up">▲ 0.4%p · 재시험 0.9%</div><div class="spk" id="spk3"></div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">⚙️</span> 설비 OEE</div><div class="kv" data-count="87.3" data-suf="%"></div><div class="kd up">▲ 2.6%p · 비계획정지 −37%</div><div class="spk" id="spk4"></div></div>
+ </div>
+
+ <div class="grid g2" style="margin-top:16px">
+   <div class="panel"><div class="panel-head"><h3>시간대별 출하량 스트리밍</h3><span class="hint">단위 / 10분 · live</span></div>
+     <svg id="dashStream" viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:170px"></svg></div>
+   <div class="panel"><div class="panel-head"><h3>AI 비서 활동 피드</h3><span class="hint">실시간 업무 실행</span></div>
+     <div class="feed" id="dashFeed"></div></div>
+ </div>
+
+ <div class="grid g2" style="margin-top:16px">
+   <div class="panel"><div class="panel-head"><h3>임원별 추천 화면</h3><span class="hint">CIO · 재무팀장 · PI팀장</span></div>
+     <div style="display:flex;flex-direction:column;gap:9px">
+       <div class="role-card" onclick="location.hash='governance'"><div class="rc-r">CIO</div><div class="rc-t">아키텍처 · 거버넌스 · 개발 내재화</div><div class="rc-d">거버넌스(주권·보안) · 개발 가속(GitHub Copilot) 화면 →</div></div>
+       <div class="role-card" onclick="location.hash='finance'"><div class="rc-r">재무팀장</div><div class="rc-t">재무 의사결정 AI 비서 (CEMEX LUCA형)</div><div class="rc-d">계열사·공장 KPI를 자연어로 질의 → '일·시간'이 '초'로 →</div></div>
+       <div class="role-card" onclick="location.hash='quality'"><div class="rc-r">PI팀장</div><div class="rc-t">공정·품질·안전·물류 AI 비서</div><div class="rc-d">기술기준·규정·과거 프로젝트 자연어 질의 + 공정 개선 →</div></div>
+     </div></div>
+   <div class="panel"><div class="panel-head"><h3>권역별 운영 현황</h3><span class="hint">공장=생산거점</span></div>
+     <table class="tbl"><thead><tr><th>권역</th><th>가동 공장</th><th>출하 단위</th><th>정시율</th><th>상태</th></tr></thead>
+     <tbody id="regionBody"></tbody></table></div>
+ </div>`,
+ init(){
+   const v=$('#view');runCount(v);
+   $('#spk1').innerHTML=sparkline([26,27,26.5,28,27.4,28.4,28.43],'#34e29b');
+   $('#spk2').innerHTML=sparkline([92,93,92.5,93.8,94,94.2],'#2b9bff');
+   $('#spk3').innerHTML=sparkline([98,98.2,98.1,98.4,98.6],'#27e0d8');
+   $('#spk4').innerHTML=sparkline([83,84.5,85,86.8,87.3],'#ffc24b');
+   let stream=[]; for(let i=0;i<40;i++)stream.push(rnd(220,300));
+   drawStream('dashStream',stream,'#2b9bff');
+   addTimer(setInterval(()=>{stream.push(rnd(220,300));stream.shift();drawStream('dashStream',stream,'#2b9bff');},1800));
+   const regions=[['수도권',18,10940,'95.1%','ok'],['중부',12,7820,'94.6%','ok'],['영남',9,5610,'92.8%','warn'],['호남',7,4060,'93.4%','ok']];
+   $('#regionBody').innerHTML=regions.map(r=>`<tr><td style="font-weight:700">${r[0]}</td><td>${r[1]}</td><td>${fmt(r[2])}</td><td>${r[3]}</td><td><span class="bdg ${r[4]}">${r[4]==='ok'?'정상':'주의'}</span></td></tr>`).join('');
+   const feedMsgs=[['🚚','물류 IQ','수도권공장→현장 A 재물류, 납기 기준 12분 여유'],['🧪','품질 IQ','공정 조건 24-21-150 · 제품 품질 27.4점 합격 예측'],['⚙️','설비 IQ','2호 생산설비 베어링 이상징후 감지 · 정비 오더 생성'],['🦺','안전 IQ','현장 C 위험구역 근접 · 관리자 알림 발송'],['💰','재무 IQ','호남 운송비 +7% 이상 · 원인 리포트 초안'],['🌱','ESG IQ','친환경 제품 출하 34% · CO₂ 원단위 6%↓']];
+   function pushFeed(){const m=feedMsgs[ri(0,feedMsgs.length-1)];const el=document.createElement('div');el.className='feed-item';el.innerHTML=`<div class="fi">${m[0]}</div><div><div class="ft">${m[1]} · ${m[2]}</div><div class="fm">${new Date().toLocaleTimeString('ko-KR',{hour12:false})} · Azure Korea Central</div></div>`;const f=$('#dashFeed');if(!f)return;f.prepend(el);if(f.children.length>7)f.lastChild.remove();}
+   for(let i=0;i<5;i++)pushFeed();
+   addTimer(setInterval(pushFeed,3500));
+ }
+});
+
+/* ===== VIEW: work ===== */
+VIEWS.work=()=>({
+ html:`
+ <div class="hero"><div class="hicon" style="background:linear-gradient(150deg,#0a72c4,#27e0d8)">🧠</div><div>
+   <div class="ht">경영 업무 — AI in the Flow of Work</div>
+   <div class="hs">제조사A의 경영회의, 메일, 채팅 안에 AI가 들어와 요약, 조치, 공유, 후속 추적까지 이어집니다. 개인 도구가 아니라 조직 실행력을 남기는 업무 신호가 됩니다.</div>
+ </div><button class="btn brand" id="sendBrief">⚡ 오늘 브리프 공유</button></div>
+ <div class="grid g4">
+   <div class="panel kpi"><div class="kl"><span class="kico">📝</span> 회의 리캡 시간</div><div class="kv" data-count="82" data-pre="−" data-suf="%"></div><div class="kd up">수기 작성 절감</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">✅</span> 자동 생성 액션</div><div class="kv" id="actCnt" data-count="7" data-suf=" 건"></div><div class="kd up">담당·마감 포함</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">📬</span> 미응답 메일</div><div class="kv" data-count="4" data-suf=" 건"></div><div class="kd">요약 후 회신 권고</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">💬</span> 채팅 요약 정확도</div><div class="kv" data-count="96.1" data-suf="%"></div><div class="kd up">실행 항목 추출</div></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px;grid-template-columns:1.05fr .95fr"><div class="panel"><div class="panel-head"><h3>임원 운영회의 Copilot recap</h3><span class="bdg info">Teams · Outlook · To Do</span></div><div class="steps" id="workSteps"></div><table class="tbl" style="margin-top:16px"><thead><tr><th>액션</th><th>담당</th><th>마감</th><th>상태</th></tr></thead><tbody id="workTasks"></tbody></table></div><div class="panel chat"><div class="panel-head"><h3>💬 Copilot Q and A</h3><span class="hint">회의 내용·메일·채팅 종합</span></div><div class="chat-log" id="workChat"></div><div class="chips" id="workChips"></div><div class="composer"><input id="workInput" placeholder="예) CFO에게 공유할 원가 이슈 3줄로 정리해줘"/><button class="btn" id="workSend">전송</button></div></div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="panel"><div class="panel-head"><h3>메일 초안 자동화</h3><span class="hint">회의 후 15분 내 배포</span></div><div id="mailDrafts"></div></div><div class="panel"><div class="panel-head"><h3>경영 업무 activity</h3><span class="hint">meeting · email · chat</span></div><div class="feed" id="workFeed"></div></div></div>`,
+ init(){const v=$('#view');runCount(v);renderSteps('#workSteps',['핵심 이슈: 출하량은 계획 초과, 영남권 운송비는 전월비 상승','운영 판단: 현장 D 긴급 납품은 납기 기준 여유 12분, 예상 마진 16.2%','경영 요청: 품질 편차 원인 상위 3개와 개선안을 다음 회의 전 공유']);const tasks=[['영남권 운송비 원인 분석','CFO Staff','오늘 16:00','warn'],['현장 D 긴급납품 승인안','COO Office','오늘 11:30','ok'],['품질 편차 개선 브리프','Quality Lead','월요일 09:00','info'],['MES 적재 지연 RCA','CIO Staff','오늘 15:00','warn']];$('#workTasks').innerHTML=tasks.map(t=>`<tr><td style="font-weight:700">${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td><span class="bdg ${t[3]}">${t[3]==='ok'?'진행중':t[3]==='warn'?'우선':'공유됨'}</span></td></tr>`).join('');const drafts=[['CFO 공유 메일','원가·운송비 이슈 3줄 요약과 오후 액션 정리'],['COO Teams 요약','긴급 납품 승인 판단과 현장 실행 체크리스트'],['CIO follow-up','MES 적재 지연과 데이터 품질 재발방지 항목']];$('#mailDrafts').innerHTML=drafts.map(d=>`<div class="agent-row"><div class="ai">📨</div><div style="flex:1"><div class="an">${d[0]}</div><div class="ad">${d[1]}</div></div><span class="bdg vio">Draft</span></div>`).join('');const qa=[['오늘 회의 핵심 3줄 요약','오늘 회의 핵심은 ① 출하량은 계획 초과 ② 영남권 운송비 상승 원인 분석 필요 ③ 품질 편차 개선안을 다음 회의 전까지 정리하는 것입니다.'],['CFO용 액션만 추려줘','CFO 관련 액션은 운송비 이상 원인 분석, 긴급납품 마진 검토, 원가 시뮬레이션 공유입니다.'],['메일 초안 만들어줘','제목: [오늘 운영회의] 원가 및 납기 주요 이슈 요약<br><br>영남권 운송비가 전월비 7.1% 증가했고, 현장 D 긴급 납품은 예상 마진 16.2%로 승인 가능성이 높습니다.']];const log=$('#workChat');function bubble(who,html,icon='🧠'){const el=document.createElement('div');el.className='msg '+who;el.innerHTML=`<div class="mav">${who==='bot'?icon:'나'}</div><div class="mb">${html}</div>`;log.appendChild(el);log.scrollTop=log.scrollHeight;}function typing(){const el=document.createElement('div');el.className='msg bot typing';el.innerHTML='<div class="mav">🧠</div><div class="mb"><span></span><span></span><span></span></div>';log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}function answer(q){const found=qa.find(x=>q.includes(x[0])||x[0].includes(q));return found?found[1]:'회의·메일·채팅 컨텍스트를 기준으로 요약했습니다. 필요하면 CEO, CFO, COO, CIO 관점으로 다시 정리할 수 있습니다.';}function ask(q){bubble('me',q);const ty=typing();addTimer(setTimeout(()=>{ty.remove();bubble('bot',answer(q));},700+Math.random()*300));}bubble('bot','제조사A의 오늘 운영회의를 기준으로 후속 액션, 메일 초안, 역할별 요약을 도와드릴 수 있습니다.');$('#workChips').innerHTML=qa.map(x=>`<div class="chip">${x[0]}</div>`).join('');$$('#workChips .chip').forEach(c=>c.onclick=()=>ask(c.textContent));const input=$('#workInput');$('#workSend').onclick=()=>{const q=input.value.trim();if(q){ask(q);input.value='';}};input.addEventListener('keydown',e=>{if(e.key==='Enter')$('#workSend').click();});const feed=[['📝','회의 리캡','생산·원가·품질 이슈 9분 내 자동 정리'],['📨','메일 초안','CFO 공유안 생성 완료'],['💬','채팅 요약','COO 채널에 액션 4건 게시'],['✅','To Do','담당자별 마감일 자동 설정'],['📎','브리프','다음 주간회의 1페이지 요약 생성']];for(let i=0;i<4;i++)pushFeedLine('#workFeed',feed[i]);addTimer(setInterval(()=>pushFeedLine('#workFeed',feed[ri(0,feed.length-1)]),3200));const sb=$('#sendBrief');if(sb)sb.onclick=()=>{const c=$('#actCnt');if(c)c.textContent=(parseInt(c.textContent)+1)+' 건';toast({i:'🧠',c:'#0a72c4',t:'임원 브리프 공유 완료',s:'회의 요약, 액션, 메일 초안이 경영진 채널로 배포됨'});};}
+});
+/* ===== VIEW: data ===== */
+VIEWS.data=()=>({
+ html:`
+ <div class="hero"><div class="hicon" style="background:linear-gradient(150deg,#27e0d8,#0a72c4)">🧱</div><div><div class="ht">경영 데이터 — AI-ready data foundation</div><div class="hs">제조사A는 MES, ERP, 품질, 설비, 재무 데이터를 하나의 기준과 공통 지표으로 정렬해 경영 질문에 신뢰 가능한 답을 줍니다. Agent와 Copilot이 같은 데이터 언어를 씁니다.</div></div></div>
+ <div class="grid g4"><div class="panel kpi"><div class="kl"><span class="kico">🪣</span> 통합 데이터 반영률</div><div class="kv" data-count="99.2" data-suf="%"></div><div class="kd up">지난 24시간</div></div><div class="panel kpi"><div class="kl"><span class="kico">🏷️</span> 공통 경영지표</div><div class="kv" data-count="42" data-suf=" 개"></div><div class="kd up">출하·품질·OEE·마진</div></div><div class="panel kpi"><div class="kl"><span class="kico">🧼</span> 데이터 품질 룰</div><div class="kv" data-count="126" data-suf=" 개"></div><div class="kd up">자동 검증</div></div><div class="panel kpi"><div class="kl"><span class="kico">⏱️</span> 파이프라인 지연</div><div class="kv" id="pipeLag" data-count="4" data-suf=" 분"></div><div class="kd">자동 재시도 포함</div></div></div>
+ <div class="grid g2" style="margin-top:16px;grid-template-columns:1.1fr .9fr"><div class="panel"><div class="panel-head"><h3>경영 데이터 준비 상태</h3><span class="hint">수집 → 검증 → 공통 기준 → 활용</span></div><div class="steps" id="dataSteps"></div><div style="margin-top:16px;padding:16px;border-radius:13px;background:linear-gradient(150deg,rgba(10,114,196,.16),rgba(39,224,216,.07));border:1px solid var(--line)"><div style="font-weight:800;font-size:14px">경영진 질문 예시</div><div style="font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.55">지난달 품질 합격률이 가장 낮았던 라인과 원가 영향은? 같은 질문에 의미 계층과 데이터 품질 룰을 통과한 결과만 보여줍니다.</div></div></div><div class="panel"><div class="panel-head"><h3>실시간 데이터 상태</h3><span class="hint">자동 수집 및 검증</span></div><div class="bars" id="pipeRows"></div></div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="panel"><div class="panel-head"><h3>도메인별 데이터 준비도</h3><span class="hint">semantic coverage</span></div><div class="bars" id="healthRows"></div></div><div class="panel"><div class="panel-head"><h3>적재량 스트리밍</h3><span class="hint">10분 버킷 · events</span></div><svg id="dataStream" viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:210px"></svg><div class="gauge-sub">MES, ERP, 품질, IoT, 재무 이벤트가 하나의 Lakehouse로 유입</div></div></div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>파이프라인 상태 테이블</h3><span class="hint">통합 데이터 관리</span></div><table class="tbl"><thead><tr><th>Pipeline</th><th>도메인</th><th>최근 실행</th><th>상태</th><th>메모</th></tr></thead><tbody id="dataTbl"></tbody></table></div>`,
+ init(){const v=$('#view');runCount(v);renderSteps('#dataSteps',['Ingest — MES, ERP, 품질, 설비, 재무 데이터를 OneLake로 수집','Govern — 민감도 라벨, 품질 룰, 계보, 용어사전 적용','Model — 출하량, 정시율, 강도 합격률, OEE, 마진 의미 계층 생성','Activate — Power BI, Copilot, Foundry Agent, API로 재사용']);const pipes=[['MES Delta Load',94,'#2b9bff'],['Quality Lab Sync',88,'#27e0d8'],['IoT Telemetry',97,'#34e29b'],['ERP Margin Cube',76,'#ffc24b'],['Executive Semantic Refresh',92,'#9b7bff']];$('#pipeRows').innerHTML=pipes.map(p=>`<div class="bar"><div class="bn">${p[0]}</div><div class="bt"><div class="bf" style="background:${p[2]}"></div></div><div class="bv">${p[1]}%</div></div>`).join('');addTimer(setTimeout(()=>$$('#pipeRows .bf').forEach((b,i)=>b.style.width=pipes[i][1]+'%'),200));const health=[['출하·물류',91,'#2b9bff'],['품질',87,'#27e0d8'],['설비',84,'#ffc24b'],['재무',79,'#9b7bff']];$('#healthRows').innerHTML=health.map(h=>`<div class="bar"><div class="bn">${h[0]}</div><div class="bt"><div class="bf" style="background:${h[2]}"></div></div><div class="bv">${h[1]}%</div></div>`).join('');addTimer(setTimeout(()=>$$('#healthRows .bf').forEach((b,i)=>b.style.width=health[i][1]+'%'),250));let s=[];for(let i=0;i<48;i++)s.push(rnd(180,280));drawStream('dataStream',s,'#27e0d8');addTimer(setInterval(()=>{s.push(rnd(180,280));s.shift();drawStream('dataStream',s,'#27e0d8');const lag=$('#pipeLag');if(lag)lag.textContent=ri(2,6)+' 분';},2000));const rows=[['MES Delta Load','생산','10:02','ok','정상 · schema drift 없음'],['Quality Lab Sync','품질','10:00','ok','시험결과 132건 적재'],['IoT Telemetry','설비','10:01','ok','분당 12.4K 이벤트'],['ERP Margin Cube','재무','09:58','warn','원가 테이블 late arrival 4분'],['Executive Semantic Refresh','경영','10:03','ok','질의 응답 캐시 갱신']];$('#dataTbl').innerHTML=rows.map(r=>`<tr><td style="font-weight:700">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="bdg ${r[3]}">${r[3]==='ok'?'정상':'주의'}</span></td><td style="font-size:12px;color:var(--ink2)">${r[4]}</td></tr>`).join('');}
+});
+/* ===== VIEW: logistics (공급망·물류) ===== */
+VIEWS.logistics=()=>({
+ html:`
+ <div class="grid g4">
+   <div class="panel kpi"><div class="kl"><span class="kico">🚚</span> 운행 생산설비트럭</div><div class="kv" data-count="142" data-suf=" 대"></div><div class="kd up">▲ 가동률 88%</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">⏳</span> 물류 대기</div><div class="kv" data-count="7" data-suf=" 건"></div><div class="kd up">▼ 평균 대기 4.2분</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🎯</span> 납기 기준 준수율</div><div class="kv" id="kpiGolden" data-count="96.2" data-suf="%"></div><div class="kd up">▲ 90분 이내 타설</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🔄</span> 평균 회전시간</div><div class="kv" data-count="74" data-suf=" 분"></div><div class="kd up">▼ 6분 · AI 경로 최적화</div></div>
+ </div>
+
+ <div class="grid g2" style="margin-top:16px;grid-template-columns:1.35fr 1fr">
+   <div class="panel"><div class="panel-head"><h3>실시간 물류 관제 · BP → 현장</h3><button class="btn sm brand" id="reopt">⚡ AI 재최적화</button></div>
+     <div class="map-wrap"><svg id="dispatchMap" viewBox="0 0 640 360" style="width:100%;height:340px"></svg></div>
+     <div style="display:flex;gap:16px;margin-top:12px;font-size:11.5px;color:var(--ink3)">
+       <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#34e29b"></i> 여유</span>
+       <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffc24b"></i> 주의</span>
+       <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5f57"></i> 납기 기준 임박</span>
+       <span style="margin-left:auto">제조사A의 축적된 현장 물류 노하우 → 강화학습(성과 기반 학습)으로 복리 축적</span>
+     </div>
+   </div>
+   <div class="panel"><div class="panel-head"><h3>물류 상태</h3><span class="hint">live</span></div>
+     <table class="tbl"><thead><tr><th>차량</th><th>경로</th><th>단위</th><th>골든</th></tr></thead><tbody id="dispBody"></tbody></table>
+   </div>
+ </div>
+
+ <div class="grid g2" style="margin-top:16px">
+   <div class="panel"><div class="panel-head"><h3>원자재·핵심 원료 수요예측</h3><span class="hint">7일 · Azure ML</span></div>
+     <svg id="demandChart" viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:150px"></svg>
+     <div class="hs" style="font-size:11.5px;color:var(--ink3);margin-top:8px">다음 주 수요 +9% 예측 → 원자재 선입고·핵심 원료 발주 자동 제안</div></div>
+   <div class="panel"><div class="panel-head"><h3>재고 최적화</h3><span class="hint">현재고 vs 안전재고</span></div>
+     <div class="bars" id="stockBars"></div></div>
+ </div>`,
+ init(){
+   const v=$('#view');runCount(v);
+   const plants=[{x:80,y:95,nm:'중부공장'},{x:80,y:190,nm:'수도권공장'},{x:80,y:285,nm:'남부공장'}];
+   const sites=[{x:560,y:70,nm:'현장 A'},{x:560,y:150,nm:'현장 B'},{x:560,y:235,nm:'현장 C'},{x:560,y:315,nm:'현장 D'}];
+   let trucks=[];for(let i=0;i<8;i++){const pi=ri(0,2);trucks.push({p:plants[pi],s:sites[ri(0,3)],t:Math.random(),spd:rnd(.0016,.0030),vol:ri(4,7)*10});}
+   let lines=trucks.map((t,i)=>`<line id="rl${i}" x1="${t.p.x}" y1="${t.p.y}" x2="${t.s.x}" y2="${t.s.y}" stroke="rgba(255,255,255,.10)" stroke-width="1.5" stroke-dasharray="4 4"/>`).join('');
+   let pn=plants.map(p=>`<g><rect x="${p.x-30}" y="${p.y-16}" width="60" height="32" rx="8" fill="rgba(43,155,255,.16)" stroke="#2b9bff"/><text x="${p.x}" y="${p.y+4}" fill="#cfe4ff" font-size="11" text-anchor="middle" font-weight="700">${p.nm}</text></g>`).join('');
+   let sn=sites.map(s=>`<g><circle cx="${s.x}" cy="${s.y}" r="17" fill="rgba(39,224,216,.14)" stroke="#27e0d8"/><text x="${s.x}" y="${s.y+4}" fill="#bff6f2" font-size="10" text-anchor="middle" font-weight="700">${s.nm.replace('현장 ','')}</text><text x="${s.x+26}" y="${s.y+4}" fill="#9fb0c8" font-size="10">${s.nm}</text></g>`).join('');
+   let tk=trucks.map((t,i)=>`<g id="tk${i}"><circle r="7" fill="#34e29b" stroke="#08111f" stroke-width="2"/><text y="3.5" font-size="8" text-anchor="middle" fill="#08111f" font-weight="800">🚚</text></g>`).join('');
+   const map=$('#dispatchMap');if(map)map.innerHTML=lines+pn+sn+tk;
+   function upd(){trucks.forEach((tr,i)=>{tr.t+=tr.spd;if(tr.t>=1){tr.t=0;tr.s=sites[ri(0,3)];const rl=document.getElementById('rl'+i);if(rl){rl.setAttribute('x2',tr.s.x);rl.setAttribute('y2',tr.s.y);}}const x=tr.p.x+(tr.s.x-tr.p.x)*tr.t,y=tr.p.y+(tr.s.y-tr.p.y)*tr.t;const g=document.getElementById('tk'+i);if(g){g.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')');const c=tr.t<.55?'#34e29b':tr.t<.82?'#ffc24b':'#ff5f57';g.querySelector('circle').setAttribute('fill',c);}});}
+   addTimer(setInterval(upd,60));
+   function renderTable(){const body=$('#dispBody');if(!body)return;body.innerHTML=trucks.slice(0,6).map((t,i)=>{const st=t.t<.55?'ok':t.t<.82?'warn':'bad';const lab=st==='ok'?'여유':st==='warn'?'주의':'임박';return `<tr><td class="mono">MX-${(17+i)}</td><td style="font-size:12px">${t.p.nm}→${t.s.nm.replace('현장 ','')}</td><td>${t.vol}</td><td><span class="bdg ${st}">${lab}</span></td></tr>`;}).join('');}
+   renderTable();addTimer(setInterval(renderTable,2000));
+   const reopt=$('#reopt');if(reopt)reopt.onclick=()=>{trucks.forEach(t=>{t.spd=rnd(.0024,.0040);if(t.t>.82)t.t=rnd(.2,.5);});const g=$('#kpiGolden');if(g)g.textContent='98.1%';toast({i:'⚡',c:'#0a72c4',t:'AI 재최적화 완료',s:'경로 재배열 · 납기 기준 준수율 96.2→98.1% (+1.9%p)'});};
+   let dem=[];for(let i=0;i<7;i++)dem.push(rnd(60,80));dem=dem.map((d,i)=>d+i*2.4);drawStream('demandChart',dem,'#27e0d8');
+   const stock=[['핵심 원료 (톤)',82,'#2b9bff'],['잔원자재 (단위)',64,'#27e0d8'],['굵은원자재 (단위)',71,'#9b7bff'],['혼화재 (톤)',48,'#ffc24b']];
+   $('#stockBars').innerHTML=stock.map(s=>`<div class="bar"><div class="bn">${s[0]}</div><div class="bt"><div class="bf" style="background:${s[2]}"></div></div><div class="bv">${s[1]}%</div></div>`).join('');
+   addTimer(setTimeout(()=>$$('#stockBars .bf').forEach((b,i)=>b.style.width=stock[i][1]+'%'),200));
+ }
+});
+
+/* ===== VIEW: quality (공정·품질) ===== */
+VIEWS.quality=()=>({
+ html:`
+ <div class="section-t">① 28일 품질지수 · 공정 조건 최적화 시뮬레이터</div>
+ <div class="grid g2">
+   <div class="panel"><div class="panel-head"><h3>공정 조건 입력</h3><span class="hint">슬라이더를 움직여 예측</span></div>
+     <div style="margin-bottom:18px"><div class="slabel"><span>물-핵심 원료비 (W/C)</span><b id="lWc">44%</b></div><input type="range" id="sWc" min="38" max="55" value="44"></div>
+     <div style="margin-bottom:18px"><div class="slabel"><span>핵심 원료량 (kg/단위)</span><b id="lCem">340</b></div><input type="range" id="sCem" min="280" max="420" value="340"></div>
+     <div style="margin-bottom:18px"><div class="slabel"><span>혼화재 치환율 (FA+슬래그)</span><b id="lScm">15%</b></div><input type="range" id="sScm" min="0" max="40" value="15"></div>
+     <div><div class="slabel"><span>양생온도 (℃)</span><b id="lTemp">20℃</b></div><input type="range" id="sTemp" min="5" max="30" value="20"></div>
+   </div>
+   <div class="panel"><div class="panel-head"><h3>28일 품질지수 예측</h3><span id="qBadge" class="bdg ok">합격</span></div>
+     <div id="gaugeBox"></div>
+     <div class="gauge-num" id="fcVal">25.4 <span style="font-size:16px;color:var(--ink2)">점</span></div>
+     <div class="gauge-sub">설계기준강도 24점 · 합격 기준 ≥ 24점</div>
+     <div class="statgrid" style="margin-top:16px"><div class="st"><div class="sl">예측 슬럼프</div><div class="sv" id="slump">150<small style="font-size:13px"> mm</small></div></div><div class="st"><div class="sl">재시험 리스크</div><div class="sv" id="retest" style="color:var(--green)">0.9%</div></div><div class="st"><div class="sl">공정 조건 원가</div><div class="sv" id="mixcost">6.1<small style="font-size:13px"> 만/단위</small></div></div></div>
+   </div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>배치별 강도 분포 (예측 30배치)</h3><span class="hint">회색선 = 합격 기준 24점</span></div>
+   <div class="hist" id="qHist"></div></div>
+
+ <div class="section-t" style="margin-top:22px">② 설비 예지보전 — 비계획 정지 축소</div>
+ <div class="grid g4">
+   <div class="panel kpi"><div class="kl"><span class="kico">📉</span> 비계획 정지</div><div class="kv" data-count="37" data-pre="−" data-suf="%"></div><div class="kd up">예지보전 도입 후</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🎯</span> 이상탐지 정확도</div><div class="kv" data-count="93.5" data-suf="%"></div><div class="kd up">▲ Azure ML</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">⏱️</span> MTBF</div><div class="kv" data-count="1180" data-suf=" h"></div><div class="kd up">▲ 22%</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🛠️</span> 정비 오더</div><div class="kv" data-count="6" data-suf=" 건"></div><div class="kd">자동 생성 대기</div></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>설비 잔여수명(RUL) · 이상점수</h3><span class="hint">IoT 센서 → 예측 AI 비서</span></div>
+   <div id="eqList"></div></div>`,
+ init(){
+   const v=$('#view');runCount(v);
+   const calcFc=(wc,cem,scm,temp)=>(48-wc)*1.1+(cem-300)*0.05+(temp-10)*0.3-Math.abs(scm-15)*0.2+16;
+   function update(){const wc=+$('#sWc').value,cem=+$('#sCem').value,scm=+$('#sScm').value,temp=+$('#sTemp').value;
+     $('#lWc').textContent=wc+'%';$('#lCem').textContent=cem;$('#lScm').textContent=scm+'%';$('#lTemp').textContent=temp+'℃';
+     const fc=calcFc(wc,cem,scm,temp);
+     $('#gaugeBox').innerHTML=gauge(fc,10,45,20,24);
+     $('#fcVal').innerHTML=fc.toFixed(1)+' <span style="font-size:16px;color:var(--ink2)">점</span>';
+     const b=$('#qBadge');if(fc>=24){b.className='bdg ok';b.textContent='합격';}else if(fc>=20){b.className='bdg warn';b.textContent='주의';}else{b.className='bdg bad';b.textContent='위험';}
+     $('#slump').innerHTML=Math.round(120+(wc-38)*3.4)+'<small style="font-size:13px"> mm</small>';
+     $('#retest').textContent=(clamp((24-fc)*1.8,0.3,18)).toFixed(1)+'%';$('#retest').style.color=fc>=24?'var(--green)':fc>=20?'var(--amber)':'var(--bad)';
+     $('#mixcost').innerHTML=(4.4+cem*0.006+scm*-0.006+(55-wc)*0.02).toFixed(1)+'<small style="font-size:13px"> 만/단위</small>';
+     const bars=[];for(let i=0;i<30;i++){bars.push(fc+rnd(-3.2,3.2));}
+     $('#qHist').innerHTML=bars.map(x=>{const hgt=clamp((x-10)/26*82+14,10,100);const col=x>=24?'#34e29b':x>=20?'#ffc24b':'#ff5f57';return `<div class="hb" style="height:${hgt}%;background:linear-gradient(180deg,${col},${col}55)"></div>`;}).join('');
+   }
+   ['sWc','sCem','sScm','sTemp'].forEach(id=>{const el=$('#'+id);if(el)el.oninput=update;});
+   update();
+   const eq=[['1호 배칭플랜트 생산설비','Mixer · 수도권 라인',9,74,'warn'],['핵심 원료 사일로 이송펌프','Pump · 중부',5,88,'bad'],['2호 원자재 컨베이어','Conveyor · 남부 원자재',41,22,'ok'],['조 크러셔(Jaw)','Crusher · 원자재',63,12,'ok'],['생산설비트럭 유압펌프 #17','Truck · 물류',27,38,'warn']];
+   $('#eqList').innerHTML=eq.map(e=>{const col=e[4]==='ok'?'var(--green)':e[4]==='warn'?'var(--amber)':'var(--bad)';return `<div class="eqrow"><div style="flex:1;min-width:170px"><div class="eqn">${e[0]}</div><div class="eqm">${e[1]}</div></div><div style="width:170px"><div class="eqm" style="margin-bottom:4px">잔여수명 ${e[2]}일</div><div class="rl"><i style="width:${clamp(e[2]/70*100,4,100)}%;background:${col}"></i></div></div><div style="text-align:right;width:90px"><div class="eqm">이상점수</div><div style="font-weight:800;color:${col}">${e[3]}</div></div><span class="bdg ${e[4]}">${e[4]==='ok'?'정상':e[4]==='warn'?'주의':'정비필요'}</span></div>`;}).join('');
+ }
+});
+
+/* ===== VIEW: safety (현장 안전) ===== */
+VIEWS.safety=()=>({
+ html:`
+ <div class="grid g4">
+   <div class="panel kpi"><div class="kl"><span class="kico">🛡️</span> 무재해 일수</div><div class="kv" data-count="128" data-suf=" 일"></div><div class="kd up">▲ 목표 180일</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">👁️</span> 오늘 감지 이벤트</div><div class="kv" id="kpiEvt" data-count="23" data-suf=" 건"></div><div class="kd">위험 3 · 주의 20</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">⚡</span> 안전규정 응답</div><div class="kv" data-count="1.4" data-suf=" 초"></div><div class="kd up">현장 즉시 응답</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🦺</span> PPE 착용률</div><div class="kv" data-count="97.6" data-suf="%"></div><div class="kd up">▲ 안전모·보호구</div></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px;grid-template-columns:1.4fr 1fr">
+   <div class="panel"><div class="panel-head"><h3>영상 AI 위험행동·위험구역 감지</h3><span class="hint">Azure AI Vision · 6 채널 live</span></div>
+     <div class="cctv" id="cctv"></div></div>
+   <div class="panel" style="display:flex;flex-direction:column"><div class="panel-head"><h3>안전 알림 & 규정 질의</h3><span class="hint">현장 즉시 응답 AI 비서</span></div>
+     <div class="feed" id="safeFeed" style="max-height:180px"></div>
+     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line)">
+       <div class="section-t" style="margin:0 0 9px">안전규정 질의 (예시)</div>
+       <div class="chips" id="safeChips" style="margin:0"></div>
+       <div id="safeAns" class="msg bot" style="max-width:100%;margin-top:6px;display:none"><div class="mav">🦺</div><div class="mb" id="safeAnsB"></div></div>
+     </div>
+   </div>
+ </div>`,
+ init(){
+   const v=$('#view');runCount(v);
+   const zones=['타설 구역','원자재 야적장','배칭플랜트','출하 게이트','크러셔','상차장'];
+   const scene='<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="width:100%;height:100%"><rect width="160" height="100" fill="#0b1220"/><rect y="70" width="160" height="30" fill="#0f1a2b"/><line x1="0" y1="70" x2="160" y2="70" stroke="rgba(255,255,255,.08)"/><rect x="16" y="38" width="22" height="32" fill="#16243c"/><rect x="118" y="30" width="10" height="40" fill="#16243c"/><rect x="112" y="30" width="34" height="6" fill="#20344f"/><circle cx="70" cy="60" r="4" fill="#2b9bff" opacity=".8"/><rect x="52" y="52" width="30" height="16" rx="2" fill="#1b2c46"/></svg>';
+   const cams=zones.map((z,i)=>`<div class="cam" id="cam${i}"><div class="cam-h"><span>CAM-${String(i+1).padStart(2,'0')} · ${z}</span><span class="rec"><i></i>REC</span></div>${scene}<div class="bbox ok" id="bb${i}" style="left:${ri(30,55)}%;top:${ri(42,60)}%;width:20%;height:26%"><span class="lbl">작업자 정상</span></div><div class="cam-b" id="cb${i}">AI 분석 정상 · 인원 ${ri(1,4)}명</div></div>`).join('');
+   const grid=$('#cctv');if(grid)grid.innerHTML=cams;
+   const alerts=['위험구역 침입','안전모 미착용(PPE)','위험행동 감지','중장비 근접 위험'];
+   function pushSafe(txt,zone,bad){const el=document.createElement('div');el.className='feed-item';el.innerHTML=`<div class="fi" style="color:${bad?'#ff5f57':'#34e29b'}">${bad?'⚠️':'✓'}</div><div><div class="ft">${txt}</div><div class="fm">${zone} · ${new Date().toLocaleTimeString('ko-KR',{hour12:false})}</div></div>`;const f=$('#safeFeed');if(!f)return;f.prepend(el);if(f.children.length>6)f.lastChild.remove();}
+   pushSafe('전 구역 AI 모니터링 정상 가동','6개 채널',false);
+   function fireAlert(){const i=ri(0,5);const bb=$('#bb'+i),cam=$('#cam'+i),cb=$('#cb'+i);if(!bb||!cam)return;const a=alerts[ri(0,3)];bb.className='bbox';bb.style.left=ri(24,58)+'%';bb.style.top=ri(38,60)+'%';bb.querySelector('.lbl').textContent=a;cam.classList.add('alert');if(cb)cb.textContent='⚠️ '+a+' · 관리자 알림 발송';pushSafe(a+' · 즉시 경보',zones[i],true);const k=$('#kpiEvt');if(k)k.textContent=(parseInt(k.textContent)+1)+' 건';if(Math.random()<.5)toast({i:'🦺',c:'#ff5f57',t:'현장 안전 경보',s:zones[i]+' · '+a});
+     setTimeout(()=>{const b2=$('#bb'+i),c2=$('#cam'+i),cb2=$('#cb'+i);if(b2){b2.className='bbox ok';b2.querySelector('.lbl').textContent='작업자 정상';}if(c2)c2.classList.remove('alert');if(cb2)cb2.textContent='AI 분석 정상 · 인원 '+ri(1,4)+'명';},3600);}
+   addTimer(setInterval(fireAlert,3000));
+   const qa=[['밀폐공간 산소농도 기준?','밀폐공간 작업 시 <b>산소농도 18~23.5%</b> 유지가 원칙입니다. 작업 전·중 연속 측정, 18% 미만 시 즉시 대피·환기. 관리감독자 배치 및 감시인 상시 확인이 필요합니다. (산업안전보건기준 규칙 제619조)'],['타설 중 안전거리?','콘크리트 <b>펌프카 붐 하부·선회 반경 내 출입 금지</b>가 원칙입니다. 타설 구역 통제선 설정, 신호수 배치, 배관 이탈·폐색 대비 이격거리 확보. 우천 시 미끄럼·감전 위험 추가 점검.'],['안전모 미착용 감지 시 조치?','영상 AI가 <b>PPE 미착용을 감지</b>하면 ①현장 스피커 경보 ②관리감독자 모바일 알림 ③이벤트 기록·대시보드 반영이 자동 실행됩니다. 반복 시 작업 일시중지 규정 적용.']];
+   $('#safeChips').innerHTML=qa.map(q=>`<div class="chip">${q[0]}</div>`).join('');
+   $$('#safeChips .chip').forEach((c,i)=>c.onclick=()=>{const box=$('#safeAns'),b=$('#safeAnsB');if(!box)return;box.style.display='flex';b.innerHTML='<span class="typing"><span></span></span> 분석 중…';setTimeout(()=>{const bb=$('#safeAnsB');if(bb)bb.innerHTML=qa[i][1];},700);});
+ }
+});
+
+/* ===== VIEW: esg (친환경·ESG) ===== */
+VIEWS.esg=()=>({
+ html:`
+ <div class="grid g4">
+   <div class="panel kpi"><div class="kl"><span class="kico">🌫️</span> CO₂ 원단위</div><div class="kv" id="co2Val">268<small> kg/단위</small></div><div class="kd up">▼ YoY 6.2%</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🔷</span> 친환경 제품 출하비중</div><div class="kv" data-count="34" data-suf="%"></div><div class="kd up">▲ 친환경 핵심 원료</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">♻️</span> 재생원료 비율</div><div class="kv" data-count="21.5" data-suf="%"></div><div class="kd up">▲ 순환자원 대체</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">📉</span> 감축률(YoY)</div><div class="kv" data-count="6.2" data-suf="%"></div><div class="kd up">Scope 1+2</div></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+   <div class="panel"><div class="panel-head"><h3>공장별 탄소배출 모니터링</h3><span class="hint">kg-CO₂/단위 · 원단위</span></div>
+     <div class="bars" id="co2Bars"></div></div>
+   <div class="panel"><div class="panel-head"><h3>월별 배출 추이</h3><span class="hint">t-CO₂ · 12개월</span></div>
+     <svg id="co2Trend" viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:170px"></svg></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+   <div class="panel"><div class="panel-head"><h3>감축 시뮬레이터</h3><span class="hint">혼합재 치환율 → CO₂ 감축</span></div>
+     <div style="margin:6px 0 18px"><div class="slabel"><span>클링커 대체(슬래그·플라이애시) 비율</span><b id="lMix">15%</b></div><input type="range" id="sMix" min="0" max="50" value="15"></div>
+     <div class="donut-wrap"><div style="text-align:center;flex:1"><div class="big" id="simCo2">268</div><div class="gauge-sub">kg-CO₂/단위 (예측)</div></div>
+       <div style="text-align:center;flex:1"><div class="big" id="simCut" style="color:var(--green)">0%</div><div class="gauge-sub">기준(15%) 대비 감축</div></div></div>
+     <div class="hs" style="font-size:11.5px;color:var(--ink3);margin-top:14px">친환경 제품(BlueMent) 친환경 핵심 원료로 클링커를 대체할수록 원단위 CO₂가 감소합니다. 강도 확보 범위 내에서 최적 공정 조건을 AI가 제안.</div></div>
+   <div class="panel"><div class="panel-head"><h3>친환경 제품 · 친환경 제품 데이터</h3><span class="hint">제품 이력·인증</span></div>
+     <table class="tbl"><thead><tr><th>제품</th><th>클링커 대체</th><th>CO₂ 저감</th><th>인증</th></tr></thead><tbody>
+       <tr><td style="font-weight:700">친환경 제품 슬래그핵심 원료</td><td>45%</td><td class="up">−38%</td><td><span class="bdg ok">KS·EPD</span></td></tr>
+       <tr><td style="font-weight:700">친환경 제품 플라이애시</td><td>25%</td><td class="up">−22%</td><td><span class="bdg ok">KS·EPD</span></td></tr>
+       <tr><td style="font-weight:700">블루콘 저탄소 제품</td><td>30%</td><td class="up">−27%</td><td><span class="bdg info">저탄소 인증</span></td></tr>
+       <tr><td style="font-weight:700">일반 포틀랜드(OPC)</td><td>0%</td><td class="down">기준</td><td><span class="bdg warn">전환 대상</span></td></tr>
+     </tbody></table></div>
+ </div>`,
+ init(){
+   const v=$('#view');runCount(v);
+   const co2=[['수도권 통합',241,'#34e29b'],['중부',263,'#2b9bff'],['영남',288,'#ffc24b'],['호남',276,'#27e0d8']];
+   const mx=Math.max(...co2.map(c=>c[1]));
+   $('#co2Bars').innerHTML=co2.map(c=>`<div class="bar"><div class="bn">${c[0]}</div><div class="bt"><div class="bf" style="background:${c[2]}"></div></div><div class="bv">${c[1]}</div></div>`).join('');
+   addTimer(setTimeout(()=>$$('#co2Bars .bf').forEach((b,i)=>b.style.width=(co2[i][1]/mx*100)+'%'),200));
+   let tr=[];for(let i=0;i<12;i++)tr.push(rnd(60,72)-i*0.8);drawStream('co2Trend',tr,'#34e29b');
+   const sMix=$('#sMix');if(sMix)sMix.oninput=()=>{const m=+sMix.value;$('#lMix').textContent=m+'%';const co=Math.round(268-(m-15)*2.6);$('#simCo2').textContent=co;$('#co2Val').innerHTML=co+'<small> kg/단위</small>';const cut=(((268-co)/268)*100);$('#simCut').textContent=(cut>=0?'−':'+')+Math.abs(cut).toFixed(1)+'%';$('#simCut').style.color=cut>=0?'var(--green)':'var(--amber)';};
+ }
+});
+
+/* ===== VIEW: finance (재무 인사이트) ===== */
+VIEWS.finance=()=>({
+ html:`
+ <div class="hero"><div class="hicon" style="background:linear-gradient(150deg,#9b7bff,#6d5bff)">💰</div><div>
+   <div class="ht">재무 의사결정 AI 비서 — CEMEX 'LUCA Bot'형</div>
+   <div class="hs">그룹 전 계열사·공장의 재무·운영 수치를 자연어로 묻고, 여러 시나리오의 마진을 즉시 비교합니다. '일·시간' 걸리던 의사결정을 '초'로 — 제조사A의 보안 환경 안에서 안전하게.</div>
+ </div></div>
+ <div class="grid g2">
+   <div class="panel"><div class="panel-head"><h3>What-if 마진 시뮬레이션</h3><span class="hint">단위당 매출 74,000원 가정</span></div>
+     <div style="margin-bottom:18px"><div class="slabel"><span>핵심 원료 투입단가 지수</span><b id="lC">100</b></div><input type="range" id="fC" min="80" max="135" value="100"></div>
+     <div style="margin-bottom:18px"><div class="slabel"><span>설비 가동률</span><b id="lU">85%</b></div><input type="range" id="fU" min="60" max="100" value="85"></div>
+     <div><div class="slabel"><span>운송·유가 지수</span><b id="lT">100</b></div><input type="range" id="fT" min="80" max="135" value="100"></div>
+     <div style="margin-top:22px;text-align:center;padding:18px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)">
+       <div class="gauge-sub" style="margin:0 0 6px">예측 영업이익률</div>
+       <div class="big" id="marginVal">17.6%</div>
+       <div id="marginBadge" class="bdg ok" style="margin-top:10px">목표(15%) 상회</div></div>
+   </div>
+   <div class="panel"><div class="panel-head"><h3>단위당 원가 구성</h3><span class="hint" id="costTotal">총원가 61,000원</span></div>
+     <div class="donut-wrap"><div id="costDonut"></div><div class="legend" id="costLegend"></div></div>
+   </div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>재무 이상탐지 · 24시간 자율 감시</h3><span class="hint">전월비 · 예측 AI 비서</span></div>
+   <table class="tbl"><thead><tr><th>권역/항목</th><th>당월</th><th>전월비</th><th>AI 코멘트</th><th>상태</th></tr></thead><tbody id="anomBody"></tbody></table></div>`,
+ init(){
+   const v=$('#view');runCount(v);
+   function upd(){const c=+$('#fC').value,u=+$('#fU').value,t=+$('#fT').value;
+     $('#lC').textContent=c;$('#lU').textContent=u+'%';$('#lT').textContent=t;
+     const cement=22000*c/100,trans=9000*t/100,fixed=14000*(85/u),agg=12000,adm=4000;
+     const total=cement+trans+fixed+agg+adm,rev=74000,margin=(rev-total)/rev*100;
+     $('#marginVal').textContent=margin.toFixed(1)+'%';
+     $('#costTotal').textContent='총원가 '+fmt(Math.round(total))+'원';
+     const b=$('#marginBadge');if(margin>=15){b.className='bdg ok';b.textContent='목표(15%) 상회';}else if(margin>=8){b.className='bdg warn';b.textContent='목표 하회 · 주의';}else{b.className='bdg bad';b.textContent='수익성 위험';}
+     const segs=[{label:'핵심 원료',val:cement/total,color:'#2b9bff',raw:cement},{label:'원자재',val:agg/total,color:'#27e0d8',raw:agg},{label:'혼화재',val:adm/total,color:'#ffc24b',raw:adm},{label:'운송',val:trans/total,color:'#9b7bff',raw:trans},{label:'고정·인건',val:fixed/total,color:'#34e29b',raw:fixed}];
+     $('#costDonut').innerHTML=donut(segs);
+     $('#costLegend').innerHTML=segs.map(s=>`<div class="lg"><i style="background:${s.color}"></i>${s.label}<span class="lgv">${fmt(Math.round(s.raw))}원</span></div>`).join('');
+   }
+   ['fC','fU','fT'].forEach(id=>{const e=$('#'+id);if(e)e.oninput=upd;});upd();
+   const anom=[['호남권 운송비','₩1.42억','+7.1%','유가·회전거리 증가 · 물류 재최적화 권고','warn'],['영남권 전력비','₩0.88억','+4.2%','피크시간 가동 집중 · 부하이전 제안','warn'],['수도권 핵심 원료 원가','₩6.10억','−2.3%','친환경 제품 대체 확대 효과','ok'],['그룹 매출채권 회전','52일','+3일','A현장 수금 지연 · 알림 발송','warn'],['원자재 재고자산','₩3.20억','−1.1%','수요예측 연동 적정','ok']];
+   $('#anomBody').innerHTML=anom.map(a=>`<tr><td style="font-weight:700">${a[0]}</td><td>${a[1]}</td><td class="${a[2].startsWith('+')?(a[4]==='ok'?'up':'down'):'up'}">${a[2]}</td><td style="font-size:12px;color:var(--ink2)">${a[3]}</td><td><span class="bdg ${a[4]}">${a[4]==='ok'?'정상':'주의'}</span></td></tr>`).join('');
+ }
+});
+
+/* ===== VIEW: devops (개발 가속 · GitHub Copilot) ===== */
+VIEWS.devops=()=>({
+ html:`
+ <div class="hero"><div class="hicon" style="background:linear-gradient(150deg,#6e7681,#30363d)">🐙</div><div>
+   <div class="ht">외주가 아니라 '내재화' — 제조사A 개발자가 직접 만들고 운영합니다</div>
+   <div class="hs">GitHub Copilot Coding Agent가 Issue를 받아 PR을 생성하고, Advanced Security가 코드·시크릿을 검사합니다. 개발·운영 자체가 학습 → 역량이 제조사A 안에 쌓입니다.</div>
+ </div><button class="btn brand" id="assign">🤖 Coding Agent에 이슈 배정</button></div>
+ <div class="grid g4">
+   <div class="panel kpi"><div class="kl"><span class="kico">⏱️</span> 개발 리드타임</div><div class="kv" data-count="64" data-pre="−" data-suf="%"></div><div class="kd up">Issue→배포</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🔀</span> 자동 생성 PR</div><div class="kv" id="prCount" data-count="12" data-suf=" 건"></div><div class="kd up">이번 스프린트</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">🔐</span> 보안 스캔</div><div class="kv" data-count="248" data-suf=" 건"></div><div class="kd up">Advanced Security</div></div>
+   <div class="panel kpi"><div class="kl"><span class="kico">✅</span> 자동 리뷰 통과</div><div class="kv" data-count="91" data-suf="%"></div><div class="kd up">CI/CD 게이트</div></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px;grid-template-columns:1.15fr 1fr">
+   <div class="panel"><div class="panel-head"><h3>PR #241 · ERP 물류 API 현대화</h3><span class="hint">Copilot 생성 diff</span></div>
+     <div class="code" id="diff"></div></div>
+   <div class="panel"><div class="panel-head"><h3>Coding Agent 진행</h3><span class="hint">Issue → PR</span></div>
+     <div class="steps" id="devSteps"></div>
+     <table class="tbl" style="margin-top:16px"><thead><tr><th>이슈</th><th>담당</th><th>상태</th></tr></thead><tbody>
+       <tr><td>레거시 물류 API 현대화</td><td>Copilot</td><td><span class="bdg info">PR #241</span></td></tr>
+       <tr><td>품질 데이터 파이프라인(Fabric)</td><td>Copilot</td><td><span class="bdg vio">리뷰 중</span></td></tr>
+       <tr><td>안전 알림 모바일 푸시</td><td>Copilot</td><td><span class="bdg ok">머지됨</span></td></tr>
+       <tr><td>재무 KPI 대시보드 API</td><td>Copilot</td><td><span class="bdg warn">진행 중</span></td></tr>
+     </tbody></table></div>
+ </div>`,
+ init(){
+   const v=$('#view');runCount(v);
+   const diff=`<span class="cm"># src/dispatch/optimizer.py — 제조사A 물류 최적화</span>
+<span class="del">- def assign_trucks(orders):</span>
+<span class="del">-     return legacy_rule_based(orders)  # 규칙 기반</span>
+<span class="add">+ async def assign_trucks(orders, plants):</span>
+<span class="add">+     \"\"\"90분 납기 기준 제약 하 물류 최적화 (Foundry 연동)\"\"\"</span>
+<span class="add">+     forecast = await ml.predict_demand(horizon="7d")</span>
+<span class="add">+     plan = solver.optimize(</span>
+<span class="add">+         orders, plants,</span>
+<span class="add">+         golden_time_min=90,</span>
+<span class="add">+         objective="minimize_late + balance_load")</span>
+<span class="add">+     telemetry.trace(plan)  # 학습과 개선 기록</span>
+<span class="add">+     return plan</span>`;
+   const box=$('#diff');if(box){box.innerHTML='';let i=0;const lines=diff.split('\n');addTimer(setInterval(()=>{if(i<lines.length){box.innerHTML+=lines[i]+'\n';i++;box.scrollTop=box.scrollHeight;}},220));}
+   const steps=['Issue #241 분석 · 레거시 물류 로직 파악','납기 기준 제약·수요예측 연동 설계','코드 생성 + 단위테스트 작성','Advanced Security 시크릿·취약점 스캔 통과','PR #241 생성 · 리뷰어 지정'];
+   const sc=$('#devSteps');if(sc){sc.innerHTML=steps.map(s=>`<div class="step"><div class="si">✓</div><div>${s}</div></div>`).join('');const els=$$('.step',sc);els.forEach((e,i)=>addTimer(setTimeout(()=>e.classList.add('show'),300+i*450)));}
+   const a=$('#assign');if(a)a.onclick=()=>{const p=$('#prCount');if(p)p.textContent=(parseInt(p.textContent)+1)+' 건';toast({i:'🤖',c:'#0a72c4',t:'Coding Agent 배정 완료',s:'신규 이슈 → PR 초안 생성 · Advanced Security 검사 예약'});};
+ }
+});
+
+/* ===== VIEW: agents (AI AI 비서 스튜디오) ===== */
+VIEWS.agents=()=>({
+ html:`
+ <div class="grid g2" style="grid-template-columns:340px 1fr">
+   <div class="panel"><div class="panel-head"><h3>도메인 AI 비서</h3><span class="hint">AI 비서 실행 환경</span></div>
+     <div id="agentList"></div></div>
+   <div class="panel chat"><div class="panel-head"><h3 id="chatTitle">🚚 물류 IQ</h3><span class="bdg vio">분야별 AI 비서</span></div>
+     <div class="chat-log" id="chatLog"></div>
+     <div class="chips" id="chips"></div>
+     <div class="composer"><input id="chatInput" placeholder="AI 비서에게 질문하세요 — 예) 현장 D 긴급 납품 가능한가요?"/><button class="btn" id="sendBtn">전송</button></div>
+   </div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>멀티 AI 비서 오케스트레이션</h3><button class="btn brand" id="runScenario">▶ 시나리오 실행 · 현장 D 긴급 납품 가능 여부</button></div>
+   <div class="flow" id="flow"></div></div>`,
+ init(){
+   const P=[
+    {ic:'🚚',nm:'물류 IQ',sub:'Supply & Logistics',intro:'제품 물류·운송을 담당하는 <b>물류 IQ</b>입니다. 90분 납기 기준 제약 하에서 실시간 물류·경로를 최적화합니다.',qa:[
+      {q:'오늘 납기 기준 준수율은?',a:`오늘 납기 기준 준수율은 <b>96.2%</b>입니다. AI 재최적화 적용 시 98.1%까지 개선 가능합니다.<div class="stat"><div class="s">준수율<div class="sv">96.2%</div></div><div class="s">평균 회전<div class="sv">74분</div></div><div class="s">운행 트럭<div class="sv">142대</div></div></div>`},
+      {q:'현장 D 긴급 납품 가능?',a:`<b>가능</b>합니다. 수도권공장 여유 생산설비 4대 · 왕복 74분 기준 3시간 내 3회전 → 120단위 공급 가능. 납기 기준 여유 12분 확보.`},
+      {q:'내일 물류 계획 최적화',a:`수요예측 <b>+9%</b>를 반영해 야간 선출하 2회전을 제안합니다. 원자재 선입고·핵심 원료 발주가 자동 연동됩니다.`}]},
+    {ic:'🧪',nm:'품질 IQ',sub:'Process & Quality',intro:'공정 조건 설계와 28일 품질지수를 관리하는 <b>품질 IQ</b>입니다. 품질 편차를 줄이고 공정 조건을 최적화합니다.',qa:[
+      {q:'24-21-150 공정 조건 강도는?',a:`24-21-150 공정 조건의 28일 품질지수 예측은 <b>27.4점</b> — 설계기준 24점 대비 합격입니다.<div class="stat"><div class="s">예측강도<div class="sv">27.4점</div></div><div class="s">합격여부<div class="sv" style="color:var(--green)">합격</div></div><div class="s">재시험<div class="sv">0.9%</div></div></div>`},
+      {q:'강도 편차 원인?',a:`최근 편차의 주요인은 <b>굵은원자재 표면수율 변동(32%)</b>·믹싱시간 편차(24%)·핵심 원료 로트간 편차(18%)입니다. 계량 보정과 원자재 함수율 실시간 반영을 권고합니다.`},
+      {q:'겨울철 공정 조건 조정?',a:`양생온도 저하 대비 <b>조강형 공정 조건·초기강도 확보</b>를 제안합니다. W/C를 2%p 낮추고 양생 관리 기준을 상향하세요.`}]},
+    {ic:'⚙️',nm:'설비 IQ',sub:'Predictive Maintenance',intro:'IoT 센서 기반 예지보전을 담당하는 <b>설비 IQ</b>입니다. 이상징후를 조기 감지해 비계획 정지를 줄입니다.',qa:[
+      {q:'정비 우선순위?',a:`1순위는 <b>핵심 원료 사일로 이송펌프</b>(잔여 5일·이상점수 88)입니다. 2순위 1호 생산설비(잔여 9일). 정비 오더를 자동 생성했습니다.<div class="stat"><div class="s">긴급<div class="sv" style="color:var(--bad)">1건</div></div><div class="s">주의<div class="sv" style="color:var(--amber)">2건</div></div><div class="s">정지감소<div class="sv">−37%</div></div></div>`},
+      {q:'비계획 정지 얼마나 줄었나?',a:`예지보전 도입 후 비계획 정지가 <b>37% 감소</b>, MTBF는 22% 향상되었습니다. P&G의 예지보전 표준화 경로와 동일합니다.`},
+      {q:'2호 생산설비 상태?',a:`2호 생산설비는 <b>베어링 진동 이상징후</b>가 감지되었습니다(잔여수명 9일). 다음 정기점검에 선제 교체를 권고합니다.`}]},
+    {ic:'🦺',nm:'안전 IQ',sub:'Site Safety',intro:'현장 영상 AI와 안전규정을 담당하는 <b>안전 IQ</b>입니다. 위험을 즉시 감지하고 규정을 초 단위로 안내합니다.',qa:[
+      {q:'오늘 위험 이벤트?',a:`오늘 감지 이벤트 <b>23건</b>(위험 3·주의 20)입니다. 위험 3건은 모두 관리자 알림·현장 조치 완료되었습니다.<div class="stat"><div class="s">위험<div class="sv" style="color:var(--bad)">3</div></div><div class="s">PPE 착용<div class="sv">97.6%</div></div><div class="s">무재해<div class="sv">128일</div></div></div>`},
+      {q:'밀폐공간 작업 기준?',a:`밀폐공간은 <b>산소농도 18~23.5%</b> 유지가 원칙입니다. 작업 전·중 연속 측정, 감시인 배치, 18% 미만 시 즉시 대피·환기.`},
+      {q:'PPE 착용률?',a:`오늘 PPE 착용률은 <b>97.6%</b>입니다. 미착용 감지 시 현장 경보·관리자 알림·기록이 자동 실행됩니다.`}]},
+    {ic:'💰',nm:'재무 IQ',sub:'Finance · LUCA형',intro:'계열사·공장 재무 KPI를 자연어로 답하는 <b>재무 IQ</b>입니다. 의사결정을 초 단위로 지원합니다.',qa:[
+      {q:'이번달 영업이익률?',a:`현재 예측 영업이익률은 <b>17.6%</b>로 목표(15%)를 상회합니다.<div class="stat"><div class="s">이익률<div class="sv">17.6%</div></div><div class="s">단위당 원가<div class="sv">61,000원</div></div><div class="s">상태<div class="sv" style="color:var(--green)">양호</div></div></div>`},
+      {q:'운송비 이상 원인?',a:`호남권 운송비가 전월비 <b>+7.1%</b>입니다. 유가 상승과 평균 회전거리 증가가 주요인 — 물류 재최적화로 상쇄를 권고합니다.`},
+      {q:'긴급납품 수익성?',a:`현장 D 긴급 납품은 할증 반영 시 마진 <b>16.2%</b>가 유지됩니다. 수익성 확보 — 승인을 권장합니다.`}]},
+    {ic:'🐙',nm:'개발 Copilot',sub:'GitHub Copilot',intro:'제조사A 개발자의 페어 개발자 <b>GitHub Copilot</b>입니다. Issue→PR을 자동화하고 레거시를 현대화합니다.',qa:[
+      {q:'ERP 물류 API 현대화 진행?',a:`<b>PR #241</b>이 생성되었습니다 — 규칙기반 로직을 납기 기준 제약 최적화로 전환, 단위테스트·보안스캔 통과.<div class="stat"><div class="s">리드타임<div class="sv">−64%</div></div><div class="s">자동 PR<div class="sv">12건</div></div><div class="s">리뷰통과<div class="sv">91%</div></div></div>`},
+      {q:'보안 취약점?',a:`GitHub Advanced Security가 <b>하드코딩 시크릿 2건</b>을 차단하고 취약 의존성 1건을 패치 제안했습니다.`},
+      {q:'레거시 현대화 효과?',a:`Copilot 도입 후 개발 리드타임 <b>64% 단축</b>. 개발·운영 과정 자체가 학습 → 역량이 제조사A 내부에 축적됩니다.`}]},
+   ];
+   let cur=0;const log=$('#chatLog');
+   function bubble(who,html,icon){const el=document.createElement('div');el.className='msg '+who;el.innerHTML=`<div class="mav">${who==='bot'?(icon||P[cur].ic):'나'}</div><div class="mb">${html}</div>`;log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
+   function typing(){const el=document.createElement('div');el.className='msg bot typing';el.innerHTML=`<div class="mav">${P[cur].ic}</div><div class="mb"><span></span><span></span><span></span></div>`;log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
+   function findAnswer(q){for(const c of P[cur].qa)if(q.includes(c.q)||c.q.includes(q))return c.a;for(const p of P)for(const c of p.qa)if(q.includes(c.q))return c.a;return `<b>${P[cur].nm}</b>입니다. 추천 질문을 누르시거나 다른 AI 비서를 선택해 주세요.`;}
+   function ask(q){bubble('me',q);const ty=typing();addTimer(setTimeout(()=>{ty.remove();bubble('bot',findAnswer(q));},700+Math.random()*400));}
+   function renderChips(){$('#chips').innerHTML=P[cur].qa.map(c=>`<div class="chip">${c.q}</div>`).join('');$$('#chips .chip').forEach(c=>c.onclick=()=>ask(c.textContent));}
+   function renderList(){$('#agentList').innerHTML=P.map((p,i)=>`<div class="agent-row ${i===cur?'on':''}" data-i="${i}"><div class="ai">${p.ic}</div><div style="flex:1"><div class="an">${p.nm}</div><div class="ad">${p.sub}</div></div><span class="dot-live"></span></div>`).join('');$$('#agentList .agent-row').forEach(r=>r.onclick=()=>selectAgent(+r.dataset.i));}
+   function selectAgent(i){cur=i;renderList();$('#chatTitle').innerHTML=`${P[i].ic} ${P[i].nm}`;log.innerHTML='';bubble('bot',P[i].intro);renderChips();}
+   renderList();selectAgent(0);
+   const sb=$('#sendBtn');if(sb)sb.onclick=()=>{const el=$('#chatInput');const val=el.value.trim();if(val){ask(val);el.value='';}};
+   const ci=$('#chatInput');if(ci)ci.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#sendBtn');if(b)b.click();}});
+   // orchestration flow
+   const nodes=[{id:'core',ic:'🧭',l:'오케스트레이터',x:50,y:50,core:true},{id:'n1',ic:'🚚',l:'물류 IQ',x:16,y:26},{id:'n2',ic:'🧪',l:'품질 IQ',x:84,y:26},{id:'n3',ic:'💰',l:'재무 IQ',x:84,y:76},{id:'n4',ic:'🦺',l:'안전 IQ',x:16,y:76}];
+   const flow=$('#flow');if(flow)flow.innerHTML=nodes.map(n=>`<div class="fnode ${n.core?'core':''}" id="fn_${n.id}" style="left:${n.x}%;top:${n.y}%"><div class="fb">${n.ic}</div><div class="fl">${n.l}</div></div>`).join('');
+   const run=$('#runScenario');if(run)run.onclick=()=>{
+     $$('.fnode').forEach(f=>f.classList.remove('hot'));selectAgent(0);log.innerHTML='';
+     const seq=[
+      ['core','🧭','<b>현장 D 긴급 납품 요청</b> 접수 — 120단위·3시간 내. 물류·품질·재무·안전 AI 비서 협의를 시작합니다.'],
+      ['n1','🚚','<b>물류 IQ:</b> 수도권공장 여유 생산설비 4대 · 왕복 74분 → 3시간 내 3회전 가능. 납기 기준 여유 12분.'],
+      ['n2','🧪','<b>품질 IQ:</b> 24-21-150 공정 조건 재고 충분 · 제품 품질 27.4점 합격 예측.'],
+      ['n4','🦺','<b>안전 IQ:</b> 현장 D 위험구역 통제선 정상 · 야간 상차 안전조건 충족.'],
+      ['n3','💰','<b>재무 IQ:</b> 긴급 할증 반영 마진 16.2% 유지 — 수익성 확보. 승인 권장.'],
+      ['core','✅','<b>결론: 납품 가능</b> — 3시간 내 120단위 공급 확정. 승인 대기 · 전 과정 trace가 학습과 개선에 기록됩니다.'],
+     ];
+     seq.forEach((s,i)=>addTimer(setTimeout(()=>{const fn=$('#fn_'+s[0]);if(fn){$$('.fnode').forEach(f=>{if(!f.classList.contains('core'))f.classList.remove('hot')});fn.classList.add('hot');}bubble('bot',s[2],s[1]);},i*950)));
+     toast({i:'🧭',c:'#0a72c4',t:'오케스트레이션 실행',s:'물류·품질·재무·안전 협업 → 긴급 납품 의사결정'});
+   };
+ }
+});
+
+/* ===== VIEW: migration ===== */
+VIEWS.migration=()=>({
+ html:`
+ <div class="hero"><div class="hicon" style="background:linear-gradient(150deg,#ffc24b,#f59e0b)">🛠️</div><div><div class="ht">Infra and DB Migration Roadmap</div><div class="hs">AI 도입 전 Modernization을 경영진이 이해할 수 있는 단계형 보드로 제시합니다. 평가에서 전환완료까지 각 워크로드가 어디에 있는지 한눈에 보여줍니다.</div></div></div>
+ <div class="grid g4"><div class="panel kpi"><div class="kl"><span class="kico">📋</span> 평가 완료</div><div class="kv" data-count="7" data-suf=" 개"></div><div class="kd up">우선 워크로드</div></div><div class="panel kpi"><div class="kl"><span class="kico">🧭</span> 설계 진행</div><div class="kv" data-count="4" data-suf=" 개"></div><div class="kd">네트워크·DR 포함</div></div><div class="panel kpi"><div class="kl"><span class="kico">🚚</span> 마이그레이션</div><div class="kv" data-count="3" data-suf=" 개"></div><div class="kd up">핵심 DB 현대화</div></div><div class="panel kpi"><div class="kl"><span class="kico">✅</span> 검증 통과율</div><div class="kv" data-count="92" data-suf="%"></div><div class="kd up">성능·보안·운영</div></div></div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>워크로드 전환 보드</h3><span class="hint">Infra · DB · data estate</span></div><div class="kanban" style="grid-template-columns:repeat(5,1fr)" id="migBoard"></div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="panel"><div class="panel-head"><h3>전환 리스크 and mitigation</h3><span class="hint">CIO · CFO · COO shared view</span></div><table class="tbl"><thead><tr><th>리스크</th><th>영향</th><th>대응</th><th>상태</th></tr></thead><tbody id="migRisks"></tbody></table></div><div class="panel"><div class="panel-head"><h3>4주 → 8주 → 12주 제안 패키지</h3><span class="hint">assessment · PoC · transition</span></div><div class="steps" id="migSteps"></div></div></div>`,
+ init(){const v=$('#view');runCount(v);const cols=[['평가',[['SQL Server 2014 주문DB','EOS·종속성 진단','warn'],['파일서버 도면 저장소','민감도 라벨 현황','info']]],['설계',[['MES 리포팅 복제','Arc·DR·네트워크 설계','info'],['ERP 재무 mart','OneLake 연계 모델링','info']]],['마이그레이션',[['물류 운영DB','Azure SQL MI cutover 준비','warn'],['품질 실험실 DB','CDC 적재 전환','ok']]],['검증',[['설비 telemetry mart','성능·비용 검증','ok'],['경영 KPI semantic','질의 응답 검증','ok']]],['전환완료',[['운송비 분석 cube','Power BI 연결 완료','ok'],['안전 이벤트 로그','Defender 모니터링 연계','ok']]]];$('#migBoard').innerHTML=cols.map(c=>`<div class="kcol"><div class="kh"><span>${c[0]}</span><span>${c[1].length}</span></div>${c[1].map(x=>`<div class="kcard"><div style="font-weight:700">${x[0]}</div><div style="font-size:11px;color:var(--ink3);margin-top:5px">${x[1]}</div><div style="margin-top:8px"><span class="bdg ${x[2]}">${x[2]==='ok'?'안정':x[2]==='warn'?'주의':'진행'}</span></div></div>`).join('')}</div>`).join('');const risks=[['다운타임','COO 운영차질','병행복제·야간 cutover·rollback 시나리오','warn'],['비용 과다','CFO 예산 부담','4주·8주·12주 단계형 게이트','ok'],['데이터 품질','AI 답변 신뢰 저하','품질 룰·semantic 검증·reconciliation','warn'],['보안·권한','CIO 통제 우려','Entra·Purview·Defender 기준선 동시 적용','ok']];$('#migRisks').innerHTML=risks.map(r=>`<tr><td style="font-weight:700">${r[0]}</td><td>${r[1]}</td><td style="font-size:12px;color:var(--ink2)">${r[2]}</td><td><span class="bdg ${r[3]}">${r[3]==='ok'?'관리중':'주의'}</span></td></tr>`).join('');renderSteps('#migSteps',['4주 Assessment — EOS, 종속성, 보안 기준선, 우선순위 정의','8주 Modernization PoC — 핵심 DB 현대화와 분석 복제','12주 Transition — Fabric, Agent, 운영 모니터링과 함께 전환']);}
+});
+/* ===== VIEW: governance ===== */
+VIEWS.governance=()=>({
+ html:`
+ <div class="hero"><div class="hicon" style="background:linear-gradient(150deg,#34e29b,#0f9e6e)">🛡️</div><div>
+   <div class="ht">모델은 '빌리되', 전문성·데이터·학습 루프는 제조사A가 '소유'합니다</div>
+   <div class="hs">보안은 '막는 것'이 아니라 '통제하며 여는 것'입니다. 기존 Microsoft 보안과 정보보호 기준을 그대로 적용해, 제조사A 데이터로 만든 가치는 회사의 보안 환경 안에 남습니다.</div>
+ </div></div>
+ <div class="grid g3">
+   <div class="panel"><div class="panel-head"><h3>제조사A 평가셋(Eval)</h3><span class="hint">고객 소유 품질기준</span></div>
+     <div class="big" style="color:var(--green)">94.2<small style="font-size:16px;color:var(--ink2)"> 점</small></div>
+     <div class="gauge-sub" style="text-align:left;margin-top:8px">현장 정답셋 1,240문항 · 배포 전 자동 게이트</div></div>
+   <div class="panel"><div class="panel-head"><h3>제도적 기억</h3><span class="hint">실행 AI 지식</span></div>
+     <div class="big">38,400<small style="font-size:16px;color:var(--ink2)"> 건</small></div>
+     <div class="gauge-sub" style="text-align:left;margin-top:8px">기술기준·규정·과거 프로젝트·설비 이력</div></div>
+   <div class="panel"><div class="panel-head"><h3>데이터 주권</h3><span class="hint">Sovereignty</span></div>
+     <div class="big" style="color:var(--cyan)">100<small style="font-size:16px;color:var(--ink2)"> %</small></div>
+     <div class="gauge-sub" style="text-align:left;margin-top:8px">제조사A 보안 환경 내 처리 · 외부 유출 0</div></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+   <div class="panel"><div class="panel-head"><h3>보안 통제 스택</h3><span class="hint">Foundry Control Plane</span></div>
+     <table class="tbl"><thead><tr><th>통제</th><th>역할</th><th>상태</th></tr></thead><tbody>
+       <tr><td style="font-weight:700">Entra ID</td><td style="font-size:12px;color:var(--ink2)">AI 비서·사용자 신원기반 접근통제</td><td><span class="bdg ok">활성</span></td></tr>
+       <tr><td style="font-weight:700">Purview</td><td style="font-size:12px;color:var(--ink2)">데이터 분류·DLP·민감정보 유출 차단</td><td><span class="bdg ok">활성</span></td></tr>
+       <tr><td style="font-weight:700">AI Content Safety</td><td style="font-size:12px;color:var(--ink2)">유해·프롬프트 인젝션 필터</td><td><span class="bdg ok">활성</span></td></tr>
+       <tr><td style="font-weight:700">Defender for Cloud</td><td style="font-size:12px;color:var(--ink2)">AI 위협·이상행위 탐지</td><td><span class="bdg ok">활성</span></td></tr>
+       <tr><td style="font-weight:700">Evaluation Gate</td><td style="font-size:12px;color:var(--ink2)">제조사A 평가셋 기반 품질·안전 게이트</td><td><span class="bdg ok">활성</span></td></tr>
+     </tbody></table></div>
+   <div class="panel"><div class="panel-head"><h3>모델 주권 · 학습 루프</h3><span class="hint">고객 IP</span></div>
+     <div class="steps" id="govSteps"></div>
+     <div style="margin-top:16px;padding:16px;border-radius:13px;background:linear-gradient(150deg,rgba(10,114,196,.16),rgba(39,224,216,.07));border:1px solid var(--line)">
+       <div style="font-weight:800;font-size:14px">♾️ 학습 루프 = 제조사A의 새로운 IP</div>
+       <div style="font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.55">범용 모델을 교체해도 '제조사A 현장 전문가' 같은 축적된 전문성은 사라지지 않습니다. 제품 품질·물류·설비·안전 노하우가 복리로 쌓이는 <b>모방 불가능한 격차</b>.</div>
+     </div></div>
+ </div>`,
+ init(){
+   const v=$('#view');
+   const steps=['회사 기준 평가 — 제조사A 정답셋으로 모델 평가','성과 기반 개선 — 성과로 제조사A 전용 개선','회사의 지식 자산 — 제도적 기억 축적(실행 AI)','학습과 개선 — 쓸수록 강해지는 제조사A 자산'];
+   const sc=$('#govSteps');if(sc){sc.innerHTML=steps.map(s=>`<div class="step"><div class="si">✓</div><div>${s}</div></div>`).join('');$$('.step',sc).forEach((e,i)=>addTimer(setTimeout(()=>e.classList.add('show'),300+i*450)));}
+ }
+});
+
+/* ===== VIEW: frontier ===== */
+VIEWS.frontier=()=>({
+ html:`
+ <div class="hero"><div class="hicon" style="background:linear-gradient(150deg,#9b7bff,#2b9bff)">🚀</div><div><div class="ht">2027 AI 선도기업 로드맵</div><div class="hs">이 화면은 브리핑의 마지막 장입니다. 경영진이 오늘 본 경영 업무, 경영 데이터, 실행 AI, Governance, Migration을 2027 운영체계로 연결해 마무리합니다.</div></div></div>
+ <div class="grid g4"><div class="panel"><div class="panel-head"><h3>2026 H2</h3><span class="bdg info">Start</span></div><div class="steps" id="f1"></div></div><div class="panel"><div class="panel-head"><h3>2026 H2</h3><span class="bdg info">Data product</span></div><div class="steps" id="f2"></div></div><div class="panel"><div class="panel-head"><h3>2027 H1</h3><span class="bdg vio">Agent PoC</span></div><div class="steps" id="f3"></div></div><div class="panel"><div class="panel-head"><h3>2027 H2</h3><span class="bdg warn">Trust at scale</span></div><div class="steps" id="f4"></div></div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="panel"><div class="panel-head"><h3>Executive closing summary</h3><span class="hint">CEO · CFO · COO · CIO</span></div><div class="steps" id="frontierExec"></div></div><div class="panel"><div class="panel-head"><h3>2027 성공 지표</h3><span class="hint">example target</span></div><div class="bars" id="frontierBars"></div><div style="margin-top:16px;padding:16px;border-radius:13px;background:linear-gradient(150deg,rgba(10,114,196,.16),rgba(39,224,216,.07));border:1px solid var(--line)"><div style="font-weight:800;font-size:14px">경영진 제언</div><div style="font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.55">제조사A는 업무 신호를 경영 업무로 모으고 데이터를 경영 데이터로 정렬하며 실행 AI로 실행하고 Governance로 신뢰를 보장하는 경영 전환 여정을 선택합니다.</div></div></div></div>`,
+ init(){renderSteps('#f1',['Copilot 도입 진단','보안 기준선 정립','우선 업무 선정'],180,220);renderSteps('#f2',['출하·정시율 KPI 의미 계층','첫 데이터 제품 출시','Power BI and Copilot 연결'],180,220);renderSteps('#f3',['물류·품질 Agent PoC','재무 Q and A 연결','운영 로그 기반 평가셋 생성'],180,220);renderSteps('#f4',['감사·DLP·운영 모니터링','비용 최적화','AI Factory 운영체계 수립'],180,220);renderSteps('#frontierExec',['CEO: 운영모델 차별화와 학습 루프 자산화','CFO: 단계형 투자 회수와 KPI 추적','COO: 정시율, 품질, OEE, 안전 KPI 개선','CIO: OneLake, 거버넌스, migration, Copilot 내재화'],260,300);const bars=[['회의 후속 실행률',88,'#2b9bff'],['공통 경영지표 커버리지',78,'#27e0d8'],['핵심 Agent 운영 채택률',64,'#9b7bff'],['정시율 개선 기여',12,'#34e29b'],['마진 방어 효과',9,'#ffc24b']];$('#frontierBars').innerHTML=bars.map(b=>`<div class="bar"><div class="bn">${b[0]}</div><div class="bt"><div class="bf" style="background:${b[2]}"></div></div><div class="bv">${b[1]}${b[0].includes('개선')||b[0].includes('효과')?'%p':'%'}</div></div>`).join('');addTimer(setTimeout(()=>$$('#frontierBars .bf').forEach((x,i)=>x.style.width=bars[i][1]+'%'),220));}
+});
+/* ===== boot ===== */
+navigate();
+</script>
+</body>
+</html>

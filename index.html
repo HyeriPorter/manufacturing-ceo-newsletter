@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>제조기업 CEO 뉴스레터 · Microsoft Korea</title>
+<meta name="description" content="AI와 제조 경영의 변화를 매월 짧고 명확하게 전하는 제조기업 CEO 뉴스레터입니다.">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --cp-bg: #f7f4ef;
+    --cp-bg-elevated: #fcfbf8;
+    --cp-surface: #ffffff;
+    --cp-surface-soft: #f5f5f5;
+    --cp-border: #dedede;
+    --cp-border-strong: #919191;
+    --cp-text: #242424;
+    --cp-text-muted: #5c5c5c;
+    --cp-text-soft: #6f6f6f;
+    --cp-accent: #b11f4b;
+    --cp-accent-hover: #9a1a41;
+    --cp-accent-soft: rgba(177, 31, 75, 0.08);
+    --cp-accent-fg: #ffffff;
+    --cp-success: #16a34a;
+    --cp-danger: #dc2626;
+    --cp-warning: #f59e0b;
+    --cp-link: #0078d4;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+    --cp-overlay: rgba(255, 255, 255, 0.8);
+    --cp-panel: rgba(255, 255, 255, 0.86);
+    --cp-panel-strong: rgba(255, 255, 255, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.55);
+    --cp-highlight: rgba(177, 31, 75, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --cp-bg: #3d3b3a;
+    --cp-bg-elevated: #343231;
+    --cp-surface: #292929;
+    --cp-surface-soft: #2e2e2e;
+    --cp-border: #474747;
+    --cp-border-strong: #5f5f5f;
+    --cp-text: #dedede;
+    --cp-text-muted: #919191;
+    --cp-text-soft: #b0b0b0;
+    --cp-accent: #fd8ea1;
+    --cp-accent-hover: #fb7b91;
+    --cp-accent-soft: rgba(253, 142, 161, 0.14);
+    --cp-accent-fg: #1a1a1a;
+    --cp-success: #4ade80;
+    --cp-danger: #f87171;
+    --cp-warning: #fbbf24;
+    --cp-link: #4da6ff;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --cp-overlay: rgba(41, 41, 41, 0.88);
+    --cp-panel: rgba(41, 41, 41, 0.72);
+    --cp-panel-strong: rgba(41, 41, 41, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.04);
+    --cp-highlight: rgba(253, 142, 161, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cp-bg);
+    color: var(--cp-text);
+    font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    letter-spacing: -.012em;
+  }
+  .shell { width: min(100% - 40px, 980px); margin: 0 auto; }
+  header { padding: 72px 0 58px; background: var(--cp-text); color: var(--cp-surface); }
+  .eyebrow { margin: 0 0 18px; color: var(--cp-border-strong); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+  h1 { margin: 0; color: var(--cp-surface); font-size: clamp(36px, 7vw, 58px); line-height: 1.15; letter-spacing: -.045em; }
+  .lead { max-width: 720px; margin: 22px 0 0; padding-top: 20px; border-top: 1px solid var(--cp-border-strong); color: var(--cp-surface); font-size: 20px; font-weight: 650; }
+  main { padding: 44px 0 64px; }
+  .latest {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 20px;
+    padding: 30px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+    box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border);
+  }
+  .label { color: var(--cp-accent); font-size: 12px; font-weight: 750; letter-spacing: .08em; }
+  h2 { margin: 8px 0 12px; font-size: 29px; line-height: 1.35; letter-spacing: -.03em; }
+  .latest p { margin: 0; color: var(--cp-text-muted); }
+  .latest-actions { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .button {
+    display: block;
+    padding: 12px 16px;
+    border: 1px solid var(--cp-border);
+    border-radius: .625rem;
+    background: var(--cp-surface-soft);
+    color: var(--cp-text);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .button.primary { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+  .button:hover { border-color: var(--cp-accent); }
+  .section-title { margin: 46px 0 18px; font-size: 23px; }
+  .issues { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .issue {
+    padding: 23px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface);
+  }
+  .month { color: var(--cp-accent); font-size: 12px; font-weight: 750; letter-spacing: .07em; }
+  .issue h3 { margin: 7px 0 9px; font-size: 20px; line-height: 1.4; }
+  .issue p { margin: 0 0 18px; color: var(--cp-text-muted); font-size: 14.5px; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .links a {
+    padding: 7px 11px;
+    border: 1px solid var(--cp-border);
+    border-radius: 7px;
+    color: var(--cp-link);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .links a:hover { border-color: var(--cp-link); }
+  .demo {
+    margin-top: 14px;
+    padding: 22px;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    background: var(--cp-surface-soft);
+  }
+  .demo b { display: block; margin-bottom: 5px; }
+  .demo p { margin: 0 0 12px; color: var(--cp-text-muted); font-size: 14px; }
+  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--cp-border); color: var(--cp-text-soft); font-size: 13px; }
+  @media (max-width: 700px) {
+    .latest, .issues { grid-template-columns: 1fr; }
+    .latest { padding: 23px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <p class="eyebrow">MICROSOFT KOREA · MANUFACTURING CEO NEWSLETTER</p>
+    <h1>제조기업 CEO 뉴스레터</h1>
+    <p class="lead">AI와 제조 경영의 변화를 CEO의 언어로 짧고 명확하게 전합니다.</p>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <section class="latest">
+      <div>
+        <span class="label">LATEST · 2026년 12월</span>
+        <h2>AI로 운영하는 회사에서,<br>AI에게 믿고 맡길 수 있는 회사로</h2>
+        <p>회사의 IQ를 키우고 지키며, AI를 더 적극적이고 안전하게 활용하는 2027년의 경영 질문을 다룹니다.</p>
+      </div>
+      <div class="latest-actions">
+        <a class="button primary" href="2026-12-ceo-trusted-intelligence-newsletter.html">한국어로 읽기</a>
+        <a class="button" href="2026-12-ceo-trusted-intelligence-newsletter-en.html">Read in English</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">지난 호</h2>
+    <section class="issues">
+      <article class="issue">
+        <span class="month">2026년 11월</span>
+        <h3>AI를 도입한 공장에서, AI로 운영하는 회사로</h3>
+        <p>더 많은 AI보다 더 빨리 배우는 운영 시스템이 경쟁력입니다.</p>
+        <div class="links"><a href="2026-11-ceo-ai-operating-system-newsletter.html">한국어</a><a href="2026-11-ceo-ai-operating-system-newsletter-en.html">English</a></div>
+      </article>
+      <article class="issue">
+        <span class="month">2026년 10월</span>
+        <h3>Manufacturing IQ에서 경영 생산성으로</h3>
+        <p>AI가 답하는 단계를 넘어 회사의 일을 직접 수행하는 단계로 확장합니다.</p>
+        <div class="links"><a href="2026-10-ceo-manufacturing-iq-newsletter.html">한국어</a><a href="2026-10-ceo-manufacturing-iq-newsletter-en.html">English</a></div>
+      </article>
+      <article class="issue">
+        <span class="month">2026년 9월</span>
+        <h3>CEO가 직접 써보는 Microsoft Copilot Cowork</h3>
+        <p>AI를 혼자 쓰는 시대에서 AI와 함께 일하는 시대로 전환합니다.</p>
+        <div class="links"><a href="2026-09-ceo-copilot-cowork-newsletter.html">한국어</a><a href="2026-09-ceo-copilot-cowork-newsletter-en.html">English</a></div>
+      </article>
+    </section>
+
+    <section class="demo">
+      <b>10월 Manufacturing IQ 데모</b>
+      <p>제조 현장의 데이터가 경영 판단과 실행으로 이어지는 흐름을 직접 확인하실 수 있습니다.</p>
+      <div class="links"><a href="2026-10-manufacturing-iq-demo.html">데모 열기</a></div>
+    </section>
+
+    <footer>
+      <p>Microsoft Korea · 제조기업 CEO 뉴스레터 · 2026</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>From AI-enabled factories to an AI-operated company · November 2026 CEO Newsletter</title>
+<meta name="description" content="Competitive advantage comes not from having more AI, but from building an operating system that learns faster.">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --cp-bg: #f7f4ef;
+    --cp-bg-elevated: #fcfbf8;
+    --cp-surface: #ffffff;
+    --cp-surface-soft: #f5f5f5;
+    --cp-border: #dedede;
+    --cp-border-strong: #919191;
+    --cp-text: #242424;
+    --cp-text-muted: #5c5c5c;
+    --cp-text-soft: #6f6f6f;
+    --cp-accent: #b11f4b;
+    --cp-accent-hover: #9a1a41;
+    --cp-accent-soft: rgba(177, 31, 75, 0.08);
+    --cp-accent-fg: #ffffff;
+    --cp-success: #16a34a;
+    --cp-danger: #dc2626;
+    --cp-warning: #f59e0b;
+    --cp-link: #0078d4;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+    --cp-overlay: rgba(255, 255, 255, 0.8);
+    --cp-panel: rgba(255, 255, 255, 0.86);
+    --cp-panel-strong: rgba(255, 255, 255, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.55);
+    --cp-highlight: rgba(177, 31, 75, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --cp-bg: #3d3b3a;
+    --cp-bg-elevated: #343231;
+    --cp-surface: #292929;
+    --cp-surface-soft: #2e2e2e;
+    --cp-border: #474747;
+    --cp-border-strong: #5f5f5f;
+    --cp-text: #dedede;
+    --cp-text-muted: #919191;
+    --cp-text-soft: #b0b0b0;
+    --cp-accent: #fd8ea1;
+    --cp-accent-hover: #fb7b91;
+    --cp-accent-soft: rgba(253, 142, 161, 0.14);
+    --cp-accent-fg: #1a1a1a;
+    --cp-success: #4ade80;
+    --cp-danger: #f87171;
+    --cp-warning: #fbbf24;
+    --cp-link: #4da6ff;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --cp-overlay: rgba(41, 41, 41, 0.88);
+    --cp-panel: rgba(41, 41, 41, 0.72);
+    --cp-panel-strong: rgba(41, 41, 41, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.04);
+    --cp-highlight: rgba(253, 142, 161, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--cp-bg); color: var(--cp-text);
+    font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px; line-height: 1.72; letter-spacing: -.01em; overflow-wrap: break-word;
+  }
+  .shell { width: min(100% - 44px, 780px); margin: 0 auto; }
+  header { padding: 72px 0 62px; background: var(--cp-text); color: var(--cp-surface); }
+  .eyebrow { margin: 0 0 20px; color: var(--cp-border-strong); font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+  h1 { margin: 0 0 24px; color: var(--cp-surface); font-size: clamp(34px, 7vw, 48px); font-weight: 800; line-height: 1.18; letter-spacing: -.04em; }
+  .thesis { margin: 0; padding-top: 20px; border-top: 1px solid var(--cp-border-strong); color: var(--cp-surface); font-size: clamp(20px, 4vw, 24px); font-weight: 700; line-height: 1.5; letter-spacing: -.025em; }
+  .thesis span { color: var(--cp-accent); }
+  .lang { margin: 22px 0 0; font-size: 14.5px; }
+  .lang a { color: var(--cp-border-strong); text-decoration: none; border-bottom: 1px solid var(--cp-border-strong); }
+  .lang a:hover { color: var(--cp-surface); border-bottom-color: var(--cp-surface); }
+  main { padding: 48px 0 0; }
+  .summary { padding: 28px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border); }
+  .summary p { margin: 0; color: var(--cp-text); font-size: 20px; font-weight: 700; line-height: 1.6; letter-spacing: -.022em; }
+  .summary p + p { margin-top: 14px; color: var(--cp-text-muted); font-size: 17px; font-weight: 500; }
+  .summary-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .summary-card { padding: 20px 18px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border); }
+  .summary-card b { display: block; margin-bottom: 7px; color: var(--cp-accent); font-size: 14px; }
+  .summary-card span { color: var(--cp-text-muted); font-size: 14px; line-height: 1.55; }
+  nav { margin-top: 32px; padding: 24px; border-radius: 16px; background: var(--cp-surface-soft); }
+  nav h2 { margin: 0 0 12px; color: var(--cp-text-soft); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+  nav ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  nav li { display: flex; gap: 11px; margin-bottom: 8px; counter-increment: toc; }
+  nav li:last-child { margin-bottom: 0; }
+  nav li::before {
+    content: counter(toc); display: grid; flex: 0 0 21px; width: 21px; height: 21px; margin-top: 3px;
+    place-items: center; border-radius: 50%; background: var(--cp-text); color: var(--cp-surface); font-size: 11px; font-weight: 700;
+  }
+  nav a { color: var(--cp-text); text-decoration: none; font-size: 15.5px; font-weight: 650; }
+  nav a:hover { color: var(--cp-accent); }
+  hr { margin: 52px 0; border: 0; border-top: 1px solid var(--cp-border); }
+  article { scroll-margin-top: 20px; }
+  .topic { display: inline-block; margin-bottom: 10px; color: var(--cp-accent); font-size: 12px; font-weight: 750; letter-spacing: .08em; }
+  article h2 { margin: 0 0 24px; font-size: clamp(27px, 5vw, 34px); line-height: 1.3; letter-spacing: -.035em; }
+  article p { margin: 0 0 18px; color: var(--cp-text-muted); }
+  .flow { margin: 28px 0; padding: 24px; border-radius: 16px; background: var(--cp-text); color: var(--cp-surface); }
+  .flow ol { margin: 0; padding: 0; list-style: none; counter-reset: flow; }
+  .flow li { position: relative; margin-bottom: 18px; padding-left: 44px; color: var(--cp-border-strong); counter-increment: flow; }
+  .flow li:last-child { margin-bottom: 0; }
+  .flow li::before {
+    content: counter(flow); position: absolute; top: 0; left: 0; display: grid; width: 28px; height: 28px;
+    place-items: center; border-radius: 50%; background: var(--cp-surface); color: var(--cp-text); font-size: 13px; font-weight: 800;
+  }
+  .flow b { color: var(--cp-surface); }
+  .before-after { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 28px 0; padding: 22px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+  .before-after div { font-size: 17px; font-weight: 750; text-align: center; }
+  .before { color: var(--cp-text-soft); text-decoration: line-through; }
+  .arrow { color: var(--cp-accent); font-size: 22px; }
+  .after { color: var(--cp-success); }
+  .ceo-message { margin-top: 28px; padding: 22px 24px; border-left: 3px solid var(--cp-accent); border-radius: 0 .625rem .625rem 0; background: var(--cp-accent-soft); }
+  .ceo-message b { display: block; margin-bottom: 7px; color: var(--cp-accent); font-size: 13px; letter-spacing: .06em; }
+  .ceo-message p { margin: 0; color: var(--cp-text); font-size: 18px; font-weight: 700; line-height: 1.58; }
+  .case-card { margin: 28px 0; padding: 26px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border); }
+  .case-label { display: inline-block; margin-bottom: 14px; color: var(--cp-accent); font-size: 12px; font-weight: 750; letter-spacing: .08em; }
+  .case-card h3 { margin: 0 0 18px; font-size: 21px; line-height: 1.4; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+  .metric { padding: 18px 12px; border-radius: .625rem; background: var(--cp-surface-soft); text-align: center; }
+  .metric strong { display: block; color: var(--cp-accent); font-size: 28px; line-height: 1.2; }
+  .metric span { display: block; margin-top: 5px; color: var(--cp-text-soft); font-size: 12.5px; line-height: 1.45; }
+  .source { margin: 0 !important; color: var(--cp-text-soft) !important; font-size: 12.5px; }
+  .source a, footer a { color: var(--cp-link); text-decoration: none; }
+  .source a:hover, footer a:hover { text-decoration: underline; }
+  .decisions { display: grid; gap: 12px; margin: 26px 0; }
+  .decision { display: grid; grid-template-columns: 42px 1fr; gap: 14px; padding: 20px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+  .decision-no { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--cp-accent); color: var(--cp-accent-fg); font-size: 14px; font-weight: 800; }
+  .decision h3 { margin: 0 0 5px; font-size: 17px; }
+  .decision p { margin: 0; font-size: 15px; line-height: 1.58; }
+  .prompt { margin: 28px 0; padding: 22px; border: 1px solid var(--cp-border); border-left: 3px solid var(--cp-accent); border-radius: 8px; background: var(--cp-surface-soft); }
+  .prompt h3 { margin: 0 0 14px; font-size: 17px; }
+  .prompt-text { margin: 0 !important; color: var(--cp-text) !important; white-space: pre-line; font-size: 16px; font-weight: 500; line-height: 1.68; }
+  .prompt-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--cp-border); }
+  .prompt-foot span { color: var(--cp-text-soft); font-size: 13px; }
+  button {
+    appearance: none; padding: 8px 15px; border: 1px solid var(--cp-border); border-radius: 7px;
+    background: var(--cp-surface); color: var(--cp-text); cursor: pointer;
+    font: 650 13.5px/1.4 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  button:hover { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+  .today { margin-top: 48px; padding: 32px 28px; border-radius: 16px; background: var(--cp-text); color: var(--cp-surface); }
+  .today h2 { margin: 0 0 8px; color: var(--cp-surface); font-size: 23px; }
+  .today > p { margin: 0 0 22px; color: var(--cp-border-strong); }
+  .today ol { margin: 0; padding: 0; list-style: none; counter-reset: week; }
+  .today li { position: relative; margin-bottom: 17px; padding-left: 54px; color: var(--cp-border-strong); counter-increment: week; }
+  .today li:last-child { margin-bottom: 0; }
+  .today li::before {
+    content: "W" counter(week); position: absolute; top: 0; left: 0; display: grid; width: 40px; height: 28px;
+    place-items: center; border-radius: 14px; background: var(--cp-surface); color: var(--cp-text); font-size: 12px; font-weight: 800;
+  }
+  .today b { color: var(--cp-surface); }
+  .closing { margin: 52px 0 0; padding: 36px 28px; border-top: 1px solid var(--cp-border); border-bottom: 1px solid var(--cp-border); text-align: center; }
+  .closing p { margin: 0; color: var(--cp-text-muted); font-size: 20px; font-weight: 650; line-height: 1.6; }
+  .closing strong { display: block; margin-top: 8px; color: var(--cp-text); font-size: 24px; line-height: 1.45; }
+  footer { padding: 28px 0 56px; color: var(--cp-text-soft); font-size: 13.5px; }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 660px) {
+    .summary-cards, .metrics { grid-template-columns: 1fr; }
+    .summary-card { padding: 18px; }
+    .metric { display: grid; grid-template-columns: 90px 1fr; align-items: center; text-align: left; }
+    .metric span { margin-top: 0; }
+    .before-after { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); }
+    .prompt-foot { align-items: flex-start; flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <p class="eyebrow">November 2026 · Manufacturing CEO Newsletter</p>
+    <h1>From AI-enabled factories<br>to an AI-operated company</h1>
+    <p class="thesis">Competitive advantage comes not from more AI,<br><span>but from an operating system that learns faster.</span></p>
+    <p class="lang"><a href="2026-11-ceo-ai-operating-system-newsletter.html">한국어로 읽기 →</a></p>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <section class="summary" aria-label="Issue summary">
+      <p>AI projects are multiplying across factories. But the number a CEO should watch is not the number of AI deployments.</p>
+      <p>It is the time from an abnormal signal to a decision, from a decision to execution, and from an outcome back to the next decision.</p>
+    </section>
+
+    <section class="summary-cards" aria-label="Three priorities">
+      <div class="summary-card">
+        <b>From detection to decision</b>
+        <span>Translate operational exceptions into management language</span>
+      </div>
+      <div class="summary-card">
+        <b>Turn experience into an asset</b>
+        <span>Preserve expert judgment as repeatable company knowledge</span>
+      </div>
+      <div class="summary-card">
+        <b>Keep accountability human</b>
+        <span>Define AI's authority and approval boundaries clearly</span>
+      </div>
+    </section>
+
+    <nav aria-label="In this issue">
+      <h2>Three questions in this issue</h2>
+      <ol>
+        <li><a href="#shift">What separates a company with AI from one operated with AI?</a></li>
+        <li><a href="#intelligence">How can expert judgment become a lasting company asset?</a></li>
+        <li><a href="#model">How should human accountability evolve as AI takes action?</a></li>
+      </ol>
+    </nav>
+
+    <hr>
+
+    <article id="shift">
+      <span class="topic">TOPIC 01 · THE SHIFT</span>
+      <h2>A company with a lot of AI<br>is not necessarily operated with AI</h2>
+      <p>A company with a lot of AI has many pilots and dashboards. A company operated with AI has one shared operating flow.</p>
+      <div class="flow">
+        <ol>
+          <li><b>Detect</b> — Identify operational signals quickly.</li>
+          <li><b>Interpret</b> — Apply company data and experience to understand what they mean.</li>
+          <li><b>Decide</b> — Compare choices and business impact.</li>
+          <li><b>Act</b> — Execute within boundaries approved by people.</li>
+          <li><b>Learn</b> — Feed outcomes back into the next decision.</li>
+        </ol>
+      </div>
+      <div class="before-after" aria-label="Operating model shift">
+        <div class="before">Project-by-project AI</div>
+        <div class="arrow">→</div>
+        <div class="after">One operating system that learns</div>
+      </div>
+      <div class="ceo-message">
+        <b>CEO MESSAGE</b>
+        <p>The goal of AI transformation is not to receive more answers. It is to become a company that decides faster and learns faster from execution.</p>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="intelligence">
+      <span class="topic">TOPIC 02 · OWNED INTELLIGENCE</span>
+      <h2>A company where expert<br>experience does not disappear</h2>
+      <p>A manufacturer's true advantage does not live only in documents. Judgment about why an order required an exception, which quality signal preceded a major incident, or why a supplier cannot be evaluated by numbers alone is scattered across people, meetings, email and shop-floor experience.</p>
+      <p>An AI operating system is not a massive data project that gathers everything at once. It starts with one important decision and connects the data, rules and expert experience that decision requires.</p>
+
+      <div class="case-card">
+        <span class="case-label">GLOBAL MANUFACTURING CASE</span>
+        <h3>Rockwell Automation, Singapore</h3>
+        <p>The World Economic Forum reports that the site connected more than 50 digital and AI solutions to operations.</p>
+        <div class="metrics">
+          <div class="metric">
+            <strong>+43%</strong>
+            <span>Units per person-hour</span>
+          </div>
+          <div class="metric">
+            <strong>−35%</strong>
+            <span>Defects</span>
+          </div>
+          <div class="metric">
+            <strong>−67%</strong>
+            <span>Time to competency</span>
+          </div>
+        </div>
+        <p class="source">Source: <a href="https://initiatives.weforum.org/global-lighthouse-network/case-study-details/rockwell-automation---singapore---productivity/aJYTG0000001Hur4AE" rel="noopener noreferrer">World Economic Forum · Global Lighthouse Network</a></p>
+      </div>
+
+      <div class="ceo-message">
+        <b>CEO MESSAGE</b>
+        <p>Competitors can buy the same machines and models. They cannot easily buy the way your company decides and learns.</p>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="model">
+      <span class="topic">TOPIC 03 · CEO OPERATING MODEL</span>
+      <h2>As AI takes more action,<br>human accountability must become clearer</h2>
+      <div class="decisions">
+        <div class="decision">
+          <span class="decision-no">1</span>
+          <div>
+            <h3>What work should AI own?</h3>
+            <p>Start with work that is repetitive, data-rich and measurable.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <span class="decision-no">2</span>
+          <div>
+            <h3>How far may AI act?</h3>
+            <p>Separate authority into read → recommend → draft → internal change → external action.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <span class="decision-no">3</span>
+          <div>
+            <h3>How will success be measured?</h3>
+            <p>Measure decision lead time, exception handling, delivery, quality and cost—not usage volume.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt">
+        <h3>Copy-ready CEO prompt</h3>
+        <p class="prompt-text">Identify three management decisions in our company that repeat every week but require coordination across multiple departments and systems.
+
+For each decision, outline:
+1) the current lead time and bottlenecks,
+2) the required data and owners,
+3) the stages AI can handle,
+4) the stages where a person must decide or approve, and
+5) the performance measure we can track within 30 days.
+
+Only recommend external communications or system changes. Do not execute them.</p>
+        <div class="prompt-foot">
+          <span>Paste this directly into Copilot to get started</span>
+          <button class="copy" type="button">Copy prompt</button>
+        </div>
+      </div>
+    </article>
+
+    <section class="today">
+      <h2>Start within the next 30 days</h2>
+      <p>Reduce one long decision flow before building an enterprise-wide plan.</p>
+      <ol>
+        <li><b>Select one recurring decision with a long management lead time</b></li>
+        <li><b>Connect the required data, documents, people, systems and approvals</b></li>
+        <li><b>Operate within read, summarize and recommend boundaries</b></li>
+        <li><b>Measure decision time, exception handling and outcome quality</b></li>
+      </ol>
+    </section>
+
+    <section class="closing">
+      <p>The question in 2026 was, “Have we adopted AI too?”<br>The question for 2027 is different.</p>
+      <strong>“Is our company deciding faster<br>and learning faster with AI?”</strong>
+    </section>
+
+    <footer>
+      <p><strong>Published</strong> November 2026 · Manufacturing CEO Newsletter</p>
+      <p><strong>Theme</strong> From AI-enabled factories to an AI-operated company</p>
+      <p><strong>Case source</strong> World Economic Forum · Global Lighthouse Network</p>
+      <p><a href="2026-11-ceo-ai-operating-system-newsletter.html">Korean edition</a></p>
+    </footer>
+  </div>
+</main>
+
+<script>
+  const copyButton = document.querySelector(".copy");
+  copyButton.addEventListener("click", async () => {
+    const text = document.querySelector(".prompt-text").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      copyButton.textContent = "Copied";
+      window.setTimeout(() => { copyButton.textContent = "Copy prompt"; }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector(".prompt-text"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyButton.textContent = "Selected";
+    }
+  });
+</script>
+</body>
+</html>

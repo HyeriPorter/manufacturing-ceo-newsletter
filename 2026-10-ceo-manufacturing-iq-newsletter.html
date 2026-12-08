@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Manufacturing IQ에서 경영 생산성으로 · 2026년 10월 CEO 뉴스레터</title>
+<meta name="description" content="제조 데이터를 이해하는 AI가 보고를 넘어 실제 업무를 수행하는 시대. CEO를 위한 Manufacturing IQ와 실행형 AI 비서 활용 가이드.">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --cp-bg: #f7f4ef;
+    --cp-bg-elevated: #fcfbf8;
+    --cp-surface: #ffffff;
+    --cp-surface-soft: #f5f5f5;
+    --cp-border: #dedede;
+    --cp-border-strong: #919191;
+    --cp-text: #242424;
+    --cp-text-muted: #5c5c5c;
+    --cp-text-soft: #6f6f6f;
+    --cp-accent: #b11f4b;
+    --cp-accent-hover: #9a1a41;
+    --cp-accent-soft: rgba(177, 31, 75, 0.08);
+    --cp-accent-fg: #ffffff;
+    --cp-success: #16a34a;
+    --cp-danger: #dc2626;
+    --cp-warning: #f59e0b;
+    --cp-link: #0078d4;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+    --cp-overlay: rgba(255, 255, 255, 0.8);
+    --cp-panel: rgba(255, 255, 255, 0.86);
+    --cp-panel-strong: rgba(255, 255, 255, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.55);
+    --cp-highlight: rgba(177, 31, 75, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --cp-bg: #3d3b3a;
+    --cp-bg-elevated: #343231;
+    --cp-surface: #292929;
+    --cp-surface-soft: #2e2e2e;
+    --cp-border: #474747;
+    --cp-border-strong: #5f5f5f;
+    --cp-text: #dedede;
+    --cp-text-muted: #919191;
+    --cp-text-soft: #b0b0b0;
+    --cp-accent: #fd8ea1;
+    --cp-accent-hover: #fb7b91;
+    --cp-accent-soft: rgba(253, 142, 161, 0.14);
+    --cp-accent-fg: #1a1a1a;
+    --cp-success: #4ade80;
+    --cp-danger: #f87171;
+    --cp-warning: #fbbf24;
+    --cp-link: #4da6ff;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --cp-overlay: rgba(41, 41, 41, 0.88);
+    --cp-panel: rgba(41, 41, 41, 0.72);
+    --cp-panel-strong: rgba(41, 41, 41, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.04);
+    --cp-highlight: rgba(253, 142, 161, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    letter-spacing: -0.012em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .shell { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 62px 0 52px; background: var(--cp-text); color: var(--cp-surface); }
+  .eyebrow { margin: 0 0 20px; color: var(--cp-border-strong); font-size: 13px; font-weight: 700; letter-spacing: .09em; }
+  header h1 { margin: 0 0 22px; color: var(--cp-surface); font-size: 34px; font-weight: 800; line-height: 1.28; letter-spacing: -.035em; }
+  .thesis { margin: 0; padding-top: 18px; border-top: 1px solid var(--cp-border-strong); color: var(--cp-surface); font-size: 21px; font-weight: 700; line-height: 1.55; }
+  .thesis span { color: var(--cp-accent); }
+  .lang { margin: 22px 0 0; font-size: 14.5px; }
+  .lang a { color: var(--cp-border-strong); text-decoration: none; border-bottom: 1px solid var(--cp-border-strong); }
+  .lang a:hover { color: var(--cp-surface); border-bottom-color: var(--cp-surface); }
+  nav { padding: 26px 0; background: var(--cp-surface-soft); border-bottom: 1px solid var(--cp-border); }
+  nav h2 { margin: 0 0 14px; color: var(--cp-text-soft); font-size: 12px; letter-spacing: .09em; }
+  nav ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  nav li { display: flex; gap: 11px; margin-bottom: 8px; counter-increment: toc; }
+  nav li::before {
+    content: counter(toc); display: grid; flex: 0 0 21px; width: 21px; height: 21px; margin-top: 3px;
+    place-items: center; border-radius: 50%; background: var(--cp-text); color: var(--cp-surface); font-size: 11px; font-weight: 700;
+  }
+  nav a { color: var(--cp-text); text-decoration: none; font-size: 15.5px; font-weight: 600; }
+  nav a:hover { color: var(--cp-accent); }
+  main { padding-top: 46px; }
+  .intro p, .copy-text { margin: 0 0 18px; color: var(--cp-text-muted); }
+  .lead { color: var(--cp-text) !important; font-size: 20px; font-weight: 700; line-height: 1.62; letter-spacing: -.022em; }
+  strong { color: var(--cp-text); }
+  .alert {
+    margin-top: 28px; padding: 20px 22px; border-left: 3px solid var(--cp-accent);
+    border-radius: 0 .625rem .625rem 0; background: var(--cp-accent-soft);
+  }
+  .alert b { display: block; margin-bottom: 5px; }
+  .alert p { margin: 0; color: var(--cp-text-muted); font-size: 15.5px; }
+  hr { margin: 48px 0; border: 0; border-top: 1px solid var(--cp-border); }
+  article { scroll-margin-top: 18px; }
+  .case-num { display: inline-block; margin-bottom: 9px; color: var(--cp-accent); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  article h2 { margin: 0 0 24px; font-size: 28px; line-height: 1.38; letter-spacing: -.032em; }
+  article h3 { margin: 28px 0 10px; color: var(--cp-text); font-size: 18px; line-height: 1.5; }
+  article p { margin: 0 0 17px; color: var(--cp-text-muted); }
+  .shift { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0; }
+  .shift-card { min-height: 142px; padding: 17px 15px; border: 1px solid var(--cp-border); border-radius: .625rem; background: var(--cp-surface); }
+  .shift-card b { display: block; margin-bottom: 7px; color: var(--cp-accent); font-size: 12px; letter-spacing: .06em; }
+  .shift-card strong { display: block; margin-bottom: 5px; font-size: 16px; }
+  .shift-card span { color: var(--cp-text-soft); font-size: 13.5px; line-height: 1.55; }
+  .mercenaries { display: grid; gap: 12px; margin: 24px 0; }
+  .mercenary { display: grid; grid-template-columns: 100px 1fr; border: 1px solid var(--cp-border); border-radius: 16px; overflow: hidden; background: var(--cp-surface); }
+  .mercenary-name { display: grid; place-items: center; padding: 20px 12px; background: var(--cp-surface-soft); color: var(--cp-accent); font-size: 17px; font-weight: 800; }
+  .mercenary-name small { display: block; color: var(--cp-text-soft); font-size: 11px; font-weight: 650; letter-spacing: 0; }
+  .mercenary-body { padding: 17px 19px; }
+  .mercenary-body b { display: block; margin-bottom: 4px; }
+  .mercenary-body p { margin: 0; font-size: 15px; line-height: 1.65; }
+  .prompt { margin: 22px 0; padding: 20px; border: 1px solid var(--cp-border); border-left: 3px solid var(--cp-accent); border-radius: 8px; background: var(--cp-surface-soft); }
+  .prompt p { margin: 0; color: var(--cp-text); font-size: 16px; font-weight: 500; }
+  .prompt-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--cp-border); }
+  .prompt-foot span { color: var(--cp-text-soft); font-size: 13px; }
+  button, .demo-link {
+    appearance: none; padding: 8px 14px; border: 1px solid var(--cp-border); border-radius: 7px;
+    background: var(--cp-surface); color: var(--cp-text); cursor: pointer; text-decoration: none;
+    font: 650 13.5px/1.4 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  button:hover, .demo-link:hover { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+  .scenes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+  .scene { padding: 19px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+  .scene span { color: var(--cp-accent); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+  .scene h3 { margin: 7px 0 8px; font-size: 17px; }
+  .scene p { margin: 0; font-size: 14.5px; line-height: 1.62; }
+  .demo { margin: 26px 0; padding: 22px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface-soft); }
+  .demo-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .demo-top h3 { margin: 0; font-size: 18px; }
+  .demo-log { display: grid; gap: 9px; }
+  .demo-step {
+    display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; padding: 12px;
+    border: 1px solid var(--cp-border); border-radius: 8px; background: var(--cp-surface); opacity: .5;
+  }
+  .demo-step.active { border-color: var(--cp-accent); opacity: 1; }
+  .demo-step.done { opacity: 1; }
+  .step-no { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--cp-text); color: var(--cp-surface); font-size: 11px; font-weight: 700; }
+  .demo-step.done .step-no { background: var(--cp-success); color: var(--cp-accent-fg); }
+  .demo-step b { display: block; margin-bottom: 2px; font-size: 14px; }
+  .demo-step p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+  .approval { margin-top: 14px; color: var(--cp-text-soft); font-size: 13.5px; }
+  .operating-model { margin: 25px 0; padding: 22px; border-radius: 16px; background: var(--cp-text); color: var(--cp-surface); }
+  .operating-model h3 { margin: 0 0 14px; color: var(--cp-surface); }
+  .operating-model ol { margin: 0; padding-left: 22px; }
+  .operating-model li { margin-bottom: 10px; color: var(--cp-border-strong); font-size: 15px; }
+  .operating-model li:last-child { margin-bottom: 0; }
+  .operating-model b { color: var(--cp-surface); }
+  .quote { margin: 28px 0; padding: 24px; border-left: 3px solid var(--cp-accent); background: var(--cp-accent-soft); font-size: 19px; font-weight: 750; line-height: 1.62; }
+  .today { margin: 48px 0 0; padding: 32px 26px; border-radius: 16px; background: var(--cp-text); color: var(--cp-surface); }
+  .today h2 { margin: 0 0 8px; color: var(--cp-surface); font-size: 22px; }
+  .today > p { margin: 0 0 22px; color: var(--cp-border-strong); }
+  .today ol { margin: 0; padding-left: 23px; }
+  .today li { margin-bottom: 13px; color: var(--cp-border-strong); }
+  .today b { color: var(--cp-surface); }
+  .demo-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .guide { margin-top: 22px; padding: 20px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-bg-elevated); }
+  .guide h3 { margin: 0 0 12px; font-size: 17px; }
+  .guide ol { margin: 0; padding-left: 21px; }
+  .guide li { margin-bottom: 8px; color: var(--cp-text-muted); font-size: 14.5px; line-height: 1.6; }
+  .guide li:last-child { margin-bottom: 0; }
+  .guide code { padding: 2px 5px; border: 1px solid var(--cp-border); border-radius: 4px; background: var(--cp-surface-soft); color: var(--cp-text); font-family: Consolas, "Courier New", Courier, monospace; font-size: 12.5px; }
+  footer { margin-top: 46px; padding: 26px 0 56px; border-top: 1px solid var(--cp-border); color: var(--cp-text-soft); font-size: 13.5px; }
+  footer p { margin: 0 0 7px; }
+  footer a { color: var(--cp-link); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (min-width: 640px) {
+    header { padding: 76px 0 64px; }
+    header h1 { font-size: 43px; }
+    .thesis { font-size: 23px; }
+  }
+  @media (max-width: 600px) {
+    .shift, .scenes { grid-template-columns: 1fr; }
+    .shift-card { min-height: auto; }
+    .mercenary { grid-template-columns: 1fr; }
+    .mercenary-name { place-items: start; padding: 14px 18px; }
+    .demo-top, .prompt-foot { align-items: flex-start; flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <p class="eyebrow">2026년 10월 · CEO 뉴스레터</p>
+    <h1>Manufacturing IQ에서<br>경영 생산성으로</h1>
+    <p class="thesis">AI가 답하는 단계를 넘어,<br><span>회사의 일을 직접 수행하는 단계로.</span></p>
+    <p class="lang"><a href="2026-10-ceo-manufacturing-iq-newsletter-en.html">Read in English →</a></p>
+  </div>
+</header>
+
+<nav aria-label="이번 호 목차">
+  <div class="shell">
+    <h2>이번 호에 담은 다섯 가지</h2>
+    <ol>
+      <li><a href="#shift">Manufacturing IQ는 왜 CEO의 생산성인가</a></li>
+      <li><a href="#team">헤르메스·뮤즈·닷을 Microsoft로 옮겨보면</a></li>
+      <li><a href="#scenes">Microsoft AI 비서의 세 가지 활용 장면</a></li>
+      <li><a href="#demo">데모: 납기 위험을 발견하고 조치까지 끝내기</a></li>
+      <li><a href="#agenda">CEO가 지금 결정해야 할 세 가지</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+  <div class="shell">
+    <section class="intro">
+      <p class="lead">공장의 데이터가 연결되는 것만으로는 충분하지 않습니다. 그 데이터가 <strong>경영자의 다음 행동을 만들 때</strong> 비로소 Manufacturing IQ는 경영 생산성이 됩니다.</p>
+      <p>지난 단계의 AI는 “왜 생산성이 떨어졌는가”에 답했습니다. 다음 단계의 AI는 원인을 확인하고, 관련 자료를 모으고, 업무 시스템을 열어 후속 조치 초안을 만들며, 승인된 범위 안에서 실행합니다.</p>
+      <p>Microsoft Copilot도 이제 세 가지 역할로 나뉩니다. 자료를 깊이 조사하는 비서, 브라우저를 열어 일을 처리하는 비서, 지시하지 않아도 계속 챙기는 비서입니다. 특히 Cowork는 사람이 브라우저 앞에서 반복하던 확인·비교·문서 작업을 직접 수행합니다.</p>
+      <div class="alert">
+        <b>이번 변화의 핵심</b>
+        <p>AI의 경쟁 단위가 “누가 더 좋은 답을 하는가”에서 “누가 실제 업무를 더 안전하게 끝내는가”로 이동하고 있습니다.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <article id="shift">
+      <span class="case-num">TOPIC 01 · THE SHIFT</span>
+      <h2>Manufacturing IQ는 왜<br>CEO의 생산성인가</h2>
+      <p>제조 AI를 설비 효율화 프로젝트로만 보면 효과는 공장 안에 머뭅니다. 그러나 생산·품질·납기·원가 데이터와 회사의 메일·회의·문서가 연결되면 현장의 신호가 경영 판단과 실행으로 곧바로 이어집니다.</p>
+      <div class="shift">
+        <div class="shift-card">
+          <b>1단계 · SEE</b>
+          <strong>현장을 본다</strong>
+          <span>설비, 품질, 생산, 원가, 안전의 신호를 하나의 의미 체계로 연결합니다.</span>
+        </div>
+        <div class="shift-card">
+          <b>2단계 · DECIDE</b>
+          <strong>경영 맥락으로 판단한다</strong>
+          <span>회의, 메일, 문서와 주요 경영지표를 함께 읽어 우선순위와 선택지를 제시합니다.</span>
+        </div>
+        <div class="shift-card">
+          <b>3단계 · ACT</b>
+          <strong>업무를 수행한다</strong>
+          <span>브라우저와 업무 도구를 사용해 확인, 입력, 문서화, 후속 조치를 실행합니다.</span>
+        </div>
+      </div>
+      <div class="quote">“공장 데이터를 보는 대시보드”에서<br>“회사의 일을 움직이는 경영 시스템”으로.</div>
+    </article>
+
+    <hr>
+
+    <article id="team">
+      <span class="case-num">TOPIC 02 · AGENT PORTFOLIO</span>
+      <h2>헤르메스·뮤즈·닷을<br>Microsoft로 옮겨보면</h2>
+      <p>시장에서는 헤르메스는 깊은 조사, 뮤즈는 브라우저를 이용한 실행, 닷은 계속 이어지는 업무로 빠르게 알려지고 있습니다. Microsoft에도 같은 역할의 서비스가 있습니다. 제품명보다 <strong>어떤 일을 맡길 것인가</strong>로 이해하면 간단합니다.</p>
+      <div class="mercenaries">
+        <div class="mercenary">
+          <div class="mercenary-name">Researcher<small>헤르메스형</small></div>
+          <div class="mercenary-body">
+            <b>깊게 조사하는 참모</b>
+            <p>시장, 경쟁사, 기술 자료와 회사 보고서를 함께 읽고 경영진 브리핑을 만듭니다. 전략 검토와 인수·투자 검토처럼 충분한 근거가 필요한 일에 적합합니다.</p>
+          </div>
+        </div>
+        <div class="mercenary">
+          <div class="mercenary-name">Cowork<small>뮤즈형</small></div>
+          <div class="mercenary-body">
+            <b>브라우저로 일을 끝내는 실무자</b>
+            <p>업무 사이트를 직접 열어 확인하고, 자료를 비교하고, 보고서와 후속 조치를 만듭니다. “어디서 확인하라”는 답변을 넘어 실제 업무를 완료하는 역할입니다.</p>
+          </div>
+        </div>
+        <div class="mercenary">
+          <div class="mercenary-name">Autopilot<small>닷형</small></div>
+          <div class="mercenary-body">
+            <b>계속 챙기는 디지털 동료</b>
+            <p>한 번 역할과 목표를 정하면 진행 상황을 살피고, 지연 업무를 독촉하고, 정기 보고를 준비합니다. 매번 다시 지시하지 않아도 장기 과제를 이어갑니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="alert">
+        <b>CEO를 위한 한 줄 정리</b>
+        <p>헤르메스처럼 깊게 조사할 때는 Researcher, 뮤즈처럼 브라우저로 실행할 때는 Cowork, 닷처럼 계속 챙길 때는 Autopilot입니다. 모두 기존 Microsoft 365의 데이터와 권한 체계 안에서 운영할 수 있습니다.</p>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="scenes">
+      <span class="case-num">TOPIC 03 · USAGE SCENES</span>
+      <h2>Microsoft AI 비서,<br>어디에 먼저 쓸 것인가</h2>
+      <div class="scenes">
+        <div class="scene">
+          <span>SCENE 01</span>
+          <h3>CEO Morning Operations Brief</h3>
+          <p>어제의 생산·품질·납기·원가 이상을 확인하고 관련 회의와 메일을 연결해 오늘 결정할 세 가지와 담당 임원을 정리합니다.</p>
+        </div>
+        <div class="scene">
+          <span>SCENE 02</span>
+          <h3>Supplier Risk Desk</h3>
+          <p>공급사 포털과 공개 웹을 브라우징하고 내부 계약·품질 이력을 결합해 위험도를 갱신한 뒤, 개선 요청서와 리뷰 회의 초안을 만듭니다.</p>
+        </div>
+        <div class="scene">
+          <span>SCENE 03</span>
+          <h3>Quality Incident Commander</h3>
+          <p>불량 신호가 발생하면 유사 사례, 작업 표준, 생산 로트와 고객 영향을 조사하고 격리 목록·보고서·후속 작업을 준비합니다.</p>
+        </div>
+        <div class="scene">
+          <span>SCENE 04</span>
+          <h3>Executive Follow-through</h3>
+          <p>경영회의 결정사항을 추적하고 각 담당자의 진행 상황을 확인해 지연 항목을 독촉하며, 다음 회의 전에 예외만 CEO에게 올립니다.</p>
+        </div>
+      </div>
+      <h3>이렇게 요청해 보십시오</h3>
+      <div class="prompt">
+        <p>어제 전체 사업장의 생산, 품질, 납기, 원가 지표에서 목표를 벗어난 항목을 찾고 관련 이메일, 회의, 문서의 맥락을 연결해줘. 오늘 경영진이 결정해야 할 세 가지를 영향도 순으로 정리하고, 필요한 후속 작업은 담당자와 기한이 포함된 초안으로 만들어줘. 외부 전송과 시스템 변경은 내 승인 전까지 실행하지 마.</p>
+        <div class="prompt-foot">
+          <span>회사의 주요 경영지표 이름으로 바꿔 사용하십시오</span>
+          <button class="copy" type="button">프롬프트 복사</button>
+        </div>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="demo">
+      <span class="case-num">TOPIC 04 · 90-SECOND DEMO</span>
+      <h2>납기 위험을 발견하고<br>조치까지 끝내기</h2>
+      <p>다음 데모는 “답변”과 “업무 수행”의 차이를 보여줍니다. AI 비서가 제조 현장의 이상 신호를 이해하고, 브라우저와 Microsoft 365를 오가며 경영 보고와 후속 조치를 준비합니다.</p>
+      <div class="demo">
+        <div class="demo-top">
+          <h3>긴급 납기 위험 대응 시뮬레이션</h3>
+          <button id="runDemo" type="button">데모 실행</button>
+        </div>
+        <div class="demo-log">
+          <div class="demo-step" data-step="0">
+            <span class="step-no">1</span>
+            <div><b>Manufacturing IQ 신호 확인</b><p>3공장 핵심 설비의 이상과 주요 고객 주문의 14시간 납기 지연 위험을 발견합니다.</p></div>
+          </div>
+          <div class="demo-step" data-step="1">
+            <span class="step-no">2</span>
+            <div><b>회사 맥락 연결</b><p>생산·품질·납기 데이터, 최근 회의, 고객 메일과 계약 조건을 함께 확인합니다.</p></div>
+          </div>
+          <div class="demo-step" data-step="2">
+            <span class="step-no">3</span>
+            <div><b>브라우저로 대체 생산 가능성 조사</b><p>사내 생산 포털을 열어 인접 공장의 여유 CAPA와 물류 슬롯을 조회하고 대안을 비교합니다.</p></div>
+          </div>
+          <div class="demo-step" data-step="3">
+            <span class="step-no">4</span>
+            <div><b>실행 패키지 생성</b><p>생산 전환안, 고객 커뮤니케이션 초안, 담당자별 Action Item과 CEO 승인 항목을 만듭니다.</p></div>
+          </div>
+          <div class="demo-step" data-step="4">
+            <span class="step-no">5</span>
+            <div><b>사람의 승인 후 실행</b><p>CEO가 선택한 안을 기준으로 회의 초대, 작업 요청과 고객 회신을 실행하고 감사 기록을 남깁니다.</p></div>
+          </div>
+        </div>
+        <p class="approval" id="demoStatus">대기 중 · 실행을 누르면 AI 비서의 작업 흐름을 확인할 수 있습니다.</p>
+      </div>
+      <p><strong>결정적인 차이는 내장 브라우저입니다.</strong> 기존 AI가 “업무 사이트에서 확인하십시오”라고 안내했다면, Cowork는 허용된 범위 안에서 직접 확인하고 다음 단계까지 이어갑니다. 사람은 반복 클릭이 아니라 승인과 예외 판단에 집중합니다.</p>
+      <div class="demo-actions">
+        <a class="demo-link" href="2026-10-manufacturing-iq-demo.html?v=20261016">전체 Manufacturing IQ 데모 열기</a>
+      </div>
+      <div class="guide">
+        <h3>데모 실행 가이드</h3>
+        <ol>
+          <li><strong>이 페이지의 90초 데모:</strong> 위의 ‘데모 실행’ 버튼을 누르면 별도 설치 없이 시뮬레이션이 작동합니다.</li>
+          <li><strong>전체 데모:</strong> 뉴스레터 HTML과 <code>2026-10-manufacturing-iq-demo.html</code>을 반드시 같은 폴더에 둔 뒤 링크를 여십시오.</li>
+          <li><strong>OneDrive/SharePoint 웹 미리보기:</strong> 보안 샌드박스가 JavaScript와 HTML 간 이동을 차단할 수 있습니다. 두 파일을 다운로드해 Edge에서 열거나, 아래 방식으로 로컬 웹 서버를 실행하십시오.</li>
+          <li><strong>로컬 실행:</strong> 파일 폴더에서 <code>python -m http.server 8080</code>을 실행하고 <code>http://localhost:8080/2026-10-ceo-manufacturing-iq-newsletter.html</code>을 Edge에서 여십시오.</li>
+          <li><strong>실제 업무 실행:</strong> 이 HTML은 화면 시뮬레이션입니다. 실제 회사 데이터와 업무 사이트를 사용하려면 관리자가 Cowork 사용 권한, 연결할 업무 시스템과 실행 범위를 먼저 승인해야 합니다.</li>
+        </ol>
+      </div>
+    </article>
+
+    <hr>
+
+    <article id="agenda">
+      <span class="case-num">TOPIC 05 · CEO AGENDA</span>
+      <h2>경각심은 필요하지만,<br>서두름보다 운영 모델이 먼저입니다</h2>
+      <p>회사의 메일, 회의, 문서, 데이터와 업무 시스템을 이해하는 수행 비서를 분야별로 여러 명 둘 수 있는 조건이 갖춰지고 있습니다. 경쟁사는 이미 AI에게 조사뿐 아니라 실행을 맡기기 시작했습니다. 준비하지 않으면 생산성 격차는 “답변 품질”이 아니라 <strong>업무 완료 속도</strong>에서 벌어집니다.</p>
+      <div class="operating-model">
+        <h3>CEO가 결정해야 할 세 가지</h3>
+        <ol>
+          <li><b>어떤 역할부터 맡길 것인가</b> — 배차, 품질, 설비, 안전, 재무 중 반복이 많고 결과를 측정할 수 있는 역할을 고릅니다.</li>
+          <li><b>어디까지 실행을 허용할 것인가</b> — 읽기, 초안, 내부 변경, 외부 전송을 나누고 중요한 단계에는 사람의 승인을 둡니다.</li>
+          <li><b>무엇으로 성과를 볼 것인가</b> — 답변 수가 아니라 리드타임, 예외 처리 시간, 납기 준수, 의사결정 속도와 비용으로 측정합니다.</li>
+        </ol>
+      </div>
+      <p>AI 비서를 늘리는 것만으로는 경쟁력이 생기지 않습니다. 모든 비서가 같은 회사 용어와 경영지표를 이해하고, 맡은 범위 안에서만 일하며, 누가 무엇을 실행했는지 기록을 남겨야 합니다. Microsoft 방식의 장점은 기존 메일·회의·문서·업무 권한을 그대로 활용해 이 기준을 적용할 수 있다는 점입니다.</p>
+      <div class="quote">이제 CEO가 물어야 할 질문은<br>“AI가 무엇을 아는가?”가 아니라<br>“우리 회사를 위해 어떤 일을 끝낼 수 있는가?”입니다.</div>
+    </article>
+
+    <section class="today">
+      <h2>이번 달, 30일 안에 시작할 일</h2>
+      <p>전사 도입보다 하나의 반복 업무를 끝까지 수행하는 AI 비서를 먼저 만드십시오.</p>
+      <ol>
+        <li><b>1주차:</b> 매주 사람이 브라우저와 Excel 사이에서 반복하는 경영 업무 하나를 고릅니다.</li>
+        <li><b>2주차:</b> 필요한 데이터, 시스템, 권한과 승인 지점을 그립니다.</li>
+        <li><b>3주차:</b> 읽기와 초안 생성 범위에서 AI 비서를 시범 운영합니다.</li>
+        <li><b>4주차:</b> 절감 시간과 의사결정 리드타임을 측정하고 다음 실행 권한을 결정합니다.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p><strong>발행</strong> 2026년 10월 · CEO 뉴스레터</p>
+      <p><strong>주제</strong> Manufacturing IQ → 경영 생산성</p>
+      <p><strong>자료 기준일</strong> 2026년 10월 15일</p>
+      <p><a href="2026-10-ceo-manufacturing-iq-newsletter-en.html">English edition</a></p>
+      <p><a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/" rel="noopener noreferrer">Microsoft: 새로운 Copilot, Home·Code·Autopilot</a></p>
+      <p><a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/" rel="noopener noreferrer">Microsoft: Copilot Cowork GA 및 Edge 브라우저 사용</a></p>
+      <p><a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-at-build-2026-announce/" rel="noopener noreferrer">Microsoft Agent Framework at Build 2026</a></p>
+    </footer>
+  </div>
+</main>
+
+<script>
+  document.querySelector(".copy").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    const text = button.closest(".prompt").querySelector("p").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "복사됨";
+      window.setTimeout(() => { button.textContent = "프롬프트 복사"; }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(button.closest(".prompt").querySelector("p"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "선택됨";
+    }
+  });
+
+  const runButton = document.getElementById("runDemo");
+  const steps = Array.from(document.querySelectorAll(".demo-step"));
+  const status = document.getElementById("demoStatus");
+  let timers = [];
+
+  runButton.addEventListener("click", () => {
+    timers.forEach(window.clearTimeout);
+    timers = [];
+    steps.forEach((step) => step.classList.remove("active", "done"));
+    runButton.disabled = true;
+    runButton.textContent = "실행 중";
+    status.textContent = "AI 비서가 제조 데이터와 업무 도구를 연결하고 있습니다.";
+
+    steps.forEach((step, index) => {
+      timers.push(window.setTimeout(() => {
+        steps.forEach((item, itemIndex) => {
+          item.classList.toggle("done", itemIndex < index);
+          item.classList.toggle("active", itemIndex === index);
+        });
+        if (index === steps.length - 1) {
+          timers.push(window.setTimeout(() => {
+            step.classList.remove("active");
+            step.classList.add("done");
+            status.textContent = "완료 · CEO 승인안을 포함한 실행 패키지가 준비되었습니다.";
+            runButton.disabled = false;
+            runButton.textContent = "다시 실행";
+          }, 900));
+        }
+      }, index * 900));
+    });
+  });
+</script>
+</body>
+</html>
